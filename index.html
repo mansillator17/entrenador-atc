@@ -14,7 +14,7 @@
 <script>
 /* Contenido cifrado: la app pide la contraseña una vez y guarda la clave derivada en este dispositivo. */
 (function(){
-  var KEYK = "atc-movil-key", AUDIO = "atc-audio-v1", CR = null, KEY = null;
+  var KEYK = "atc-movil-key", AUDIO = "atc-audio-v2", CR = null, KEY = null;
   var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
   var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
   var meta = fetch("crypt.json").then(function(r){ return r.json(); }).then(function(j){ CR = j; return j; });
@@ -30,10 +30,11 @@
   window.fetch = async function(input, init){
     var url = typeof input === "string" ? input : input.url;
     if (!enc(url)) return ofetch(input, init);
-    var abs = new URL(url, location.href).href, isAudio = /\.mp3$/.test(abs);
+    var abs = new URL(url, location.href).href, isAudio = /\.mp3$/.test(new URL(abs).pathname);
     if (isAudio && window.caches){ try{ var hit = await (await caches.open(AUDIO)).match(abs); if (hit) return hit; }catch(e){} }
     var key = await getKey(); if (!key) return new Response("", {status: 401});
-    var r = await ofetch(abs + ".enc", init); if (!r.ok) return r;
+    var eu = new URL(abs); eu.pathname += ".enc";
+    var r = await ofetch(eu.href, init); if (!r.ok) return r;
     var plain = await dec(key, new Uint8Array(await r.arrayBuffer()));
     var out = new Response(plain, {status: 200, headers: {"Content-Type": isAudio ? "audio/mpeg" : "application/json"}});
     if (isAudio && window.caches){ try{ await (await caches.open(AUDIO)).put(abs, out.clone()); }catch(e){} }
@@ -2357,7 +2358,7 @@ async function renderOffline(){
   const box = $("#trOffline"); if (!box) return;
   const can = "caches" in window && navigator.serviceWorker && navigator.serviceWorker.controller;
   box.hidden = !can; if (!can) return;
-  const c = await caches.open("atc-audio-v1");
+  const c = await caches.open("atc-audio-v2");
   const list = $("#trAudList"); list.textContent = "";
   for (const n of Object.keys(AUD).sort((a,b)=>(a==="en"?99:+a)-(b==="en"?99:+b)).map(k=>k==="en"?k:+k)){
     const parts = AUD[n]; let have = 0;
