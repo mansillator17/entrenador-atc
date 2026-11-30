@@ -402,6 +402,7 @@ body.trip-open{overflow:hidden}
   <section class="view" id="v-practicar" hidden>
     <div class="tiles">
       <button class="tile featured" data-go="trayecto" data-icon="train"><b>Trayecto</b><span>Sesiones de 5–15 min a una mano y tus preguntas trampa.</span></button>
+      <button class="tile" data-go="debiles" data-icon="alert"><b>Puntos débiles</b><span>Lo que más fallas, por tema y por tipo de ejercicio.</span></button>
       <button class="tile" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1</b><span>Temario, inglés y aptitudes con tiempo real.</span></button>
       <button class="tile" data-go="psico" data-icon="calc"><b>Psicotécnicos</b><span>Cálculo, rumbos, memoria y conflictos.</span></button>
       <button class="tile" data-go="fase2" data-icon="target"><b>Fase 2</b><span>Multitarea, atención y razonamiento tipo FEAST.</span></button>
@@ -410,37 +411,22 @@ body.trip-open{overflow:hidden}
     </div>
   </section>
 
+  <!-- PUNTOS DÉBILES -->
+  <section class="view" id="v-debiles" hidden>
+    <div class="panel" id="dbTemas"></div>
+    <div class="panel" id="dbTipos"></div>
+    <div class="panel" id="dbTop"></div>
+  </section>
+
   <!-- MÁS (hub del móvil) -->
   <section class="view" id="v-mas" hidden>
     <div class="tiles">
       <button class="tile" data-go="mazo" data-icon="layers"><b>Tu mazo</b><span>Añade, importa o exporta tarjetas (Anki).</span></button>
       <button class="tile" data-go="tecnicas" data-icon="bulb"><b>Técnicas de estudio</b><span>Lo que funciona para memorizar y para el examen.</span></button>
-      <button class="tile" data-go="trayecto" data-icon="sync"><b>Pasar el progreso</b><span>Sincronización entre dispositivos y audios sin conexión.</span></button>
       <button class="tile" id="themeBtn" data-icon="moon"><b>Apariencia</b><span id="themeLbl">Automático</span></button>
     </div>
     <p class="sync" id="sync2"></p>
-  </section>
-
-  <!-- TRAYECTO -->
-  <section class="view" id="v-trayecto" hidden>
-    <div class="panel">
-      <h2>Sesión de trayecto</h2>
-      <p class="muted">Pantalla completa y respuestas abajo, para el pulgar. Mezcla tus tarjetas pendientes, preguntas de los temas abiertos (sobre todo del que estás estudiando), tus preguntas trampa y algo de inglés. Al acabar el tiempo termina la pregunta en curso y ves el resumen.</p>
-      <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
-      <p class="feedback" id="trMsg" hidden></p>
-    </div>
-    <div class="panel" id="trEnLoop"></div>
-    <div class="panel" id="trTraps"></div>
-    <div class="panel">
-      <h2>Escuchar</h2>
-      <p class="muted">Sigue el audio del temario donde lo dejaste. Suena con la pantalla bloqueada y se controla desde la pantalla de bloqueo.</p>
-      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button></div>
-      <div id="trOffline" hidden style="display:flex;flex-direction:column;gap:8px">
-        <h3>Audios sin conexión</h3>
-        <p class="muted">Descarga los temas que vayas a escuchar en el metro. Se guardan en el iPhone (unos 52 MB todo: los diez temas y el inglés).</p>
-        <div class="parts" id="trAudList"></div>
-      </div>
-    </div>
+    <h2 class="sec-h" style="margin:22px 2px 10px;font-size:1.05rem">Guardar y sincronizar tu progreso</h2>
     <div class="panel" id="trGh" hidden>
       <h2>Sincronización automática</h2>
       <p class="muted" id="ghInfo"></p>
@@ -463,6 +449,28 @@ body.trip-open{overflow:hidden}
       <textarea id="syTxt" placeholder="Pega aquí el progreso copiado en el otro dispositivo" style="min-height:60px"></textarea>
       <div class="row"><button class="btn" id="syMerge">Combinar</button></div>
       <p class="muted" id="syMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- TRAYECTO -->
+  <section class="view" id="v-trayecto" hidden>
+    <div class="panel">
+      <h2>Sesión de trayecto</h2>
+      <p class="muted">Pantalla completa y respuestas abajo, para el pulgar. Mezcla tus tarjetas pendientes, preguntas de los temas abiertos (sobre todo del que estás estudiando), tus preguntas trampa y algo de inglés. Al acabar el tiempo termina la pregunta en curso y ves el resumen.</p>
+      <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
+      <p class="feedback" id="trMsg" hidden></p>
+    </div>
+    <div class="panel" id="trEnLoop"></div>
+    <div class="panel" id="trTraps"></div>
+    <div class="panel">
+      <h2>Escuchar</h2>
+      <p class="muted">Sigue el audio del temario donde lo dejaste. Suena con la pantalla bloqueada y se controla desde la pantalla de bloqueo.</p>
+      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button></div>
+      <div id="trOffline" hidden style="display:flex;flex-direction:column;gap:8px">
+        <h3>Audios sin conexión</h3>
+        <p class="muted">Descarga los temas que vayas a escuchar en el metro. Se guardan en el iPhone (unos 52 MB todo: los diez temas y el inglés).</p>
+        <div class="parts" id="trAudList"></div>
+      </div>
     </div>
     <div class="panel prose" id="trInstall">
       <h2>Instalarla en el iPhone</h2>
@@ -858,6 +866,8 @@ function show(v){
   if (v==="hoy") renderHoy();
   if (v==="temas") renderTemas();
   if (v==="trayecto") renderTrayecto();
+  if (v==="debiles") renderDebiles();
+  if (v==="psico") renderPsicoWeek();
   if (v==="simulacro" && !$("#simRun").childElementCount) renderSim();
   if (v!=="fase2" && F2.live){ f2Stop(); f2Menu(true); }
   if (v==="fase2" && !F2.live && !$("#f2Run").childElementCount) renderF2Prog();
@@ -894,12 +904,12 @@ function icon(name){ const s = document.createElementNS("http://www.w3.org/2000/
 const NAV = [
   ["Inicio", [["hoy","Hoy","home"],["trayecto","Trayecto","train"]]],
   ["Estudiar", [["temas","Temas","book"],["repaso","Repaso","cards"],["mazo","Mazo","layers"]]],
-  ["Practicar", [["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
+  ["Practicar", [["debiles","Puntos débiles","alert"],["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
   ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes y progreso","grid"]]]
 ];
-const TITLES = {hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Más"};
-const PARENT = {trayecto:"practicar", simulacro:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
-const CRUMB = {hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ayuda"};
+const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes y progreso"};
+const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
+const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ayuda"};
 const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Más","grid"]];
 (function buildNav(){
   const side = $("#tabs");
@@ -2226,7 +2236,7 @@ function renderCountdown(){
 
 /* --- sesión de trayecto: pantalla completa, botones grandes abajo, a una mano --- */
 const TRIP = {on:false};
-function tripPlan(mode){
+function tripPlan(mode, grp){
   const t = now();
   const due = shuffle(allCards().filter(c=>SRS[c.id] && SRS[c.id].due<=t));
   const cur = TEMAS.length ? temaActual() : null;
@@ -2235,7 +2245,7 @@ function tripPlan(mode){
   const curQ = cur ? shuffle(temaIds(cur.n)) : [];
   const openQ = shuffle(openTemaIds());
   const en = shuffle(enIds());
-  if (mode==="trampas") return {queue: traps.slice(0,15).map(id=>({type:"q", id}))};
+  if (mode==="trampas") return {queue: (grp ? traps.filter(id=>QINDEX[id].label===grp) : traps).slice(0,15).map(id=>({type:"q", id}))};
   if (mode==="ingles") return {queue: []};
   // mezcla: ~35 % tarjetas, ~25 % trampas, ~30 % temario (la mitad del tema en curso), ~10 % inglés
   const pools = [[due.concat(fresh).map(c=>({type:"card", c})), .35], [shuffle(traps.slice(0,30)).map(id=>({type:"q", id})), .25],
@@ -2251,14 +2261,14 @@ function tripPlan(mode){
   }
   return {queue};
 }
-function startTrip(min, mode){
+function startTrip(min, mode, grp){
   if (mode==="ingles" && !ENQ.length){ alertTrip("Las preguntas de inglés aún se están cargando. Prueba en unos segundos."); return; }
   if (mode!=="ingles" && !TEMAS.length){ alertTrip("Los temas aún se están cargando. Prueba en unos segundos."); return; }
-  const plan = tripPlan(mode);
+  const plan = tripPlan(mode, grp);
   TRIP.seen = new Set(); TRIP.recent = []; TRIP.i = 0;
   if (mode==="ingles") plan.queue = enMore([], 6);
   if (!plan.queue.length){ alertTrip(mode==="trampas" ? "No tienes preguntas trampa ahora mismo. Se llenan solas con los fallos de los tests." : "No hay nada que repasar todavía. Abre un tema primero."); return; }
-  Object.assign(TRIP, {on:true, mode, min, end: min ? now()+min*60000 : 0, t0:now(), queue:plan.queue, i:0, ok:0, done:0, newTraps:0, act:null});
+  Object.assign(TRIP, {on:true, mode, grp, min, end: min ? now()+min*60000 : 0, t0:now(), queue:plan.queue, i:0, ok:0, done:0, newTraps:0, act:null});
   $("#trip").hidden = false; document.body.classList.add("trip-open");
   clearInterval(TRIP.iv); TRIP.iv = setInterval(tripClock, 500); tripClock();
   tripNext();
@@ -2358,6 +2368,83 @@ function renderEnLoop(){
       el("div",{class:"row"},[el("button",{class:"btn primary big",onclick:()=>startTrip(0,"ingles")},["Empezar"])]));
   });
 }
+/* --- puntos débiles: fallos por tema / tipo de pregunta, y resultados por tipo de ejercicio --- */
+const DB_SKIP = new Set(["trayecto","trampas","simf1","ingles_sinfin","mixto"]);
+function grpOf(id){ const x = QINDEX[id]; return x ? x.label : null; }
+function renderDebiles(){
+  const A = $("#dbTemas"); if (!A) return;
+  const g = {};
+  for (const id in TRAP){ const t = TRAP[id], k = grpOf(id); if (!k || !t.m) continue;
+    const o = g[k] || (g[k] = {k, m:0, pend:0, dom:0, n:0}); o.m += t.m; o.n++; if ((t.s||0)>=2) o.dom++; else o.pend++; }
+  const rows = Object.values(g).sort((a,b)=>(b.pend-a.pend) || (b.m-a.m));
+  const max = Math.max(1, ...rows.map(r=>r.m));
+  A.textContent = "";
+  A.append(el("h2",{text:"Dónde fallas más"}), el("p",{class:"muted",text:"Preguntas falladas en los tests de los temas, el trayecto e Inglés sin fin, agrupadas por tema o por tipo de pregunta de inglés. «Por dominar» son las que aún no has acertado dos veces seguidas."}));
+  if (!rows.length) A.append(el("p",{class:"muted",text:"Aún no hay fallos guardados. Haz algún test o una sesión de Inglés sin fin y aquí verás tus puntos flojos."}));
+  rows.forEach(r=>{
+    A.append(el("div",{style:"display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)"},[
+      el("div",{style:"display:flex;justify-content:space-between;gap:10px;align-items:baseline"},[el("b",{text:r.k,style:"font-size:.95rem"}), el("span",{class:"muted",style:"font-size:.82rem;white-space:nowrap",text:r.m+" fallos"})]),
+      el("div",{style:"height:6px;border-radius:4px;background:var(--panel-2);overflow:hidden"},[el("div",{style:"height:100%;width:"+Math.round(100*r.m/max)+"%;background:"+(r.pend?"var(--bad)":"var(--ok)")})]),
+      el("div",{style:"display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"},[
+        el("span",{class:"muted",style:"font-size:.85rem",text:r.pend+" por dominar · "+r.dom+" dominadas"}),
+        r.pend ? el("button",{class:"btn",onclick:()=>startTrip(0,"trampas",r.k)},["Repasar estas"]) : el("span",{class:"chip",style:"color:var(--ok);border-color:var(--ok)",text:"✓ al día"})])
+    ]));
+  });
+  // tipos de ejercicio
+  const B = $("#dbTipos"); B.textContent = "";
+  const byK = {};
+  RESULTS.forEach(r=>{ if (!r || !r.total || DB_SKIP.has(r.kind)) return; (byK[r.kind] = byK[r.kind] || []).push(r); });
+  const kinds = Object.keys(byK).map(k=>{
+    const a = byK[k].slice().sort((x,y)=>x.at-y.at), last = a.slice(-5), prev = a.slice(-10,-5);
+    const pc = l=>l.length ? Math.round(100*l.reduce((s,r)=>s+r.score,0)/l.reduce((s,r)=>s+r.total,0)) : null;
+    return {k, name: KIND_NAMES[k] || k, n:a.length, now:pc(last), before:pc(prev)};
+  }).sort((a,b)=>a.now-b.now);
+  B.append(el("h2",{text:"Tipos de ejercicio"}), el("p",{class:"muted",text:"Tu acierto medio en las 5 últimas veces de cada tipo, del peor al mejor. La flecha compara con las 5 anteriores."}));
+  if (!kinds.length) B.append(el("p",{class:"muted",text:"Cuando hagas tests de temas, psicotécnicos o inglés, aquí verás cuáles se te dan peor."}));
+  kinds.forEach(x=>{
+    const d = x.before==null ? "" : x.now>x.before ? " ↑ "+(x.now-x.before) : x.now<x.before ? " ↓ "+(x.before-x.now) : " =";
+    B.append(el("div",{style:"display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline"},[
+      el("span",{},[el("b",{text:x.name,style:"font-size:.95rem"}), el("span",{class:"muted",style:"font-size:.8rem",text:"  · "+x.n+(x.n===1?" vez":" veces")})]),
+      el("span",{style:"font-weight:650;white-space:nowrap;color:"+(x.now<50?"var(--bad)":x.now>=75?"var(--ok)":"var(--ink)"),text:x.now+" %"+d})]));
+  });
+  // preguntas más falladas
+  const C = $("#dbTop"); C.textContent = "";
+  const top = Object.keys(TRAP).filter(isTrap).sort((a,b)=>TRAP[b].m-TRAP[a].m).slice(0,8);
+  C.append(el("h2",{text:"Tus preguntas más falladas"}));
+  if (!top.length){ C.append(el("p",{class:"muted",text:"Nada pendiente."})); return; }
+  top.forEach(id=>{ const x = QINDEX[id];
+    C.append(el("details",{style:"padding:9px 0;border-top:1px solid var(--line)"},[
+      el("summary",{style:"cursor:pointer"},[el("span",{text:x.q.q.split("\n").pop()}), el("span",{class:"chip",style:"margin-left:8px",text:TRAP[id].m+"×"})]),
+      el("p",{style:"margin:8px 0 0"},[el("b",{text:"Respuesta: "+x.q.o[0]+". "}), el("span",{class:"muted",text:x.q.e||""})])]));
+  });
+  C.append(el("div",{class:"row",style:"margin-top:10px"},[el("button",{class:"btn primary",onclick:()=>startTrip(0,"trampas")},["Repasar todas mis trampas"])]));
+}
+
+/* --- psicotécnicos: evolución semana a semana --- */
+const PSICO_K = ["sim","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
+function weekStart(t){ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return +d; }
+function renderPsicoWeek(){
+  let box = $("#psicoWeek");
+  if (!box){ box = el("div",{class:"panel",id:"psicoWeek"}); $("#psicoMenu").after(box); }
+  box.textContent = "";
+  const W = 6, w0 = weekStart(now()), weeks = Array.from({length:W},(_,i)=>w0-(W-1-i)*7*DAY);
+  const cell = {}, cnt = {};
+  RESULTS.forEach(r=>{ if (!r || !r.total || !PSICO_K.includes(r.kind)) return; const w = weekStart(r.at); if (w<weeks[0]) return;
+    const k = r.kind+"|"+w; const c = cell[k] || (cell[k] = {s:0,t:0,ms:0,n:0}); c.s+=r.score; c.t+=r.total; c.ms+=(r.ms||0); c.n++; });
+  const used = PSICO_K.filter(k=>weeks.some(w=>cell[k+"|"+w]));
+  box.append(el("h2",{text:"Tu evolución semana a semana"}), el("p",{class:"muted",text:"Acierto medio por semana en cada ejercicio cronometrado (lunes a domingo). Debajo, el tiempo medio por ítem: si baja con el mismo acierto, vas más rápido."}));
+  if (!used.length){ box.append(el("p",{class:"muted",text:"Haz algún bloque o el simulacro de 12 minutos y aquí verás cómo mejoras cada semana."})); return; }
+  const fmtW = w=>{ const d = new Date(w); return d.getDate()+"/"+(d.getMonth()+1); };
+  const tb = el("table",{class:"tbl",style:"width:100%;border-collapse:collapse;font-size:.85rem"});
+  tb.append(el("tr",{},[el("th",{text:"",style:"text-align:left"}), ...weeks.map(w=>el("th",{class:"n",style:"font-weight:600;color:var(--ink-2);padding:4px 2px",text:w===w0?"esta":fmtW(w)}))]));
+  used.forEach(k=>{
+    tb.append(el("tr",{style:"border-top:1px solid var(--line)"},[el("td",{style:"padding:7px 4px 7px 0",text:KIND_NAMES[k]||k}), ...weeks.map(w=>{ const c = cell[k+"|"+w];
+      if (!c) return el("td",{class:"n muted",style:"text-align:center",text:"·"});
+      const p = Math.round(100*c.s/c.t), sec = c.ms ? (c.ms/c.t/1000).toFixed(1)+" s" : "";
+      return el("td",{class:"n",style:"text-align:center;padding:6px 2px;line-height:1.25"},[el("div",{style:"font-weight:650;color:"+(p<50?"var(--bad)":p>=75?"var(--ok)":"var(--ink)"),text:p+"%"}), el("div",{class:"muted",style:"font-size:.72rem",text:sec})]); })]));
+  });
+  box.append(el("div",{style:"overflow-x:auto"},[tb]));
+}
 function tripEnd(aborted){
   clearInterval(TRIP.iv);
   const mins = Math.max(1, Math.round((now()-TRIP.t0)/60000));
@@ -2376,9 +2463,9 @@ function tripEnd(aborted){
     el("p",{class:"muted",text: streak().n>1 ? "Racha: "+streak().n+" días seguidos." : "Primer día de racha. Mañana, otra sesión."})
   ]));
   TRIP.act = {choose:()=>{}, next:tripClose};
-  act.append(tripBtn("Cerrar","",tripClose), tripBtn(TRIP.mode==="trampas" ? "Otra ronda" : TRIP.mode==="ingles" ? "Seguir" : "5 min más","primary",()=>startTrip(TRIP.mode==="trampas"||TRIP.mode==="ingles"?0:5, TRIP.mode)));
+  act.append(tripBtn("Cerrar","",tripClose), tripBtn(TRIP.mode==="trampas" ? "Otra ronda" : TRIP.mode==="ingles" ? "Seguir" : "5 min más","primary",()=>startTrip(TRIP.mode==="trampas"||TRIP.mode==="ingles"?0:5, TRIP.mode, TRIP.grp)));
 }
-function tripClose(){ clearInterval(TRIP.iv); TRIP.on = false; TRIP.act = null; $("#trip").hidden = true; document.body.classList.remove("trip-open"); renderTrayecto(); renderHoy(); }
+function tripClose(){ clearInterval(TRIP.iv); TRIP.on = false; TRIP.act = null; $("#trip").hidden = true; document.body.classList.remove("trip-open"); renderTrayecto(); renderHoy(); if (current==="debiles") renderDebiles(); }
 document.addEventListener("keydown", e=>{
   if (!TRIP.on || !TRIP.act || e.repeat || typing(e)) return;
   const idx = ["1","2","3","4"].indexOf(e.key);
@@ -2390,7 +2477,7 @@ document.addEventListener("keydown", e=>{
 /* --- pestaña Trayecto --- */
 const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches));
 if (STANDALONE) document.documentElement.classList.add("standalone");
-$("#sync").addEventListener("click", ()=>{ show(ghKeyRaw() ? "trayecto" : "mas"); setTimeout(()=>{ const g = $("#trGh"); if (g && !g.hidden) g.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); });
+$("#sync").addEventListener("click", ()=>{ show("mas"); setTimeout(()=>{ const g = $("#trGh"); if (g && !g.hidden) g.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); });
 function renderTrayecto(){
   renderEnLoop();
   const box = $("#trTraps"); if (!box) return;
