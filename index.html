@@ -782,9 +782,9 @@ const BUILTIN = [
 /* ---------- almacenamiento ---------- */
 const LS = "atc-trainer-v1";
 let db = null, mode = "local";
-let SRS = {}, RESULTS = [], CUSTOM = [], TPROG = {}, TRAP = {};
-function lsLoad(){ try{ const d=JSON.parse(localStorage.getItem(LS)||"{}"); SRS=d.srs||{}; RESULTS=d.results||[]; CUSTOM=d.cards||[]; TPROG=d.temas||{}; TRAP=d.trampas||{}; }catch(e){} }
-function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({srs:SRS,results:RESULTS,cards:CUSTOM,temas:TPROG,trampas:TRAP})); }catch(e){} if (typeof ghLater==="function") ghLater(); }
+let SRS = {}, RESULTS = [], CUSTOM = [], TPROG = {}, TRAP = {}, SEEN = {};
+function lsLoad(){ try{ const d=JSON.parse(localStorage.getItem(LS)||"{}"); SRS=d.srs||{}; RESULTS=d.results||[]; CUSTOM=d.cards||[]; TPROG=d.temas||{}; TRAP=d.trampas||{}; SEEN=d.seen||{}; }catch(e){} }
+function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({srs:SRS,results:RESULTS,cards:CUSTOM,temas:TPROG,trampas:TRAP,seen:SEEN})); }catch(e){} if (typeof ghLater==="function") ghLater(); }
 function saveTprog(id){ lsSave(); if (db) db.collection("temas").doc(id).set(TPROG[id]).catch(()=>{}); }
 function localMsg(){
   let gh = null; try{ gh = JSON.parse(localStorage.getItem(LS+"-gh")||"null"); }catch(e){}
@@ -1720,22 +1720,39 @@ function renderTemaDetail(){
   const head = el("div",{class:"panel"},[
     el("button",{class:"btn soft",style:"align-self:flex-start;padding:6px 12px",text:"‹ Todos los temas",onclick:()=>{ temaSel=null; renderTemas(); window.scrollTo(0,0); }}),
     el("div",{class:"row",style:"gap:16px;flex-wrap:nowrap;align-items:center"},[ring(pct, 64, pct>=100), el("div",{style:"min-width:0"},[el("div",{class:"crumb muted",style:"font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em",text:"Tema "+t.n}), el("h2",{text:t.titulo})])]),
-    el("p",{class:"muted",text: p && p.attempts ? "Intentos: "+p.attempts+". Mejor nota: "+p.best+" %."+(p.passed?" Superado.":" Necesitas un 70 % para pasar al tema "+(t.n+1)+".") : "Lee el resumen, repasa las tarjetas y haz el test cuando te veas preparado. "+t.preguntas.length+" preguntas en el banco; cada test saca 20 al azar."}),
+    el("p",{class:"muted",text: p && p.attempts ? "Intentos: "+p.attempts+". Mejor nota: "+p.best+" %."+(p.passed?" Superado.":" Necesitas un 70 % para pasar al tema "+(t.n+1)+".") : "Lee el resumen, repasa las tarjetas y haz el test cuando te veas preparado. "+t.preguntas.length+" preguntas en el banco; cada test las saca al azar."}),
     el("div",{class:"row"},[
-      el("button",{class:"btn primary",text:"Hacer test de 20",onclick:()=>startTemaTest(t)}),
+      el("span",{class:"muted",style:"flex-basis:100%;font-size:.88rem",text:(c=>"Test al azar: salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+" falladas por dominar":"")+").")(temaCounts(t))}),
+      el("button",{class:"btn",text:"Test de 10",onclick:()=>startTemaTest(t,10)}),
+      el("button",{class:"btn primary",text:"Test de 20",onclick:()=>startTemaTest(t,20)}),
+      el("button",{class:"btn",text:"Test de 30",onclick:()=>startTemaTest(t,30)}),
       el("button",{class:"btn",text:"Estudiar sus "+t.tarjetas.length+" tarjetas",onclick:()=>{ refreshCards(); $("#repTema").value = "T"+t.n+" · "+t.titulo; show("repaso"); }})
     ])
   ]);
   const res = el("div",{class:"panel"},[el("h3",{text:"Resumen"}), el("ul",{class:"prose",style:"margin:0;padding-left:20px"}, t.resumen.map(r=>el("li",{text:r})))]);
   box.append(head, audioPanel(t), res);
 }
-function startTemaTest(t){
-  const qs = shuffle(t.preguntas.slice()).slice(0, TEST_N);
+function temaPick(t, n){
+  const all = t.preguntas.map(q=>({q, id:"q"+t.n+"-"+hsh(q.q)}));
+  const failed = shuffle(all.filter(x=>isTrap(x.id))).slice(0, Math.ceil(n/3));
+  const used = new Set(failed.map(x=>x.id));
+  const rest = shuffle(all.filter(x=>!used.has(x.id))).sort((a,b)=>(SEEN[a.id]||0)-(SEEN[b.id]||0));
+  return shuffle(failed.concat(rest.slice(0, n-failed.length))).map(x=>x.q);
+}
+function temaCounts(t){
+  let unseen = 0, fail = 0;
+  t.preguntas.forEach(q=>{ const id = "q"+t.n+"-"+hsh(q.q); if (!SEEN[id] && !TRAP[id]) unseen++; if (isTrap(id)) fail++; });
+  return {unseen, fail};
+}
+function startTemaTest(t, n){
+  n = Math.min(n || TEST_N, t.preguntas.length);
+  const qs = temaPick(t, n);
   runBlock($("#temaRun"), $("#temaMenu"), {
     kind:"tema"+t.n, title:"Test tema "+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
     gen:(i)=>{ const q = qs[i]; const opts = shuffle(q.o.slice()); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+t.titulo, prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
     onDone:(score,total,aborted)=>{
       if (aborted) return {ok:false, text:"Test abandonado: no cuenta para desbloquear el siguiente tema."};
+      if (total < TEST_N){ const pct = Math.round(100*score/total); return {ok: pct>=PASS*100, text: pct+" % en un test corto de "+total+". Para desbloquear el siguiente tema cuenta un test de 20 o 30."}; }
       const pct = Math.round(100*score/total), id = tid(t.n);
       const prev = TPROG[id] || {best:0, passed:false, attempts:0};
       const wasPassed = prev.passed;
@@ -2189,6 +2206,7 @@ function enIds(){ return ENQ.map(q=>"e-"+hsh(q.q)); }
 /* --- preguntas trampa: las que fallas. Salen del banco cuando aciertas 2 veces seguidas --- */
 const trapQ = {};
 function trapRecord(id, ok){
+  SEEN[id] = (SEEN[id]||0)+1;
   const t = TRAP[id];
   if (ok && !t) return;
   const n = t || {m:0, s:0};
@@ -2517,7 +2535,7 @@ async function renderOffline(){
 }
 
 /* --- pasar el progreso entre dispositivos --- */
-function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, audio:ASTATE}); }
+function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE}); }
 function mergeData(d){
   if (!d || d.app!=="entrenador-atc") throw new Error("formato");
   let n = 0;
@@ -2530,6 +2548,7 @@ function mergeData(d){
   RESULTS.sort((a,b)=>a.at-b.at);
   const ids = new Set(CUSTOM.map(c=>c.id));
   (d.cards||[]).forEach(c=>{ if (c && c.id && !ids.has(c.id)){ CUSTOM.push(c); n++; if (db) db.collection("cards").doc(c.id).set({tema:c.tema,q:c.q,a:c.a,src:c.src||"",created:c.created||now()}).catch(()=>{}); } });
+  for (const id in (d.seen||{})){ if ((d.seen[id]||0) > (SEEN[id]||0)){ SEEN[id] = d.seen[id]; n++; } }
   for (const id in (d.trampas||{})){ const a = d.trampas[id]; if (!TRAP[id] || (a.last||0) > (TRAP[id].last||0)){ TRAP[id] = a; n++; if (db) db.collection("trampas").doc(id).set(a).catch(()=>{}); } }
   const ap = (d.audio && d.audio.pos) || {}; ASTATE.pos = ASTATE.pos || {};
   for (const src in ap){ const a = ap[src], b = ASTATE.pos[src]; if (!b || (a.done && !b.done) || (!b.done && (a.t||0) > (b.t||0))){ ASTATE.pos[src] = a; n++; } }
