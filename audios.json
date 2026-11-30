@@ -211,6 +211,30 @@
    "titulo": "Inglés C1 para la entrevista y vocabulario de la profesión",
    "src": "audios/ingles/Ingles_Parte5.mp3?v=34b87519",
    "seg": 467
+  },
+  {
+   "parte": 6,
+   "titulo": "Phrasal verbs de nivel C1",
+   "src": "audios/ingles/Ingles_Parte6.mp3?v=f6c920ef",
+   "seg": 1075
+  },
+  {
+   "parte": 7,
+   "titulo": "Los errores de gramática más típicos en el nivel C1",
+   "src": "audios/ingles/Ingles_Parte7.mp3?v=e7c1a07f",
+   "seg": 807
+  },
+  {
+   "parte": 8,
+   "titulo": "Colocaciones y falsos amigos",
+   "src": "audios/ingles/Ingles_Parte8.mp3?v=6877bf37",
+   "seg": 699
+  },
+  {
+   "parte": 9,
+   "titulo": "Conectores y preposiciones",
+   "src": "audios/ingles/Ingles_Parte9.mp3?v=02da29b2",
+   "seg": 663
   }
  ]
 }
