@@ -235,6 +235,17 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .item .ico.bad{background:var(--bad-bg);color:var(--bad)}
 .item .ico.warn{background:var(--warn-bg);color:var(--warn)}
 .item .val{font:700 .9rem var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.secpick{display:flex;flex-direction:column;gap:6px}
+.secpick label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);cursor:pointer}
+.secpick label.on{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));background:color-mix(in srgb,var(--accent) 9%,var(--panel))}
+.secpick input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:0}
+.secpick .tx{display:flex;flex-direction:column;min-width:0;flex:1}
+.secpick .tx b{font-weight:600;line-height:1.25}
+.secpick .tx span{font-size:.8rem;color:var(--ink-2)}
+.secgo{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:10px;margin:0 -22px -22px;padding:14px 22px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
+.secgo .row{flex-wrap:nowrap}.secgo .btn{flex:1;justify-content:center;white-space:nowrap;padding-left:8px;padding-right:8px;min-height:48px}
+@media (max-width:899px){.secgo{bottom:calc(var(--bnav) + env(safe-area-inset-bottom,0px))}}
+@media (max-width:520px){.secgo{margin:0 -18px -18px;padding:12px 18px 18px}}
 .courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .course{position:relative;display:flex;flex-direction:column;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);cursor:pointer;color:inherit;font:inherit;transition:transform .12s,box-shadow .12s,border-color .12s}
 .course:hover:not(:disabled){transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
@@ -1537,7 +1548,7 @@ function temaCards(){
 async function loadTemas(){
   const res = await Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null)));
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
-  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; });
+  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
 }
@@ -1726,11 +1737,69 @@ function renderTemaDetail(){
       el("button",{class:"btn",text:"Test de 10",onclick:()=>startTemaTest(t,10)}),
       el("button",{class:"btn primary",text:"Test de 20",onclick:()=>startTemaTest(t,20)}),
       el("button",{class:"btn",text:"Test de 30",onclick:()=>startTemaTest(t,30)}),
+      (t.secciones && t.secciones.length) ? el("button",{class:"btn",text:"Test personalizado (por apartados)",onclick:()=>renderTemaCustom(t)}) : null,
       el("button",{class:"btn",text:"Estudiar sus "+t.tarjetas.length+" tarjetas",onclick:()=>{ refreshCards(); $("#repTema").value = "T"+t.n+" · "+t.titulo; show("repaso"); }})
     ])
   ]);
   const res = el("div",{class:"panel"},[el("h3",{text:"Resumen"}), el("ul",{class:"prose",style:"margin:0;padding-left:20px"}, t.resumen.map(r=>el("li",{text:r})))]);
   box.append(head, audioPanel(t), res);
+}
+function secKey(n){ return LS+"-sec"+n; }
+function loadSecSel(t){ try{ const v = JSON.parse(localStorage.getItem(secKey(t.n))||"null"); if (Array.isArray(v)) return new Set(v.filter(id=>t.secciones.some(s=>s.id===id))); }catch(e){} return new Set(); }
+function saveSecSel(t, sel){ try{ localStorage.setItem(secKey(t.n), JSON.stringify([...sel])); }catch(e){} }
+function renderTemaCustom(t){
+  const box = $("#temaDetail"); box.hidden = false; box.textContent = "";
+  const sel = loadSecSel(t);
+  const stats = {};
+  t.secciones.forEach(s=>stats[s.id]={n:0,unseen:0,fail:0});
+  t.preguntas.forEach(q=>{ const st = stats[q.s]; if (!st) return; const id = "q"+t.n+"-"+hsh(q.q); st.n++; if (!SEEN[id] && !TRAP[id]) st.unseen++; if (isTrap(id)) st.fail++; });
+  const list = el("div",{class:"secpick"});
+  const info = el("p",{class:"muted",style:"margin:0"});
+  const starts = el("div",{class:"row"});
+  function total(){ let n=0; sel.forEach(id=>n+=(stats[id]||{n:0}).n); return n; }
+  function refresh(){
+    [...list.children].forEach(lb=>{ const on = sel.has(lb.dataset.id); lb.classList.toggle("on", on); lb.querySelector("input").checked = on; });
+    const n = total();
+    info.textContent = sel.size ? sel.size+" apartado"+(sel.size>1?"s":"")+" · "+n+" preguntas disponibles. Salen primero las falladas y las que no has visto." : "Marca uno o más apartados del índice.";
+    starts.textContent = "";
+    [10,20,30].forEach(k=>{ const m = Math.min(k,n); starts.append(el("button",{class:"btn"+(k===20?" primary":""),disabled:!n || (k>10 && n<=k-10),text:n && n<k ? "Test de "+m : "Test de "+k,onclick:()=>{ saveSecSel(t, sel); startTemaCustom(t, sel, k); }})); });
+    saveSecSel(t, sel);
+  }
+  t.secciones.forEach(s=>{
+    const st = stats[s.id];
+    const inp = el("input",{type:"checkbox"});
+    const lb = el("label",{},[inp, el("span",{class:"tx"},[el("b",{text:s.t}), el("span",{text:st.n+" preguntas"+(st.unseen?" · "+st.unseen+" sin ver":"")+(st.fail?" · "+st.fail+" falladas":"")})])]);
+    lb.dataset.id = s.id;
+    inp.addEventListener("change",()=>{ inp.checked ? sel.add(s.id) : sel.delete(s.id); refresh(); });
+    list.append(lb);
+  });
+  box.append(el("div",{class:"panel"},[
+    el("button",{class:"btn soft",style:"align-self:flex-start;padding:6px 12px",text:"‹ Tema "+t.n,onclick:()=>{ renderTemas(); window.scrollTo(0,0); }}),
+    el("div",{style:"min-width:0"},[el("div",{class:"crumb muted",style:"font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em",text:"Tema "+t.n+" · Test personalizado"}), el("h2",{text:"Elige los apartados"})]),
+    el("div",{class:"row"},[
+      el("button",{class:"btn soft",text:"Todos",onclick:()=>{ t.secciones.forEach(s=>sel.add(s.id)); refresh(); }}),
+      el("button",{class:"btn soft",text:"Ninguno",onclick:()=>{ sel.clear(); refresh(); }}),
+      el("button",{class:"btn soft",text:"Solo con fallos",onclick:()=>{ sel.clear(); t.secciones.forEach(s=>{ if (stats[s.id].fail) sel.add(s.id); }); refresh(); }})
+    ]),
+    list, el("div",{class:"secgo"},[info, starts])
+  ]));
+  refresh(); window.scrollTo(0,0);
+}
+function startTemaCustom(t, sel, n){
+  const sub = Object.assign({}, t, {preguntas: t.preguntas.filter(q=>sel.has(q.s))});
+  n = Math.min(n, sub.preguntas.length); if (!n) return;
+  const qs = temaPick(sub, n);
+  const names = t.secciones.filter(s=>sel.has(s.id)).map(s=>s.t);
+  runBlock($("#temaRun"), $("#temaMenu"), {
+    kind:"tema"+t.n+"p", title:"Test personalizado T"+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
+    gen:(i)=>{ const q = qs[i]; const opts = shuffle(q.o.slice()); const sc = t.secciones.find(s=>s.id===q.s); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+(sc?sc.t:t.titulo), prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
+    onDone:(score,total,aborted)=>{
+      if (aborted) return {ok:false, text:"Test abandonado."};
+      const pct = Math.round(100*score/total);
+      return {ok: pct>=PASS*100, text: pct+" % en "+(names.length>2 ? names.length+" apartados" : names.join(" y "))+". El test personalizado no cuenta para desbloquear temas; para eso, haz un test de 20 o 30 del tema entero."};
+    },
+    onBack:()=>renderTemaCustom(t)
+  });
 }
 function temaPick(t, n){
   const all = t.preguntas.map(q=>({q, id:"q"+t.n+"-"+hsh(q.q)}));
