@@ -3,153 +3,153 @@
   {
    "parte": 1,
    "titulo": "La OACI y su documentación",
-   "src": "audios/tema01/Tema01_Parte1.mp3?v=dff4d2f8",
-   "seg": 515
+   "src": "audios/tema01/Tema01_Parte1.mp3?v=de824de1",
+   "seg": 511
   },
   {
    "parte": 2,
    "titulo": "EUROCONTROL, la Unión Europea, el Cielo Único y EASA",
-   "src": "audios/tema01/Tema01_Parte2.mp3?v=f81f01e8",
-   "seg": 607
+   "src": "audios/tema01/Tema01_Parte2.mp3?v=3d40ee2f",
+   "seg": 600
   },
   {
    "parte": 3,
    "titulo": "Las instituciones españolas",
-   "src": "audios/tema01/Tema01_Parte3.mp3?v=a5c41a06",
-   "seg": 571
+   "src": "audios/tema01/Tema01_Parte3.mp3?v=f1d6fde5",
+   "seg": 569
   },
   {
    "parte": 4,
    "titulo": "El derecho aeronáutico, los convenios y las libertades del aire",
-   "src": "audios/tema01/Tema01_Parte4.mp3?v=f84208f0",
-   "seg": 504
+   "src": "audios/tema01/Tema01_Parte4.mp3?v=d4a6f7de",
+   "seg": 501
   },
   {
    "parte": 5,
    "titulo": "La normativa española y el test del tema",
-   "src": "audios/tema01/Tema01_Parte5.mp3?v=ab315db2",
-   "seg": 545
+   "src": "audios/tema01/Tema01_Parte5.mp3?v=2abe527d",
+   "seg": 543
   }
  ],
  "2": [
   {
    "parte": 1,
    "titulo": "La red AFTN y los indicadores de lugar OACI",
-   "src": "audios/tema02/Tema02_Parte1.mp3?v=92ae76f1",
-   "seg": 809
+   "src": "audios/tema02/Tema02_Parte1.mp3?v=7a21782e",
+   "seg": 781
   },
   {
    "parte": 2,
    "titulo": "Compañías, matrículas, códigos IATA y la aeronave por fuera",
-   "src": "audios/tema02/Tema02_Parte2.mp3?v=cf7a74de",
-   "seg": 716
+   "src": "audios/tema02/Tema02_Parte2.mp3?v=259b9f90",
+   "seg": 684
   },
   {
    "parte": 3,
    "titulo": "Tipos de aeronave, estela turbulenta y test",
-   "src": "audios/tema02/Tema02_Parte3.mp3?v=336bbb8c",
-   "seg": 677
+   "src": "audios/tema02/Tema02_Parte3.mp3?v=8470bb7a",
+   "seg": 669
   }
  ],
  "3": [
   {
    "parte": 1,
    "titulo": "El servicio meteorológico y las propiedades del aire",
-   "src": "audios/tema03/Tema03_Parte1.mp3?v=14f1bf96",
-   "seg": 521
+   "src": "audios/tema03/Tema03_Parte1.mp3?v=d333b732",
+   "seg": 516
   },
   {
    "parte": 2,
    "titulo": "Capas, estabilidad, atmósfera estándar y altimetría",
-   "src": "audios/tema03/Tema03_Parte2.mp3?v=c0f1d6b6",
-   "seg": 426
+   "src": "audios/tema03/Tema03_Parte2.mp3?v=8bf342fd",
+   "seg": 420
   },
   {
    "parte": 3,
    "titulo": "Vientos, presiones, frentes, nubes y visibilidad",
-   "src": "audios/tema03/Tema03_Parte3.mp3?v=6ee872f2",
-   "seg": 564
+   "src": "audios/tema03/Tema03_Parte3.mp3?v=cbe3a127",
+   "seg": 563
   },
   {
    "parte": 4,
    "titulo": "Fenómenos peligrosos para el vuelo y test",
-   "src": "audios/tema03/Tema03_Parte4.mp3?v=68e485de",
-   "seg": 720
+   "src": "audios/tema03/Tema03_Parte4.mp3?v=1028588a",
+   "seg": 718
   }
  ],
  "4": [
   {
    "parte": 1,
    "titulo": "La Tierra, la navegación básica y las proyecciones",
-   "src": "audios/tema04/Tema04_Parte1.mp3?v=74ddfea1",
-   "seg": 601
+   "src": "audios/tema04/Tema04_Parte1.mp3?v=7a1ee34f",
+   "seg": 598
   },
   {
    "parte": 2,
    "titulo": "Las cartas aeronáuticas",
-   "src": "audios/tema04/Tema04_Parte2.mp3?v=713be64d",
-   "seg": 619
+   "src": "audios/tema04/Tema04_Parte2.mp3?v=045c4cb1",
+   "seg": 602
   }
  ],
  "5": [
   {
    "parte": 1,
    "titulo": "Conceptos, técnicas de navegación y PBN",
-   "src": "audios/tema05/Tema05_Parte1.mp3?v=6c1cefdf",
-   "seg": 462
+   "src": "audios/tema05/Tema05_Parte1.mp3?v=bd8120b1",
+   "seg": 441
   },
   {
    "parte": 2,
    "titulo": "Radioayudas y ayudas visuales",
-   "src": "audios/tema05/Tema05_Parte2.mp3?v=1d4c6449",
-   "seg": 518
+   "src": "audios/tema05/Tema05_Parte2.mp3?v=55d3803f",
+   "seg": 494
   },
   {
    "parte": 3,
    "titulo": "Satélites, sistemas autónomos y vigilancia",
-   "src": "audios/tema05/Tema05_Parte3.mp3?v=8f163e2d",
-   "seg": 718
+   "src": "audios/tema05/Tema05_Parte3.mp3?v=5bbbe3ff",
+   "seg": 688
   }
  ],
  "6": [
   {
    "parte": 1,
    "titulo": "El plan de vuelo y sus mensajes",
-   "src": "audios/tema06/Tema06_Parte1.mp3?v=66727732",
-   "seg": 479
+   "src": "audios/tema06/Tema06_Parte1.mp3?v=1be97de4",
+   "seg": 458
   },
   {
    "parte": 2,
    "titulo": "Gestión de capacidad y afluencia, y uso flexible del espacio aéreo",
-   "src": "audios/tema06/Tema06_Parte2.mp3?v=de37178a",
-   "seg": 726
+   "src": "audios/tema06/Tema06_Parte2.mp3?v=e335d0da",
+   "seg": 699
   }
  ],
  "7": [
   {
    "parte": 1,
    "titulo": "ENAIRE, su estrategia, el Cielo Único y la formación",
-   "src": "audios/tema07/Tema07_Parte1.mp3?v=0acb9288",
-   "seg": 671
+   "src": "audios/tema07/Tema07_Parte1.mp3?v=880c9d4b",
+   "seg": 658
   }
  ],
  "8": [
   {
    "parte": 1,
    "titulo": "Conceptos, modelos y visión sistémica de la seguridad",
-   "src": "audios/tema08/Tema08_Parte1.mp3?v=9a6c69cf",
+   "src": "audios/tema08/Tema08_Parte1.mp3?v=558245a0",
    "seg": 508
   },
   {
    "parte": 2,
    "titulo": "Equipo, cognición y comunicación",
-   "src": "audios/tema08/Tema08_Parte2.mp3?v=776a8a61",
+   "src": "audios/tema08/Tema08_Parte2.mp3?v=6baf8c7c",
    "seg": 406
   },
   {
    "parte": 3,
    "titulo": "Fatiga, estrés y error humano",
-   "src": "audios/tema08/Tema08_Parte3.mp3?v=ee4a7e2e",
+   "src": "audios/tema08/Tema08_Parte3.mp3?v=f4e66805",
    "seg": 692
   }
  ],
@@ -157,28 +157,28 @@
   {
    "parte": 1,
    "titulo": "Principios, velocidades, fuerzas y pérdida",
-   "src": "audios/tema09/Tema09_Parte1.mp3?v=3065118b",
-   "seg": 435
+   "src": "audios/tema09/Tema09_Parte1.mp3?v=67148375",
+   "seg": 431
   },
   {
    "parte": 2,
    "titulo": "El ala, ejes, mandos y actuaciones en despegue y aterrizaje",
-   "src": "audios/tema09/Tema09_Parte2.mp3?v=d3cbb0e7",
-   "seg": 621
+   "src": "audios/tema09/Tema09_Parte2.mp3?v=a52e2b44",
+   "seg": 619
   }
  ],
  "10": [
   {
    "parte": 1,
    "titulo": "Normativa, el sistema UAS y las categorías de operación",
-   "src": "audios/tema10/Tema10_Parte1.mp3?v=cc1d6ce9",
-   "seg": 441
+   "src": "audios/tema10/Tema10_Parte1.mp3?v=3ddd71fa",
+   "seg": 432
   },
   {
    "parte": 2,
    "titulo": "Zonas geográficas, U-space y movilidad aérea",
-   "src": "audios/tema10/Tema10_Parte2.mp3?v=5e5ee070",
-   "seg": 690
+   "src": "audios/tema10/Tema10_Parte2.mp3?v=26491962",
+   "seg": 677
   }
  ],
  "en": [

@@ -429,6 +429,7 @@ body.trip-open{overflow:hidden}
       <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
       <p class="feedback" id="trMsg" hidden></p>
     </div>
+    <div class="panel" id="trEnLoop"></div>
     <div class="panel" id="trTraps"></div>
     <div class="panel">
       <h2>Escuchar</h2>
@@ -562,6 +563,7 @@ body.trip-open{overflow:hidden}
 
   <!-- INGLÉS -->
   <section class="view" id="v-ingles" hidden>
+    <div class="panel" id="enLoop"></div>
     <div class="panel" id="enMenu">
       <h2>Inglés aeronáutico</h2>
       <div class="grid" id="enKinds"></div>
@@ -2159,7 +2161,7 @@ let ENQ = [];                      // banco de inglés C1 (ingles.json)
 const QINDEX = {};                 // id -> {label, q:{q,o,e}, n}
 function indexQuestions(){
   TEMAS.forEach(t=>(t.preguntas||[]).forEach(q=>{ QINDEX["q"+t.n+"-"+hsh(q.q)] = {label:"Tema "+t.n+" · "+t.titulo, q, n:t.n}; }));
-  ENQ.forEach(q=>{ QINDEX["e-"+hsh(q.q)] = {label:"Inglés C1", q, n:0}; });
+  ENQ.forEach(q=>{ QINDEX["e-"+hsh(q.q)] = {label:"Inglés · "+(q.t||"Gramática y vocabulario"), q, n:0}; });
 }
 async function loadIngles(){
   try{ const r = await fetch("ingles.json"); ENQ = r.ok ? ((await r.json()).preguntas||[]) : []; }catch(e){ ENQ = []; }
@@ -2234,6 +2236,7 @@ function tripPlan(mode){
   const openQ = shuffle(openTemaIds());
   const en = shuffle(enIds());
   if (mode==="trampas") return {queue: traps.slice(0,15).map(id=>({type:"q", id}))};
+  if (mode==="ingles") return {queue: []};
   // mezcla: ~35 % tarjetas, ~25 % trampas, ~30 % temario (la mitad del tema en curso), ~10 % inglés
   const pools = [[due.concat(fresh).map(c=>({type:"card", c})), .35], [shuffle(traps.slice(0,30)).map(id=>({type:"q", id})), .25],
     [curQ.map(id=>({type:"q", id})), .15], [openQ.map(id=>({type:"q", id})), .15], [en.map(id=>({type:"q", id})), .10]];
@@ -2249,8 +2252,11 @@ function tripPlan(mode){
   return {queue};
 }
 function startTrip(min, mode){
-  if (!TEMAS.length){ alertTrip("Los temas aún se están cargando. Prueba en unos segundos."); return; }
+  if (mode==="ingles" && !ENQ.length){ alertTrip("Las preguntas de inglés aún se están cargando. Prueba en unos segundos."); return; }
+  if (mode!=="ingles" && !TEMAS.length){ alertTrip("Los temas aún se están cargando. Prueba en unos segundos."); return; }
   const plan = tripPlan(mode);
+  TRIP.seen = new Set(); TRIP.recent = []; TRIP.i = 0;
+  if (mode==="ingles") plan.queue = enMore([], 6);
   if (!plan.queue.length){ alertTrip(mode==="trampas" ? "No tienes preguntas trampa ahora mismo. Se llenan solas con los fallos de los tests." : "No hay nada que repasar todavía. Abre un tema primero."); return; }
   Object.assign(TRIP, {on:true, mode, min, end: min ? now()+min*60000 : 0, t0:now(), queue:plan.queue, i:0, ok:0, done:0, newTraps:0, act:null});
   $("#trip").hidden = false; document.body.classList.add("trip-open");
@@ -2260,7 +2266,7 @@ function startTrip(min, mode){
 function alertTrip(msg){ const m = $("#trMsg"); if (m){ m.textContent = msg; m.hidden = false; } }
 function tripClock(){
   const tm = $("#tripTime");
-  if (!TRIP.end){ tm.textContent = TRIP.done+" / "+TRIP.queue.length; return; }
+  if (!TRIP.end){ tm.textContent = TRIP.mode==="ingles" ? TRIP.done+" hechas" : TRIP.done+" / "+TRIP.queue.length; return; }
   const left = Math.max(0, Math.round((TRIP.end-now())/1000));
   tm.textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0");
   tm.classList.toggle("low", left<=30);
@@ -2270,7 +2276,8 @@ function tripBtn(text, cls, fn){ return el("button",{class:"btn "+(cls||""),oncl
 function tripNext(){
   const body = $("#tripBody"), act = $("#tripAct");
   body.textContent = ""; act.textContent = ""; act.className = "trip-act";
-  $("#tripCount").textContent = TRIP.done ? TRIP.ok+" / "+TRIP.done+" bien" : (TRIP.mode==="trampas" ? "Preguntas trampa" : "Trayecto "+TRIP.min+" min");
+  $("#tripCount").textContent = TRIP.done ? TRIP.ok+" / "+TRIP.done+" bien" : (TRIP.mode==="trampas" ? "Preguntas trampa" : TRIP.mode==="ingles" ? "Inglés sin fin" : "Trayecto "+TRIP.min+" min");
+  if (TRIP.mode==="ingles" && TRIP.i >= TRIP.queue.length-2) enMore(TRIP.queue, 6);
   if (tripTimeUp() || TRIP.i>=TRIP.queue.length) return tripEnd();
   const it = TRIP.queue[TRIP.i];
   if (it.type==="card"){
@@ -2287,9 +2294,11 @@ function tripNext(){
     TRIP.act = {choose:()=>{}, next:reveal};
     return;
   }
-  const q = qItem(it.id); if (!q){ TRIP.i++; return tripNext(); }
-  const wasTrap = isTrap(it.id);
-  body.append(el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label}),el("span",{text:wasTrap?"⚠ trampa · fallada "+TRAP[it.id].m+"×":""})]), el("div",{class:"q",text:q.prompt})]));
+  const q = it.type==="gen" ? it.q : qItem(it.id); if (!q){ TRIP.i++; return tripNext(); }
+  const wasTrap = !!it.id && isTrap(it.id), EN = TRIP.mode==="ingles";
+  if (it.id){ TRIP.seen.add(it.id); TRIP.recent.push(it.id); if (TRIP.recent.length>8) TRIP.recent.shift(); }
+  const tag = wasTrap ? (EN ? "⚠ la fallaste "+TRAP[it.id].m+"× · "+(TRAP[it.id].s||0)+"/2 aciertos" : "⚠ trampa · fallada "+TRAP[it.id].m+"×") : (it.again ? "↻ otra vez" : "");
+  body.append(el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label}),el("span",{text:tag})]), el("div",{class:"q",text:q.prompt})]));
   const fb = el("div",{class:"feedback",hidden:true}); body.append(fb);
   let done = false;
   const btns = q.options.map((o,k)=>tripBtn(o,"opt",()=>answer(k)));
@@ -2298,34 +2307,76 @@ function tripNext(){
     if (done) return; done = true;
     const ok = k===q.answer;
     if (!ok && !wasTrap) TRIP.newTraps++;
-    trapRecord(it.id, ok);
+    if (it.id) trapRecord(it.id, ok);
+    if (EN && !ok) TRIP.queue.splice(Math.min(TRIP.queue.length, TRIP.i+4+Math.floor(Math.random()*3)), 0, Object.assign({}, it, {again:true}));
     TRIP.done++; if (ok) TRIP.ok++;
     btns.forEach((b,j)=>{ b.disabled = true; if (j===q.answer) b.classList.add("ok"); else if (j===k) b.classList.add("bad"); });
     let moved = false;
     const go = ()=>{ if (moved || !TRIP.on) return; moved = true; TRIP.i++; tripNext(); };
-    if (ok){ setTimeout(go, 700); TRIP.act = {choose:()=>{}, next:go}; return; }
-    fb.hidden = false; fb.className = "feedback "+(ok?"ok":"bad"); fb.textContent = (ok?"Correcto. ":"Era: "+q.options[q.answer]+". ")+q.explain;
+    if (ok && !EN){ setTimeout(go, 700); TRIP.act = {choose:()=>{}, next:go}; return; }
+    let extra = "";
+    if (EN && it.id && TRAP[it.id] && TRAP[it.id].m>0){ const t = TRAP[it.id]; extra = ok ? ((t.s||0)>=2 ? " ✓ Dominada: sale de tus fallos." : " Te falta 1 acierto más para dominarla.") : " Volverá en unas preguntas."; }
+    else if (EN && !ok) extra = " Volverá en unas preguntas.";
+    fb.hidden = false; fb.className = "feedback "+(ok?"ok":"bad"); fb.textContent = (ok?"Correcto. ":"Era: "+q.options[q.answer]+". ")+q.explain+extra;
     const nx = tripBtn(tripTimeUp()?"Ver resumen":"Siguiente","primary",go); nx.classList.add("next");
     act.append(nx); fb.scrollIntoView({block:"nearest"});
     TRIP.act = {choose:()=>{}, next:go};
   }
   TRIP.act = {choose:answer, next:()=>{}};
 }
+/* --- inglés sin fin: una pregunta tras otra, explicación siempre; los fallos vuelven hasta dominarlos (2 aciertos seguidos) --- */
+function enStats(){
+  const ids = enIds(); let pend = 0, dom = 0;
+  ids.forEach(id=>{ const t = TRAP[id]; if (t && t.m>0){ if ((t.s||0)>=2) dom++; else pend++; } });
+  return {n: ids.length, pend, dom};
+}
+function enMore(queue, k){
+  const ids = enIds(), recent = new Set(TRIP.recent.concat(queue.slice(TRIP.i).map(x=>x.id)));
+  const traps = shuffle(ids.filter(id=>isTrap(id) && !recent.has(id)));
+  const fresh = shuffle(ids.filter(id=>!TRAP[id] && !TRIP.seen.has(id) && !recent.has(id)));
+  const any = shuffle(ids.filter(id=>!recent.has(id)));
+  for (let j=0; j<k; j++){
+    const r = Math.random();
+    if (r < .10){ const g = Math.random()<.5 ? genFrase() : genColacion(); queue.push({type:"gen", q:Object.assign({}, g, {label:"Inglés · Aeronáutico", explain:g.explain||""})}); continue; }
+    let id = null;
+    if (r < .50 && traps.length) id = traps.shift();
+    else if (fresh.length) id = fresh.shift();
+    else if (traps.length) id = traps.shift();
+    else id = any.shift();
+    if (!id) break;
+    queue.push({type:"q", id});
+  }
+  return queue;
+}
+function renderEnLoop(){
+  const st = ENQ.length ? enStats() : null;
+  ["#enLoop","#trEnLoop"].forEach(sel=>{
+    const box = $(sel); if (!box) return; box.textContent = "";
+    box.append(el("h2",{text:"Inglés sin fin"}),
+      el("p",{class:"muted",text:"Preguntas de inglés una detrás de otra, con la explicación en español después de cada respuesta. Las que fallas vuelven a salir a las pocas preguntas y en las siguientes sesiones, hasta que las aciertas dos veces seguidas. Paras cuando quieras."}),
+      st ? el("div",{class:"row",style:"gap:6px;flex-wrap:wrap"},[el("span",{class:"chip",text:st.n+" preguntas"}), el("span",{class:"chip",style:st.pend?"color:var(--bad);border-color:var(--bad)":"",text:st.pend+" fallos por dominar"}), el("span",{class:"chip",style:st.dom?"color:var(--ok);border-color:var(--ok)":"",text:st.dom+" dominadas"})]) : el("p",{class:"muted",text:"Cargando preguntas…"}),
+      el("div",{class:"row"},[el("button",{class:"btn primary big",onclick:()=>startTrip(0,"ingles")},["Empezar"])]));
+  });
+}
 function tripEnd(aborted){
   clearInterval(TRIP.iv);
   const mins = Math.max(1, Math.round((now()-TRIP.t0)/60000));
-  if (TRIP.done>=3 || (TRIP.done && !aborted)) saveResult({kind: TRIP.mode==="trampas" ? "trampas" : "trayecto", score:TRIP.ok, total:TRIP.done, ms:now()-TRIP.t0, at:now()});
+  if (TRIP.done>=3 || (TRIP.done && !aborted)) saveResult({kind: TRIP.mode==="trampas" ? "trampas" : TRIP.mode==="ingles" ? "ingles_sinfin" : "trayecto", score:TRIP.ok, total:TRIP.done, ms:now()-TRIP.t0, at:now()});
   if (aborted){ tripClose(); return; }
   const body = $("#tripBody"), act = $("#tripAct");
   body.textContent = ""; act.textContent = ""; act.className = "trip-act two";
-  const left = trapIds().length;
+  const left = trapIds().length, es = enStats();
+  if (TRIP.mode==="ingles") body.append(el("div",{class:"panel"},[
+    el("h2",{text: TRIP.done ? TRIP.ok+" de "+TRIP.done+" bien" : "Sesión terminada"}),
+    el("p",{class:"muted",text:mins+" min. "+(TRIP.newTraps ? TRIP.newTraps+" fallos nuevos guardados para repetir. " : "")+(es.pend ? "Te quedan "+es.pend+" preguntas de inglés por dominar." : "No te queda ningún fallo de inglés pendiente.")+(es.dom ? " Ya has dominado "+es.dom+"." : "")})
+  ])); else
   body.append(el("div",{class:"panel"},[
     el("h2",{text: TRIP.done ? TRIP.ok+" de "+TRIP.done+" bien" : "Sesión terminada"}),
     el("p",{class:"muted",text:mins+" min. "+(TRIP.newTraps ? TRIP.newTraps+" preguntas nuevas al banco de trampas. " : "")+(left ? "Te quedan "+left+" preguntas trampa." : "Banco de trampas vacío.")}),
     el("p",{class:"muted",text: streak().n>1 ? "Racha: "+streak().n+" días seguidos." : "Primer día de racha. Mañana, otra sesión."})
   ]));
   TRIP.act = {choose:()=>{}, next:tripClose};
-  act.append(tripBtn("Cerrar","",tripClose), tripBtn(TRIP.mode==="trampas" ? "Otra ronda" : "5 min más","primary",()=>startTrip(TRIP.mode==="trampas"?0:5, TRIP.mode)));
+  act.append(tripBtn("Cerrar","",tripClose), tripBtn(TRIP.mode==="trampas" ? "Otra ronda" : TRIP.mode==="ingles" ? "Seguir" : "5 min más","primary",()=>startTrip(TRIP.mode==="trampas"||TRIP.mode==="ingles"?0:5, TRIP.mode)));
 }
 function tripClose(){ clearInterval(TRIP.iv); TRIP.on = false; TRIP.act = null; $("#trip").hidden = true; document.body.classList.remove("trip-open"); renderTrayecto(); renderHoy(); }
 document.addEventListener("keydown", e=>{
@@ -2333,7 +2384,7 @@ document.addEventListener("keydown", e=>{
   const idx = ["1","2","3","4"].indexOf(e.key);
   if (idx>=0) return keyAct(e, ()=>TRIP.act.choose(idx));
   if (e.code==="Space" || e.key==="Enter") return keyAct(e, ()=>TRIP.act.next());
-  if (e.key==="Escape") return keyAct(e, ()=>tripEnd(true));
+  if (e.key==="Escape") return keyAct(e, ()=>tripEnd(TRIP.mode!=="ingles" || !TRIP.done));
 }, true);
 
 /* --- pestaña Trayecto --- */
@@ -2341,6 +2392,7 @@ const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia("
 if (STANDALONE) document.documentElement.classList.add("standalone");
 $("#sync").addEventListener("click", ()=>{ show(ghKeyRaw() ? "trayecto" : "mas"); setTimeout(()=>{ const g = $("#trGh"); if (g && !g.hidden) g.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); });
 function renderTrayecto(){
+  renderEnLoop();
   const box = $("#trTraps"); if (!box) return;
   const ids = trapIds();
   box.textContent = "";
@@ -2504,7 +2556,7 @@ function startMixto(host, menu, onBack){
 
 /* --- simulacro completo de la Fase 1 --- */
 const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:20*60}, ap:{n:24, secs:12*60}};
-Object.assign(KIND_NAMES, {simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto"});
+Object.assign(KIND_NAMES, {simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
 function net(p){ return p ? Math.max(0, p.s - p.w/3) : 0; }
 function simItemsTemario(){
   // 5 preguntas de cada uno de los 10 temas, como un examen que cubre todo el temario
@@ -2581,7 +2633,7 @@ function simChart(sims){
 $("#simStart").addEventListener("click", startSimF1);
 $("#mixtoBtn").addEventListener("click", ()=>startMixto($("#temaRun"), $("#temaMenu"), renderTemas));
 document.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click", ()=>startTrip(+b.dataset.trip)));
-$("#tripClose").addEventListener("click", ()=>tripEnd(true));
+$("#tripClose").addEventListener("click", ()=>tripEnd(TRIP.mode!=="ingles" || !TRIP.done));
 $("#trContinue").addEventListener("click", ()=>{
   const l = ASTATE.last; if (l && AUD[l.n]) plPlay(l.n, l.parte);
   else if (TEMAS.length){ const t = temaActual(), p = (AUD[t.n]||[]).find(x=>!audState(x.src).done) || (AUD[t.n]||[])[0]; if (p) plPlay(t.n, p.parte); }
