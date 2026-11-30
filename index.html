@@ -125,7 +125,12 @@ nav.tabs button svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:no
 nav.tabs button:hover{background:var(--panel-2)}
 nav.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent)}
 nav.tabs button .cnt{margin-left:auto;font:600 .72rem var(--f-mono);background:var(--accent);color:var(--accent-ink);border-radius:99px;padding:1px 7px}
-.side .sync{margin-top:auto;padding:12px 12px 0}
+.side .sync{margin-top:auto;padding:12px 12px 0;background:none;border:0;text-align:left;cursor:pointer}
+.side .sync:hover{color:var(--accent)}
+/* app instalada: la pantalla llega hasta la barra de estado; dejamos al menos 24 px aunque el sistema no informe */
+html.standalone .side{padding-top:calc(32px + max(env(safe-area-inset-top,0px),24px))}
+html.standalone .wrap{padding-top:calc(36px + max(env(safe-area-inset-top,0px),24px))}
+@media (max-width:899px){html.standalone .wrap{padding-top:8px}html.standalone .appbar{padding-top:calc(14px + max(env(safe-area-inset-top,0px),20px))}}
 .sync{font:500 .72rem var(--f-mono);color:var(--muted)}
 .main{flex:1;min-width:0}
 .wrap{max-width:1040px;margin:0 auto;padding:calc(36px + env(safe-area-inset-top,0px)) max(32px,env(safe-area-inset-right,0px)) 64px 32px}
@@ -345,7 +350,7 @@ body.trip-open{overflow:hidden}
 <aside class="side">
   <div class="brand"><span class="logo">ATC</span><span><b>Entrenador ATC</b><small>v0.6 · ENAIRE 2026</small></span></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
-  <span class="sync" id="sync">Cargando progreso…</span>
+  <button class="sync" id="sync" type="button">Cargando progreso…</button>
 </aside>
 <div class="main">
 <header class="appbar"><button class="back" id="appBack" aria-label="Volver" hidden>‹</button><h1 id="appTitle">Hoy</h1><span style="width:36px"></span></header>
@@ -769,6 +774,11 @@ let SRS = {}, RESULTS = [], CUSTOM = [], TPROG = {}, TRAP = {};
 function lsLoad(){ try{ const d=JSON.parse(localStorage.getItem(LS)||"{}"); SRS=d.srs||{}; RESULTS=d.results||[]; CUSTOM=d.cards||[]; TPROG=d.temas||{}; TRAP=d.trampas||{}; }catch(e){} }
 function lsSave(){ try{ localStorage.setItem(LS, JSON.stringify({srs:SRS,results:RESULTS,cards:CUSTOM,temas:TPROG,trampas:TRAP})); }catch(e){} if (typeof ghLater==="function") ghLater(); }
 function saveTprog(id){ lsSave(); if (db) db.collection("temas").doc(id).set(TPROG[id]).catch(()=>{}); }
+function localMsg(){
+  let gh = null; try{ gh = JSON.parse(localStorage.getItem(LS+"-gh")||"null"); }catch(e){}
+  if (gh && gh.gist) return "Sincronizando con tu GitHub…";
+  return localStorage.getItem("atc-movil-key") ? "Solo en este dispositivo · toca para sincronizar" : "Progreso guardado en este navegador";
+}
 function setSync(t){ $("#sync").textContent = t; const s2 = $("#sync2"); if (s2) s2.textContent = t; }
 const writeQ = {};
 function saveSrs(id){
@@ -793,7 +803,7 @@ async function initStore(){
   lsLoad(); refreshCards(); renderHoy();
   let api = null;
   try { api = window.claude && window.claude.use ? await window.claude.use("db") : null; } catch(e){ api = null; }
-  if (!api){ setSync("Progreso guardado en este navegador"); return; }
+  if (!api){ setSync(localMsg()); return; }
   const timer = setTimeout(()=>setSync("La base de datos tarda en responder; usando este navegador"), 10000);
   try{
     const [s, r, tp, tr] = await Promise.all([api.collection("srs").get(), api.collection("results").get(), api.collection("temas").get().catch(()=>({docs:[]})), api.collection("trampas").get().catch(()=>({docs:[]}))]);
@@ -829,7 +839,7 @@ async function initStore(){
     }, ()=>{});
     lsSave(); renderHoy(); refreshCards(); renderTrayecto(); renderSim();
     setSync("Progreso sincronizado en tu cuenta");
-  }catch(e){ clearTimeout(timer); setSync("Progreso guardado en este navegador"); }
+  }catch(e){ clearTimeout(timer); setSync(localMsg()); }
 }
 
 /* ---------- pestañas ---------- */
@@ -2326,6 +2336,8 @@ document.addEventListener("keydown", e=>{
 
 /* --- pestaña Trayecto --- */
 const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches));
+if (STANDALONE) document.documentElement.classList.add("standalone");
+$("#sync").addEventListener("click", ()=>{ show(ghKeyRaw() ? "trayecto" : "mas"); setTimeout(()=>{ const g = $("#trGh"); if (g && !g.hidden) g.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); });
 function renderTrayecto(){
   const box = $("#trTraps"); if (!box) return;
   const ids = trapIds();
