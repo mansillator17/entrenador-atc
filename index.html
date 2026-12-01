@@ -154,7 +154,6 @@ html.standalone .wrap{padding-top:calc(36px + max(env(safe-area-inset-top,0px),2
   #bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   #bnav button[aria-current="true"]{color:var(--accent)}
   #bnav .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:99px;background:var(--bad);color:#fff;font:700 .62rem/16px var(--f-body);padding:0 4px}
-  body.has-player #bnav{display:none}
 }
 
 /* ---- bloques ---- */
@@ -273,6 +272,19 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .tile.featured{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:0}
 .tile.featured span{color:rgba(255,255,255,.85)}
 .tile.featured .ico{background:rgba(255,255,255,.18);color:#fff}
+.sec-h{margin:10px 2px -6px;font:650 .8rem var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.sec-h:first-child{margin-top:0}
+.tsel{display:flex;flex-direction:column;gap:12px}
+.tsel .seg{align-self:flex-start}
+.tsel .seg button{min-height:40px;padding:8px 16px}
+.tchips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tchips button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);color:var(--ink);font:600 .9rem var(--f-body);cursor:pointer;text-align:left}
+.tchips button small{font:500 .72rem var(--f-body);color:var(--muted)}
+.tchips button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.tchips button[aria-pressed="true"] small{color:var(--accent)}
+.tsel .quick{display:flex;gap:8px;flex-wrap:wrap}
+.tsel .quick button{padding:6px 12px;font-size:.82rem;min-height:36px}
+.tselnow{align-self:flex-start;border:0;background:var(--accent-soft);color:var(--accent);font:600 .8rem var(--f-body);padding:6px 12px;border-radius:99px;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font:600 .85rem var(--f-body);color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
@@ -323,18 +335,35 @@ details.plan[open] summary::after{transform:rotate(-90deg)}
 .keys{font-size:.8rem;color:var(--muted)}
 @media (hover:none){.keys,.kbd-note{display:none}}
 
-/* ---- reproductor ---- */
+/* ---- reproductor: mini en la parte de abajo; se despliega al tocarlo ---- */
 body.has-player .wrap{padding-bottom:170px}
-#player{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(16,24,40,.12);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+#player{position:fixed;left:0;right:0;bottom:0;z-index:19;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);box-shadow:0 -8px 30px rgba(16,24,40,.12);padding:12px max(16px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){#player{left:var(--side)}}
 #player .in{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-#player .top{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
-#player .ttl{font-weight:650;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-#player .ctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-#player .ctl button{padding:8px 12px;font-size:.85rem}
-#player #plPlay{min-width:96px}
-#player input[type=range]{width:100%;accent-color:var(--accent)}
-#player .tm{font:500 .75rem var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#player .mini{display:grid;grid-template-columns:44px minmax(0,1fr) 40px 40px;gap:8px;align-items:center}
+#player .round{width:44px;height:44px;min-height:0;padding:0;border-radius:99px;display:grid;place-items:center;font-size:1rem;line-height:1}
+#player .round svg{width:20px;height:20px;fill:currentColor;stroke:none}
+#player .ghost{width:40px;height:40px;min-height:0;padding:0;border-radius:99px;border:0;background:none;box-shadow:none;color:var(--muted);display:grid;place-items:center;font-size:1rem}
+#player .ghost svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+#player.open #plExpand svg{transform:rotate(180deg)}
+#player .info{display:flex;flex-direction:column;gap:1px;min-width:0;background:none;border:0;padding:2px 0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+#player .ttl{font-weight:650;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#player .tm{font:500 .74rem var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+#player .plbar{display:block;height:3px;border-radius:2px;background:var(--panel-2);overflow:hidden;margin:2px 4px 0}
+#player .plbar b{display:block;height:100%;width:0;background:var(--accent)}
+#player .more{display:none;flex-direction:column;gap:10px}
+#player.open .more{display:flex}
+#player.open .plbar{display:none}
+#player .ctl{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#player .ctl button{padding:8px 4px;font-size:.85rem;min-height:44px;white-space:nowrap}
+#player input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+@media (max-width:899px){
+  body.has-player .wrap{padding-bottom:calc(var(--bnavh,64px) + 96px)}
+  #player{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:calc(var(--bnavh,64px) + 8px);border:1px solid var(--line);border-radius:18px;padding:8px 10px}
+  #player.open{padding:12px 14px 14px}
+  .secgo{transition:bottom .2s}
+  body.has-player .secgo{bottom:calc(var(--bnavh,64px) + 84px)}
+}
 .parts{display:flex;flex-direction:column;gap:8px}
 .parts button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;justify-content:stretch}
 .parts button.now{border-color:var(--accent);background:var(--accent-soft)}
@@ -391,6 +420,7 @@ body.trip-open{overflow:hidden}
         <div class="panel">
           <h2>De camino al trabajo</h2>
           <p class="muted">Sesión a pantalla completa, a una mano: tarjetas, test y tus fallos.</p>
+          <button class="tselnow" id="hoyTrSel" data-go="trayecto"></button>
           <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
         </div>
         <div class="panel" id="hoyTema"></div>
@@ -430,15 +460,16 @@ body.trip-open{overflow:hidden}
     <div class="panel" id="dbTop"></div>
   </section>
 
-  <!-- MÁS (hub del móvil) -->
+  <!-- AJUSTES (hub del móvil) -->
   <section class="view" id="v-mas" hidden>
+    <h2 class="sec-h">General</h2>
     <div class="tiles">
+      <button class="tile" id="themeBtn" data-icon="moon"><b>Apariencia</b><span id="themeLbl">Automático</span></button>
       <button class="tile" data-go="mazo" data-icon="layers"><b>Tu mazo</b><span>Añade, importa o exporta tarjetas (Anki).</span></button>
       <button class="tile" data-go="tecnicas" data-icon="bulb"><b>Técnicas de estudio</b><span>Lo que funciona para memorizar y para el examen.</span></button>
-      <button class="tile" id="themeBtn" data-icon="moon"><b>Apariencia</b><span id="themeLbl">Automático</span></button>
     </div>
-    <p class="sync" id="sync2"></p>
-    <h2 class="sec-h" style="margin:22px 2px 10px;font-size:1.05rem">Guardar y sincronizar tu progreso</h2>
+    <h2 class="sec-h">Progreso y sincronización</h2>
+    <p class="sync" id="sync2" style="margin:-4px 2px 0"></p>
     <div class="panel" id="trGh" hidden>
       <h2>Sincronización automática</h2>
       <p class="muted" id="ghInfo"></p>
@@ -462,13 +493,23 @@ body.trip-open{overflow:hidden}
       <div class="row"><button class="btn" id="syMerge">Combinar</button></div>
       <p class="muted" id="syMsg" aria-live="polite"></p>
     </div>
+    <div class="panel prose" id="trInstall">
+      <h2>Instalarla en el iPhone</h2>
+      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
+        <li>Abre en Safari el enlace de la versión para el iPhone.</li>
+        <li>Toca el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».</li>
+        <li>Ábrela desde el icono: se ve a pantalla completa y funciona sin conexión.</li>
+        <li>En Temas, al final de la lista, descarga los audios que vayas a escuchar sin conexión.</li>
+      </ol>
+    </div>
   </section>
 
   <!-- TRAYECTO -->
   <section class="view" id="v-trayecto" hidden>
     <div class="panel">
       <h2>Sesión de trayecto</h2>
-      <p class="muted">Pantalla completa y respuestas abajo, para el pulgar. Mezcla tus tarjetas pendientes, preguntas de los temas abiertos (sobre todo del que estás estudiando), tus preguntas trampa y algo de inglés. Al acabar el tiempo termina la pregunta en curso y ves el resumen.</p>
+      <p class="muted">Pantalla completa y respuestas abajo, para el pulgar. Al acabar el tiempo termina la pregunta en curso y ves el resumen.</p>
+      <div id="trSel" class="tsel"></div>
       <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
       <p class="feedback" id="trMsg" hidden></p>
     </div>
@@ -477,21 +518,7 @@ body.trip-open{overflow:hidden}
     <div class="panel">
       <h2>Escuchar</h2>
       <p class="muted">Sigue el audio del temario donde lo dejaste. Suena con la pantalla bloqueada y se controla desde la pantalla de bloqueo.</p>
-      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button></div>
-      <div id="trOffline" hidden style="display:flex;flex-direction:column;gap:8px">
-        <h3>Audios sin conexión</h3>
-        <p class="muted">Descarga los temas que vayas a escuchar en el metro. Se guardan en el iPhone (unos 52 MB todo: los diez temas y el inglés).</p>
-        <div class="parts" id="trAudList"></div>
-      </div>
-    </div>
-    <div class="panel prose" id="trInstall">
-      <h2>Instalarla en el iPhone</h2>
-      <ol style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">
-        <li>Abre en Safari el enlace de la versión para el iPhone.</li>
-        <li>Toca el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».</li>
-        <li>Ábrela desde el icono: se ve a pantalla completa y funciona sin conexión.</li>
-        <li>En Trayecto, descarga los audios de los temas que vayas a escuchar.</li>
-      </ol>
+      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button><button class="btn" id="trDl" hidden>Descargar audios</button></div>
     </div>
   </section>
 
@@ -529,6 +556,11 @@ body.trip-open{overflow:hidden}
         <div class="row"><button class="btn" id="mixtoBtn">Test mixto de 20 (todos los temas abiertos)</button></div>
       </div>
       <div id="temaList" class="courses"></div>
+      <div class="panel" id="trOffline" hidden>
+        <div class="row" style="justify-content:space-between"><h2>Audios sin conexión</h2><span class="chip" id="offSum"></span></div>
+        <p class="muted">Descarga los temas que vayas a escuchar en el metro o sin cobertura. Se guardan en el iPhone; los que ya tienes salen con ✓.</p>
+        <div class="parts" id="trAudList"></div>
+      </div>
       <div id="temaDetail" hidden></div>
     </div>
     <div id="temaRun"></div>
@@ -690,15 +722,21 @@ body.trip-open{overflow:hidden}
 
 <div id="player" hidden>
   <div class="in">
-    <div class="top"><span class="ttl" id="plTitle"></span><span class="tm" id="plTime">0:00 / 0:00</span></div>
-    <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Posición del audio">
-    <div class="ctl">
-      <button class="btn" id="plBack" aria-label="Retroceder 15 segundos">−15 s</button>
-      <button class="btn primary" id="plPlay">Pausa</button>
-      <button class="btn" id="plFwd" aria-label="Avanzar 15 segundos">+15 s</button>
-      <button class="btn" id="plRate" aria-label="Velocidad">1×</button>
-      <button class="btn" id="plNext" aria-label="Siguiente parte">Parte ›</button>
-      <button class="btn" id="plClose" aria-label="Cerrar reproductor">✕</button>
+    <div class="mini">
+      <button class="btn primary round" id="plPlay" aria-label="Pausa"></button>
+      <button class="info" id="plInfo" aria-expanded="false" aria-controls="plMore"><span class="ttl" id="plTitle"></span><span class="tm" id="plTime">0:00 / 0:00</span></button>
+      <button class="ghost" id="plExpand" aria-label="Más controles"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+      <button class="ghost" id="plClose" aria-label="Cerrar reproductor"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <i class="plbar" aria-hidden="true"><b id="plBar"></b></i>
+    <div class="more" id="plMore">
+      <input type="range" id="plSeek" min="0" max="1000" value="0" aria-label="Posición del audio">
+      <div class="ctl">
+        <button class="btn" id="plBack" aria-label="Retroceder 15 segundos">−15 s</button>
+        <button class="btn" id="plFwd" aria-label="Avanzar 15 segundos">+15 s</button>
+        <button class="btn" id="plRate" aria-label="Velocidad">1×</button>
+        <button class="btn" id="plNext" aria-label="Siguiente parte">Parte ›</button>
+      </div>
     </div>
   </div>
   <audio id="plAudio" preload="metadata"></audio>
@@ -910,6 +948,7 @@ const ICONS = {
   moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',
   play:'<path d="M7 4v16l13-8z"/>',
   check:'<path d="m5 12 4.5 4.5L19 7"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
 };
 function icon(name){ const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); s.innerHTML = ICONS[name]||""; return s; }
@@ -917,12 +956,12 @@ const NAV = [
   ["Inicio", [["hoy","Hoy","home"],["trayecto","Trayecto","train"]]],
   ["Estudiar", [["temas","Temas","book"],["repaso","Repaso","cards"],["mazo","Mazo","layers"]]],
   ["Practicar", [["debiles","Puntos débiles","alert"],["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
-  ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes y progreso","grid"]]]
+  ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes","gear"]]]
 ];
-const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes y progreso"};
+const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
 const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
-const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ayuda"};
-const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Más","grid"]];
+const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
+const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Ajustes","gear"]];
 (function buildNav(){
   const side = $("#tabs");
   NAV.forEach(([g, items])=>{
@@ -1626,7 +1665,7 @@ function plPlay(n, parte){
   if (n==="en") setTimeout(renderEnAudio, 0);
   const x = (AUD[n]||[]).find(y=>y.parte===parte); if (!x) return;
   const t = TEMAS.find(y=>y.n===n);
-  $("#player").hidden = false; document.body.classList.add("has-player");
+  $("#player").hidden = false; document.body.classList.add("has-player"); bnavH();
   $("#plTitle").textContent = audName(n)+" · Parte "+parte+": "+x.titulo;
   if (PL.src !== x.src){
     if (PL.src) plStore(false);
@@ -1678,10 +1717,21 @@ au.addEventListener("timeupdate", ()=>{
   const d = au.duration || 0;
   $("#plTime").textContent = mmss(au.currentTime)+" / "+mmss(d);
   if (d && !$("#plSeek").dragging) $("#plSeek").value = Math.round(1000*au.currentTime/d);
+  $("#plBar").style.width = d ? (100*au.currentTime/d).toFixed(1)+"%" : "0";
   if (now()-lastStore > 5000){ lastStore = now(); plStore(false); }
 });
-au.addEventListener("play", ()=>{ $("#plPlay").textContent = "Pausa"; });
-au.addEventListener("pause", ()=>{ $("#plPlay").textContent = "▶ Seguir"; plStore(false); });
+const PLI = {play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>'};
+function plIcon(playing){ const b = $("#plPlay"); b.innerHTML = playing ? PLI.pause : PLI.play; b.setAttribute("aria-label", playing ? "Pausa" : "Reproducir"); }
+plIcon(false);
+au.addEventListener("play", ()=>plIcon(true));
+au.addEventListener("pause", ()=>{ plIcon(false); plStore(false); });
+function plOpen(v){ const p = $("#player"); p.classList.toggle("open", v); $("#plInfo").setAttribute("aria-expanded", v ? "true" : "false"); $("#plExpand").setAttribute("aria-label", v ? "Menos controles" : "Más controles"); }
+$("#plInfo").addEventListener("click", ()=>plOpen(!$("#player").classList.contains("open")));
+$("#plExpand").addEventListener("click", ()=>plOpen(!$("#player").classList.contains("open")));
+if (matchMedia("(min-width:900px)").matches) plOpen(true);
+/* el mini-reproductor va justo encima de la barra de abajo, mida lo que mida (zona segura del iPhone incluida) */
+function bnavH(){ const b = $("#bnav"); const h = b && b.offsetHeight; document.documentElement.style.setProperty("--bnavh", (h||0)+"px"); }
+window.addEventListener("resize", bnavH); bnavH(); setTimeout(bnavH, 300);
 au.addEventListener("ended", ()=>{ plStore(true); renderTemas(); renderHoyTema(); renderEnAudio(); if ((AUD[PL.n]||[]).some(y=>y.parte===PL.parte+1)) setTimeout(plNext, 1500); });
 au.addEventListener("error", ()=>{ if (PL.src && au.getAttribute("src")) $("#plTitle").textContent = "No se pudo cargar el audio. Comprueba la conexión."; });
 $("#plSeek").addEventListener("input", e=>{ e.target.dragging = true; if (au.duration) $("#plTime").textContent = mmss(au.duration*e.target.value/1000)+" / "+mmss(au.duration); });
@@ -1706,8 +1756,8 @@ function renderTemas(){
   list.textContent = "";
   if (!temasLoaded){ list.append(el("p",{class:"muted",text:"Cargando temas…"})); return; }
   if (!TEMAS.length){ list.append(el("p",{class:"muted",text:"No se han podido cargar los temas. Recarga la página."})); return; }
-  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; return renderTemaDetail(); }
-  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true;
+  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; $("#trOffline").dataset.away = "1"; $("#trOffline").hidden = true; return renderTemaDetail(); }
+  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true; delete $("#trOffline").dataset.away; renderOffline();
   const cur = temaActual();
   TEMAS.forEach(t=>{
     const open = temaUnlocked(t.n), s = temaState(t), pct = temaPct(t.n);
@@ -2325,6 +2375,48 @@ function renderCountdown(){
 
 /* --- sesión de trayecto: pantalla completa, botones grandes abajo, a una mano --- */
 const TRIP = {on:false};
+/* qué practicar en el trayecto: «lo que toca» (mezcla automática) o los temas que elija */
+const TSK = LS+"-trsel";
+const TSEL = {mode:"auto", temas:[], en:true};
+try{ Object.assign(TSEL, JSON.parse(localStorage.getItem(TSK)||"{}")); }catch(e){}
+function tselSave(){ try{ localStorage.setItem(TSK, JSON.stringify(TSEL)); }catch(e){} renderTrSel(); }
+function tselPick(){ return TSEL.mode==="pick"; }
+function tselLabel(){
+  if (!tselPick()) return "Lo que toca";
+  const t = TSEL.temas.slice().sort((a,b)=>a-b), out = [];
+  if (t.length && t.length===TEMAS.length) out.push("Todo el temario");
+  else if (t.length) out.push((t.length===1 ? "Tema " : "Temas ")+t.join(", "));
+  if (TSEL.en) out.push(t.length ? "inglés" : "Solo inglés");
+  return out.length ? out.join(" + ") : "Nada elegido";
+}
+function renderTrSel(){
+  const h = $("#hoyTrSel"); if (h) h.textContent = "Practicas: "+tselLabel()+" ›";
+  const box = $("#trSel"); if (!box) return;
+  box.textContent = "";
+  const pick = tselPick();
+  box.append(el("div",{class:"seg",role:"group","aria-label":"Qué practicar"},[
+    el("button",{"aria-pressed":pick?"false":"true",onclick:()=>{ TSEL.mode = "auto"; tselSave(); }},["Lo que toca"]),
+    el("button",{"aria-pressed":pick?"true":"false",onclick:()=>{ TSEL.mode = "pick"; if (!TSEL.temas.length && TEMAS.length) TSEL.temas = [temaActual().n]; tselSave(); }},["Elijo yo"])
+  ]));
+  if (!pick){
+    const cur = TEMAS.length ? temaActual() : null;
+    box.append(el("p",{class:"muted",style:"margin:0",text:"Tarjetas pendientes, preguntas de los temas abiertos (sobre todo del Tema "+(cur?cur.n:"en curso")+", el que estás estudiando), tus preguntas trampa y algo de inglés."}));
+    return;
+  }
+  const chips = el("div",{class:"tchips"});
+  TEMAS.forEach(t=>{
+    const on = TSEL.temas.includes(t.n);
+    const p = TPROG[tid(t.n)], sub = p && p.passed ? "✓ superado" : p && p.attempts ? p.best+" %" : temaUnlocked(t.n) ? "abierto" : "sin empezar";
+    chips.append(el("button",{"aria-pressed":on?"true":"false",title:t.titulo,onclick:()=>{ TSEL.temas = on ? TSEL.temas.filter(x=>x!==t.n) : TSEL.temas.concat(t.n); tselSave(); }},["Tema "+t.n, el("small",{text:sub})]));
+  });
+  chips.append(el("button",{"aria-pressed":TSEL.en?"true":"false",onclick:()=>{ TSEL.en = !TSEL.en; tselSave(); }},["Inglés", el("small",{text:"C1 y aeronáutico"})]));
+  const done = TEMAS.filter(t=>temaUnlocked(t.n) || (TPROG[tid(t.n)] && TPROG[tid(t.n)].attempts)).map(t=>t.n);
+  box.append(chips, el("div",{class:"quick"},[
+    el("button",{class:"btn",onclick:()=>{ TSEL.temas = TEMAS.map(t=>t.n); tselSave(); }},["Todo el temario"]),
+    el("button",{class:"btn",onclick:()=>{ TSEL.temas = done; tselSave(); }},["Lo que llevo estudiado"]),
+    el("button",{class:"btn",onclick:()=>{ TSEL.temas = []; TSEL.en = false; tselSave(); }},["Ninguno"])
+  ]), el("p",{class:"muted",style:"margin:0",text:"Solo saldrán tarjetas, preguntas y fallos de: "+tselLabel()+"."}));
+}
 function tripPlan(mode, grp){
   const t = now();
   const due = shuffle(allCards().filter(c=>SRS[c.id] && SRS[c.id].due<=t));
@@ -2336,9 +2428,22 @@ function tripPlan(mode, grp){
   const en = shuffle(enIds());
   if (mode==="trampas") return {queue: (grp ? traps.filter(id=>QINDEX[id].label===grp) : traps).slice(0,15).map(id=>({type:"q", id}))};
   if (mode==="ingles") return {queue: []};
+  if (tselPick()){
+    const S = new Set(TSEL.temas), inT = id=>{ const x = QINDEX[id]; return x && (x.n ? S.has(x.n) : TSEL.en); };
+    const cardsOf = n=>{ const t = TEMAS.find(y=>y.n===n); return t ? (t.tarjetas||[]).map((c,k)=>({id:"t"+n+"-"+(k+1), tema:"T"+n+" · "+t.titulo, q:c[0], a:c[1], src:"temario"})) : []; };
+    const tc = [...S].flatMap(cardsOf);
+    const pdue = shuffle(tc.filter(c=>SRS[c.id] && SRS[c.id].due<=t)), pnew = shuffle(tc.filter(c=>!SRS[c.id])).slice(0,6);
+    const ptr = traps.filter(inT), pq = shuffle([...S].flatMap(temaIds));
+    const pools = [[pdue.concat(pnew).map(c=>({type:"card", c})), S.size ? .3 : 0], [shuffle(ptr.slice(0,30)).map(id=>({type:"q", id})), .25],
+      [pq.map(id=>({type:"q", id})), .45], [TSEL.en ? en.map(id=>({type:"q", id})) : [], S.size ? .1 : 1]].filter(p=>p[1]>0);
+    return {queue: tripMix(pools)};
+  }
   // mezcla: ~35 % tarjetas, ~25 % trampas, ~30 % temario (la mitad del tema en curso), ~10 % inglés
   const pools = [[due.concat(fresh).map(c=>({type:"card", c})), .35], [shuffle(traps.slice(0,30)).map(id=>({type:"q", id})), .25],
     [curQ.map(id=>({type:"q", id})), .15], [openQ.map(id=>({type:"q", id})), .15], [en.map(id=>({type:"q", id})), .10]];
+  return {queue: tripMix(pools)};
+}
+function tripMix(pools){
   const queue = [], used = new Set();
   for (let k=0; k<80; k++){
     const avail = pools.filter(p=>p[0].length);
@@ -2348,7 +2453,7 @@ function tripPlan(mode, grp){
     const it = p[0].shift(); const key = it.type==="card" ? it.c.id : it.id;
     if (used.has(key)){ k--; continue; } used.add(key); queue.push(it);
   }
-  return {queue};
+  return queue;
 }
 function startTrip(min, mode, grp){
   if (mode==="ingles" && !ENQ.length){ alertTrip("Las preguntas de inglés aún se están cargando. Prueba en unos segundos."); return; }
@@ -2356,7 +2461,8 @@ function startTrip(min, mode, grp){
   const plan = tripPlan(mode, grp);
   TRIP.seen = new Set(); TRIP.recent = []; TRIP.i = 0;
   if (mode==="ingles") plan.queue = enMore([], 6);
-  if (!plan.queue.length){ alertTrip(mode==="trampas" ? "No tienes preguntas trampa ahora mismo. Se llenan solas con los fallos de los tests." : "No hay nada que repasar todavía. Abre un tema primero."); return; }
+  if (!plan.queue.length){ if (current!=="trayecto" && !mode) show("trayecto"); alertTrip(mode==="trampas" ? "No tienes preguntas trampa ahora mismo. Se llenan solas con los fallos de los tests." : tselPick() ? "Elige al menos un tema o el inglés para practicar." : "No hay nada que repasar todavía. Abre un tema primero."); return; }
+  { const m = $("#trMsg"); if (m) m.hidden = true; }
   Object.assign(TRIP, {on:true, mode, grp, min, end: min ? now()+min*60000 : 0, t0:now(), queue:plan.queue, i:0, ok:0, done:0, newTraps:0, act:null});
   $("#trip").hidden = false; document.body.classList.add("trip-open");
   clearInterval(TRIP.iv); TRIP.iv = setInterval(tripClock, 500); tripClock();
@@ -2568,7 +2674,7 @@ const STANDALONE = !!(navigator.standalone || (window.matchMedia && matchMedia("
 if (STANDALONE) document.documentElement.classList.add("standalone");
 $("#sync").addEventListener("click", ()=>{ show("mas"); setTimeout(()=>{ const g = $("#trGh"); if (g && !g.hidden) g.scrollIntoView({block:"start", behavior:"smooth"}); }, 60); });
 function renderTrayecto(){
-  renderEnLoop();
+  renderEnLoop(); renderTrSel();
   const box = $("#trTraps"); if (!box) return;
   const ids = trapIds();
   box.textContent = "";
@@ -2585,12 +2691,13 @@ function renderTrayecto(){
 async function renderOffline(){
   const box = $("#trOffline"); if (!box) return;
   const can = "caches" in window && navigator.serviceWorker && navigator.serviceWorker.controller;
-  box.hidden = !can; if (!can) return;
+  box.hidden = !can || !!box.dataset.away; const dl = $("#trDl"); if (dl) dl.hidden = !can; if (!can) return;
   const c = await caches.open("atc-audio-v2");
-  const list = $("#trAudList"); list.textContent = "";
+  const list = $("#trAudList"); list.textContent = ""; let full = 0, tot = 0;
   for (const n of Object.keys(AUD).sort((a,b)=>(a==="en"?99:+a)-(b==="en"?99:+b)).map(k=>k==="en"?k:+k)){
     const parts = AUD[n]; let have = 0;
     for (const p of parts) if (await c.match(new URL(p.src, location.href).href)) have++;
+    tot++; if (have===parts.length) full++;
     const b = el("button",{class:"btn",style:"display:flex;justify-content:space-between;gap:8px;text-align:left"},[el("span",{text:(n==="en"?"Inglés":"Tema "+n)+" · "+parts.length+(parts.length===1?" parte":" partes")}), el("span",{class:"chip",style:have===parts.length?"color:var(--ok);border-color:var(--ok)":"",text: have===parts.length ? "✓ en el móvil" : have ? have+"/"+parts.length : "descargar"})]);
     b.addEventListener("click", async ()=>{
       b.disabled = true;
@@ -2603,6 +2710,7 @@ async function renderOffline(){
     });
     list.append(b);
   }
+  const sm = $("#offSum"); if (sm) sm.textContent = full===tot ? "Todo en el móvil" : full+" de "+tot+" en el móvil";
 }
 
 /* --- pasar el progreso entre dispositivos --- */
@@ -2816,6 +2924,7 @@ $("#trContinue").addEventListener("click", ()=>{
   else if (TEMAS.length){ const t = temaActual(), p = (AUD[t.n]||[]).find(x=>!audState(x.src).done) || (AUD[t.n]||[])[0]; if (p) plPlay(t.n, p.parte); }
 });
 $("#trInstall").hidden = STANDALONE;
+$("#trDl").addEventListener("click", ()=>{ temaSel = null; show("temas"); renderTemas(); setTimeout(()=>{ const o = $("#trOffline"); if (o && !o.hidden) o.scrollIntoView({block:"start", behavior:"smooth"}); }, 120); });
 
 /* voz para el modo escucha cuando no hay la de Claude: la del propio sistema (funciona sin conexión en el iPhone) */
 function webTTS(){
