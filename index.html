@@ -285,6 +285,26 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .tsel .quick{display:flex;gap:8px;flex-wrap:wrap}
 .tsel .quick button{padding:6px 12px;font-size:.82rem;min-height:36px}
 .tselnow{align-self:flex-start;border:0;background:var(--accent-soft);color:var(--accent);font:600 .8rem var(--f-body);padding:6px 12px;border-radius:99px;cursor:pointer;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-ov{position:fixed;inset:0;z-index:40;background:rgba(10,16,28,0);display:flex;align-items:flex-end;justify-content:center;transition:background .18s}
+.sheet-ov.in{background:rgba(10,16,28,.45)}
+.sheet{width:100%;max-width:560px;background:var(--panel);border-radius:22px 22px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:8px max(20px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;transform:translateY(100%);transition:transform .2s ease-out;max-height:90vh;max-height:90dvh;overflow:auto}
+.sheet-ov.in .sheet{transform:none}
+@media (min-width:900px){.sheet-ov{align-items:center}.sheet{border-radius:22px;padding-bottom:22px}.sheet .grab{display:none}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:var(--line);align-self:center;margin-bottom:4px}
+.sh-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sh-x{width:36px;height:36px;border-radius:99px;border:0;background:var(--panel-2);color:var(--muted);cursor:pointer;font-size:.95rem;flex:none}
+.sheet p{margin:0}
+.sh-lbl{margin:6px 0 -2px;font:650 .8rem var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.choices button{display:flex;flex-direction:column;align-items:center;gap:0;padding:14px 6px;border-radius:16px;min-height:96px}
+.choices b{font:800 1.7rem var(--f-body);letter-spacing:-.02em}
+.choices span{font-size:.85rem}
+.choices small{font-size:.72rem;opacity:.75;margin-top:4px;text-align:center;line-height:1.2}
+.sh-row{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:56px;border-radius:14px}
+.btn.sh-row{justify-content:space-between;text-align:left}
+.sh-row .tx{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
+.sh-row .tx span{font-size:.8rem;color:var(--muted);font-weight:500}
+body.sheet-open{overflow:hidden}
 .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font:600 .85rem var(--f-body);color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
@@ -411,7 +431,7 @@ body.trip-open{overflow:hidden}
     <div class="cols">
       <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
         <div class="panel">
-          <div class="row" style="justify-content:space-between"><h2>Tu temario</h2><button class="btn soft" data-go="temas">Ver temas</button></div>
+          <div class="row" style="justify-content:space-between"><h2>Tu temario</h2><button class="btn soft" data-go="temas">Ver los 10</button></div>
           <div class="list" id="hoyCourse"></div>
         </div>
         <div class="panel">
@@ -424,8 +444,7 @@ body.trip-open{overflow:hidden}
         <div class="panel">
           <h2>De camino al trabajo</h2>
           <p class="muted">Sesión a pantalla completa, a una mano: tarjetas, test y tus fallos.</p>
-          <button class="tselnow" id="hoyTrSel" data-go="trayecto"></button>
-          <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
+          <div class="row"><button class="btn primary big" data-tripsheet>Empezar trayecto</button></div>
         </div>
         <div class="panel" id="hoyTema"></div>
         <details class="panel plan">
@@ -514,7 +533,7 @@ body.trip-open{overflow:hidden}
       <h2>Sesión de trayecto</h2>
       <p class="muted">Pantalla completa y respuestas abajo, para el pulgar. Al acabar el tiempo termina la pregunta en curso y ves el resumen.</p>
       <div id="trSel" class="tsel"></div>
-      <div class="trips"><button class="btn primary" data-trip="5"><b>5</b>min</button><button class="btn" data-trip="10"><b>10</b>min</button><button class="btn" data-trip="15"><b>15</b>min</button></div>
+      <div class="row"><button class="btn primary big" data-tripsheet>Empezar sesión</button></div>
       <p class="feedback" id="trMsg" hidden></p>
     </div>
     <div class="panel" id="trEnLoop"></div>
@@ -557,7 +576,7 @@ body.trip-open{overflow:hidden}
         <p class="muted">Diez temas en el orden oficial de la convocatoria 2026. En cada uno: resumen, tarjetas para el repaso espaciado y un test de 20 preguntas al azar. Con un 70 % (14 de 20) se desbloquea el siguiente.</p>
         <div class="bar"><i id="temaBar" style="width:0%"></i></div>
         <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="temaFree"><span>Modo libre: abrir todos los temas sin bloqueo</span></label>
-        <div class="row"><button class="btn" id="mixtoBtn">Test mixto de 20 (todos los temas abiertos)</button></div>
+        <div class="row"><button class="btn" id="mixtoBtn">Test mixto de todos los temas abiertos</button></div>
       </div>
       <div id="temaList" class="courses"></div>
       <div id="temaDetail" hidden></div>
@@ -1063,7 +1082,7 @@ function renderHoy(){
     el("div",{class:"chips",id:"hoyCount"}),
     el("div",{class:"row"},[
       ready ? el("button",{class:"btn primary",onclick:()=> allPassed ? show("simulacro") : openTema(cur.n)},[allPassed ? "Hacer un simulacro" : "Continuar tema "+cur.n]) : null,
-      due ? el("button",{class:"btn",onclick:()=>show("repaso")},["Repasar "+due+" tarjetas"]) : el("button",{class:"btn",onclick:()=>startTrip(5)},["Trayecto de 5 min"]),
+      due ? el("button",{class:"btn",onclick:()=>show("repaso")},["Repasar "+due+" tarjetas"]) : el("button",{class:"btn",onclick:tripSheet},["Trayecto"]),
       nextPart ? el("button",{class:"btn",onclick:()=>plPlay(cur.n, nextPart.parte)},[icon("play"), "Escuchar"]) : null
     ].filter(Boolean))
   );
@@ -1077,7 +1096,7 @@ function renderHoy(){
   // temario en lista, como un campus
   const cl = $("#hoyCourse"); cl.textContent = "";
   if (!ready) cl.append(el("p",{class:"muted",text:"Cargando temas…"}));
-  else TEMAS.forEach(x=>{
+  else (()=>{ const i = cur ? Math.max(0, TEMAS.findIndex(x=>x.n===cur.n)-1) : 0; return TEMAS.slice(Math.min(i, Math.max(0, TEMAS.length-4)), Math.min(i, Math.max(0, TEMAS.length-4))+4); })().forEach(x=>{
     const s = temaState(x), open = temaUnlocked(x.n), pct = temaPct(x.n);
     cl.append(el("button",{class:"item",disabled:!open,onclick:()=>openTema(x.n)},[
       open ? ring(pct, 42, pct>=100) : el("span",{class:"ico",style:"background:var(--panel-2);color:var(--muted)"},[icon("lock")]),
@@ -1812,16 +1831,50 @@ function renderTemaDetail(){
     el("div",{class:"row",style:"gap:16px;flex-wrap:nowrap;align-items:center"},[ring(pct, 64, pct>=100), el("div",{style:"min-width:0"},[el("div",{class:"crumb muted",style:"font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em",text:"Tema "+t.n}), el("h2",{text:t.titulo})])]),
     el("p",{class:"muted",text: p && p.attempts ? "Intentos: "+p.attempts+". Mejor nota: "+p.best+" %."+(p.passed?" Superado.":" Necesitas un 70 % para pasar al tema "+(t.n+1)+".") : "Lee el resumen, repasa las tarjetas y haz el test cuando te veas preparado. "+t.preguntas.length+" preguntas en el banco; cada test las saca al azar."}),
     el("div",{class:"row"},[
-      el("span",{class:"muted",style:"flex-basis:100%;font-size:.88rem",text:(c=>"Test al azar: salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+" falladas por dominar":"")+").")(temaCounts(t))}),
-      el("button",{class:"btn",text:"Test de 10",onclick:()=>startTemaTest(t,10)}),
-      el("button",{class:"btn primary",text:"Test de 20",onclick:()=>startTemaTest(t,20)}),
-      el("button",{class:"btn",text:"Test de 30",onclick:()=>startTemaTest(t,30)}),
-      (t.secciones && t.secciones.length) ? el("button",{class:"btn",text:"Test personalizado (por apartados)",onclick:()=>renderTemaCustom(t)}) : null,
+      el("button",{class:"btn primary",text:"Hacer un test",onclick:()=>temaTestSheet(t)}),
       el("button",{class:"btn",text:"Estudiar sus "+t.tarjetas.length+" tarjetas",onclick:()=>{ refreshCards(); $("#repTema").value = "T"+t.n+" · "+t.titulo; show("repaso"); }})
     ])
   ]);
   const res = el("div",{class:"panel"},[el("h3",{text:"Resumen"}), el("ul",{class:"prose",style:"margin:0;padding-left:20px"}, t.resumen.map(r=>el("li",{text:r})))]);
   box.append(head, audioPanel(t), res);
+}
+/* hoja inferior: un botón abre las opciones (cuántas, de qué) en vez de llenar la pantalla de botones */
+function openSheet(title, sub, build){
+  const prev = document.activeElement;
+  const ov = el("div",{class:"sheet-ov"});
+  const sh = el("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":title},[el("div",{class:"grab","aria-hidden":"true"}),
+    el("div",{class:"sh-head"},[el("h2",{text:title}), el("button",{class:"sh-x","aria-label":"Cerrar",onclick:()=>close()},["✕"])]), sub ? el("p",{class:"muted",text:sub}) : null]);
+  ov.append(sh); document.body.append(ov); document.body.classList.add("sheet-open");
+  function esc(e){ if (e.key==="Escape"){ e.stopPropagation(); e.preventDefault(); close(); } }
+  function close(){ ov.classList.remove("in"); document.body.classList.remove("sheet-open"); removeEventListener("keydown", esc, true); setTimeout(()=>ov.remove(), 180); try{ prev && prev.focus && prev.focus(); }catch(e){} }
+  ov.addEventListener("click", e=>{ if (e.target===ov) close(); });
+  addEventListener("keydown", esc, true);
+  build(sh, close);
+  requestAnimationFrame(()=>{ ov.classList.add("in"); const f = sh.querySelector(".choices button.def") || sh.querySelector(".choices button"); if (f) f.focus({preventScroll:true}); });
+  return close;
+}
+function sheetChoices(opts, def, onPick){
+  return el("div",{class:"choices"}, opts.map(([v, unit, hint, dis])=>el("button",{class:"btn"+(v===def?" primary def":""),disabled:!!dis,onclick:()=>onPick(v)},[el("b",{text:String(v)}), el("span",{text:unit}), hint ? el("small",{text:hint}) : null])));
+}
+function temaTestSheet(t){
+  const c = temaCounts(t), N = t.preguntas.length;
+  openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+" falladas por dominar":"")+").", (sh, close)=>{
+    sh.append(el("h3",{class:"sh-lbl",text:"Todo el tema · ¿cuántas preguntas?"}),
+      sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(N<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
+    if (t.secciones && t.secciones.length){
+      const sel = loadSecSel(t);
+      sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); renderTemaCustom(t); window.scrollTo(0,0); }},[
+        el("span",{class:"tx"},[el("b",{text:"Solo algunos apartados"}), el("span",{text: sel.size ? "Última vez: "+[...sel].slice(0,4).join(", ")+(sel.size>4?"…":"") : "Elige los puntos del índice que ya has estudiado"})]), el("span",{"aria-hidden":"true",text:"›"})]));
+    }
+  });
+}
+function tripSheet(){
+  openSheet("Sesión de trayecto", "A pantalla completa y con las respuestas abajo, para el pulgar.", (sh, close)=>{
+    sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); show("trayecto"); }},[
+      el("span",{class:"tx"},[el("b",{text:"Practicas: "+tselLabel()}), el("span",{text:"Cambiar qué temas entran"})]), el("span",{"aria-hidden":"true",text:"›"})]),
+      el("h3",{class:"sh-lbl",text:"¿Cuánto tiempo?"}),
+      sheetChoices([[5,"min","Un par de paradas"],[10,"min","Lo normal"],[15,"min","Trayecto largo"]], 5, k=>{ close(); startTrip(k); }));
+  });
 }
 function secKey(n){ return LS+"-sec"+n; }
 function loadSecSel(t){ try{ const v = JSON.parse(localStorage.getItem(secKey(t.n))||"null"); if (Array.isArray(v)) return new Set(v.filter(id=>t.secciones.some(s=>s.id===id))); }catch(e){} return new Set(); }
@@ -2836,8 +2889,8 @@ $("#syMerge").addEventListener("click", ()=>{
 });
 
 /* --- test mixto de los temas abiertos --- */
-function startMixto(host, menu, onBack){
-  const ids = shuffle(openTemaIds()).slice(0, 20);
+function startMixto(host, menu, onBack, n){
+  const ids = shuffle(openTemaIds()).slice(0, n || 20);
   runBlock(host, menu, {kind:"mixto", title:"Test mixto", count:ids.length, perItem:TEST_SECS, showMisses:20, gen:i=>qItem(ids[i]), onBack});
 }
 
@@ -2918,8 +2971,10 @@ function simChart(sims){
   return el("div",{},[el("h3",{text:"Nota total con penalización (%)"}), svg]);
 }
 $("#simStart").addEventListener("click", startSimF1);
-$("#mixtoBtn").addEventListener("click", ()=>startMixto($("#temaRun"), $("#temaMenu"), renderTemas));
-document.querySelectorAll("[data-trip]").forEach(b=>b.addEventListener("click", ()=>startTrip(+b.dataset.trip)));
+$("#mixtoBtn").addEventListener("click", ()=>openSheet("Test mixto", "Preguntas al azar de todos los temas abiertos"+(temaFree?" (modo libre: los diez)":"")+".", (sh, close)=>{
+  sh.append(sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]], 20, k=>{ close(); startMixto($("#temaRun"), $("#temaMenu"), renderTemas, k); }));
+}));
+document.querySelectorAll("[data-tripsheet]").forEach(b=>b.addEventListener("click", tripSheet));
 $("#tripClose").addEventListener("click", ()=>tripEnd(TRIP.mode!=="ingles" || !TRIP.done));
 $("#trContinue").addEventListener("click", ()=>{
   const l = ASTATE.last; if (l && AUD[l.n]) plPlay(l.n, l.parte);
