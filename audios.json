@@ -3,238 +3,238 @@
   {
    "parte": 1,
    "titulo": "La OACI y su documentación",
-   "src": "audios/tema01/Tema01_Parte1.mp3?v=de824de1",
-   "seg": 511
+   "src": "audios/tema01/Tema01_Parte1.mp3?v=15ad3166",
+   "seg": 593
   },
   {
    "parte": 2,
    "titulo": "EUROCONTROL, la Unión Europea, el Cielo Único y EASA",
-   "src": "audios/tema01/Tema01_Parte2.mp3?v=3d40ee2f",
-   "seg": 600
+   "src": "audios/tema01/Tema01_Parte2.mp3?v=930ec08d",
+   "seg": 665
   },
   {
    "parte": 3,
    "titulo": "Las instituciones españolas",
-   "src": "audios/tema01/Tema01_Parte3.mp3?v=f1d6fde5",
-   "seg": 569
+   "src": "audios/tema01/Tema01_Parte3.mp3?v=f1d6d1b4",
+   "seg": 634
   },
   {
    "parte": 4,
    "titulo": "El derecho aeronáutico, los convenios y las libertades del aire",
-   "src": "audios/tema01/Tema01_Parte4.mp3?v=d4a6f7de",
-   "seg": 501
+   "src": "audios/tema01/Tema01_Parte4.mp3?v=665168d1",
+   "seg": 570
   },
   {
    "parte": 5,
    "titulo": "La normativa española y el test del tema",
-   "src": "audios/tema01/Tema01_Parte5.mp3?v=2abe527d",
-   "seg": 543
+   "src": "audios/tema01/Tema01_Parte5.mp3?v=62ace19b",
+   "seg": 620
   }
  ],
  "2": [
   {
    "parte": 1,
    "titulo": "La red AFTN y los indicadores de lugar OACI",
-   "src": "audios/tema02/Tema02_Parte1.mp3?v=7a21782e",
-   "seg": 781
+   "src": "audios/tema02/Tema02_Parte1.mp3?v=24f6e307",
+   "seg": 957
   },
   {
    "parte": 2,
    "titulo": "Compañías, matrículas, códigos IATA y la aeronave por fuera",
-   "src": "audios/tema02/Tema02_Parte2.mp3?v=259b9f90",
-   "seg": 684
+   "src": "audios/tema02/Tema02_Parte2.mp3?v=c0de6030",
+   "seg": 855
   },
   {
    "parte": 3,
    "titulo": "Tipos de aeronave, estela turbulenta y test",
-   "src": "audios/tema02/Tema02_Parte3.mp3?v=8470bb7a",
-   "seg": 669
+   "src": "audios/tema02/Tema02_Parte3.mp3?v=9256093a",
+   "seg": 814
   }
  ],
  "3": [
   {
    "parte": 1,
    "titulo": "El servicio meteorológico y las propiedades del aire",
-   "src": "audios/tema03/Tema03_Parte1.mp3?v=d333b732",
-   "seg": 516
+   "src": "audios/tema03/Tema03_Parte1.mp3?v=3bc67d05",
+   "seg": 595
   },
   {
    "parte": 2,
    "titulo": "Capas, estabilidad, atmósfera estándar y altimetría",
-   "src": "audios/tema03/Tema03_Parte2.mp3?v=8bf342fd",
-   "seg": 420
+   "src": "audios/tema03/Tema03_Parte2.mp3?v=f5fc2631",
+   "seg": 496
   },
   {
    "parte": 3,
    "titulo": "Vientos, presiones, frentes, nubes y visibilidad",
-   "src": "audios/tema03/Tema03_Parte3.mp3?v=cbe3a127",
-   "seg": 563
+   "src": "audios/tema03/Tema03_Parte3.mp3?v=ab15e970",
+   "seg": 641
   },
   {
    "parte": 4,
    "titulo": "Fenómenos peligrosos para el vuelo y test",
-   "src": "audios/tema03/Tema03_Parte4.mp3?v=1028588a",
-   "seg": 718
+   "src": "audios/tema03/Tema03_Parte4.mp3?v=2abbb1db",
+   "seg": 813
   }
  ],
  "4": [
   {
    "parte": 1,
    "titulo": "La Tierra, la navegación básica y las proyecciones",
-   "src": "audios/tema04/Tema04_Parte1.mp3?v=7a1ee34f",
-   "seg": 598
+   "src": "audios/tema04/Tema04_Parte1.mp3?v=d4b49eee",
+   "seg": 702
   },
   {
    "parte": 2,
    "titulo": "Las cartas aeronáuticas",
-   "src": "audios/tema04/Tema04_Parte2.mp3?v=045c4cb1",
-   "seg": 602
+   "src": "audios/tema04/Tema04_Parte2.mp3?v=1103dea7",
+   "seg": 715
   }
  ],
  "5": [
   {
    "parte": 1,
    "titulo": "Conceptos, técnicas de navegación y PBN",
-   "src": "audios/tema05/Tema05_Parte1.mp3?v=bd8120b1",
-   "seg": 441
+   "src": "audios/tema05/Tema05_Parte1.mp3?v=ddf275eb",
+   "seg": 520
   },
   {
    "parte": 2,
    "titulo": "Radioayudas y ayudas visuales",
-   "src": "audios/tema05/Tema05_Parte2.mp3?v=55d3803f",
-   "seg": 494
+   "src": "audios/tema05/Tema05_Parte2.mp3?v=41479eaf",
+   "seg": 596
   },
   {
    "parte": 3,
    "titulo": "Satélites, sistemas autónomos y vigilancia",
-   "src": "audios/tema05/Tema05_Parte3.mp3?v=5bbbe3ff",
-   "seg": 688
+   "src": "audios/tema05/Tema05_Parte3.mp3?v=55678948",
+   "seg": 820
   }
  ],
  "6": [
   {
    "parte": 1,
    "titulo": "El plan de vuelo y sus mensajes",
-   "src": "audios/tema06/Tema06_Parte1.mp3?v=1be97de4",
-   "seg": 458
+   "src": "audios/tema06/Tema06_Parte1.mp3?v=0bbe8f02",
+   "seg": 539
   },
   {
    "parte": 2,
    "titulo": "Gestión de capacidad y afluencia, y uso flexible del espacio aéreo",
-   "src": "audios/tema06/Tema06_Parte2.mp3?v=e335d0da",
-   "seg": 699
+   "src": "audios/tema06/Tema06_Parte2.mp3?v=2f8aabf9",
+   "seg": 834
   }
  ],
  "7": [
   {
    "parte": 1,
    "titulo": "ENAIRE, su estrategia, el Cielo Único y la formación",
-   "src": "audios/tema07/Tema07_Parte1.mp3?v=880c9d4b",
-   "seg": 658
+   "src": "audios/tema07/Tema07_Parte1.mp3?v=6bbf3d71",
+   "seg": 771
   }
  ],
  "8": [
   {
    "parte": 1,
    "titulo": "Conceptos, modelos y visión sistémica de la seguridad",
-   "src": "audios/tema08/Tema08_Parte1.mp3?v=558245a0",
-   "seg": 508
+   "src": "audios/tema08/Tema08_Parte1.mp3?v=a1049628",
+   "seg": 608
   },
   {
    "parte": 2,
    "titulo": "Equipo, cognición y comunicación",
-   "src": "audios/tema08/Tema08_Parte2.mp3?v=6baf8c7c",
-   "seg": 406
+   "src": "audios/tema08/Tema08_Parte2.mp3?v=5a5852e9",
+   "seg": 485
   },
   {
    "parte": 3,
    "titulo": "Fatiga, estrés y error humano",
-   "src": "audios/tema08/Tema08_Parte3.mp3?v=f4e66805",
-   "seg": 692
+   "src": "audios/tema08/Tema08_Parte3.mp3?v=aff1c406",
+   "seg": 813
   }
  ],
  "9": [
   {
    "parte": 1,
    "titulo": "Principios, velocidades, fuerzas y pérdida",
-   "src": "audios/tema09/Tema09_Parte1.mp3?v=67148375",
-   "seg": 431
+   "src": "audios/tema09/Tema09_Parte1.mp3?v=1992f825",
+   "seg": 504
   },
   {
    "parte": 2,
    "titulo": "El ala, ejes, mandos y actuaciones en despegue y aterrizaje",
-   "src": "audios/tema09/Tema09_Parte2.mp3?v=a52e2b44",
-   "seg": 619
+   "src": "audios/tema09/Tema09_Parte2.mp3?v=cc8c7e13",
+   "seg": 710
   }
  ],
  "10": [
   {
    "parte": 1,
    "titulo": "Normativa, el sistema UAS y las categorías de operación",
-   "src": "audios/tema10/Tema10_Parte1.mp3?v=3ddd71fa",
-   "seg": 432
+   "src": "audios/tema10/Tema10_Parte1.mp3?v=185bd6fa",
+   "seg": 497
   },
   {
    "parte": 2,
    "titulo": "Zonas geográficas, U-space y movilidad aérea",
-   "src": "audios/tema10/Tema10_Parte2.mp3?v=26491962",
-   "seg": 677
+   "src": "audios/tema10/Tema10_Parte2.mp3?v=ecb418fb",
+   "seg": 780
   }
  ],
  "en": [
   {
    "parte": 1,
    "titulo": "Fundamentos de la fraseología OACI",
-   "src": "audios/ingles/Ingles_Parte1.mp3?v=1cea4e00",
-   "seg": 693
+   "src": "audios/ingles/Ingles_Parte1.mp3?v=263a440b",
+   "seg": 720
   },
   {
    "parte": 2,
    "titulo": "Fraseología en el aeropuerto. Autorización, rodaje, despegue y aterrizaje",
-   "src": "audios/ingles/Ingles_Parte2.mp3?v=c68bccd7",
-   "seg": 568
+   "src": "audios/ingles/Ingles_Parte2.mp3?v=45a33ea4",
+   "seg": 574
   },
   {
    "parte": 3,
    "titulo": "Fraseología en salida, aproximación y ruta, y emergencias",
-   "src": "audios/ingles/Ingles_Parte3.mp3?v=fa58af1f",
-   "seg": 632
+   "src": "audios/ingles/Ingles_Parte3.mp3?v=f3c2b81e",
+   "seg": 636
   },
   {
    "parte": 4,
    "titulo": "Vocabulario en lenguaje claro para situaciones no rutinarias",
-   "src": "audios/ingles/Ingles_Parte4.mp3?v=be170337",
-   "seg": 454
+   "src": "audios/ingles/Ingles_Parte4.mp3?v=81312d06",
+   "seg": 462
   },
   {
    "parte": 5,
    "titulo": "Inglés C1 para la entrevista y vocabulario de la profesión",
-   "src": "audios/ingles/Ingles_Parte5.mp3?v=34b87519",
-   "seg": 467
+   "src": "audios/ingles/Ingles_Parte5.mp3?v=329d7121",
+   "seg": 477
   },
   {
    "parte": 6,
    "titulo": "Phrasal verbs de nivel C1",
-   "src": "audios/ingles/Ingles_Parte6.mp3?v=f6c920ef",
-   "seg": 1075
+   "src": "audios/ingles/Ingles_Parte6.mp3?v=f5d1d5b4",
+   "seg": 1129
   },
   {
    "parte": 7,
    "titulo": "Los errores de gramática más típicos en el nivel C1",
-   "src": "audios/ingles/Ingles_Parte7.mp3?v=e7c1a07f",
-   "seg": 807
+   "src": "audios/ingles/Ingles_Parte7.mp3?v=1178ddc2",
+   "seg": 842
   },
   {
    "parte": 8,
    "titulo": "Colocaciones y falsos amigos",
-   "src": "audios/ingles/Ingles_Parte8.mp3?v=6877bf37",
-   "seg": 699
+   "src": "audios/ingles/Ingles_Parte8.mp3?v=4f0e2dce",
+   "seg": 728
   },
   {
    "parte": 9,
    "titulo": "Conectores y preposiciones",
-   "src": "audios/ingles/Ingles_Parte9.mp3?v=02da29b2",
-   "seg": 663
+   "src": "audios/ingles/Ingles_Parte9.mp3?v=34d2fff2",
+   "seg": 689
   }
  ]
 }
