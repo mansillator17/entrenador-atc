@@ -308,6 +308,8 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .sh-row .tx{display:flex;flex-direction:column;align-items:flex-start;flex:1;min-width:0}
 .sh-row .tx span{font-size:.8rem;color:var(--muted);font-weight:500}
 body.sheet-open{overflow:hidden}
+.swipe-back{position:fixed;left:0;top:0;z-index:50;width:44px;height:44px;border-radius:99px;background:var(--panel);box-shadow:var(--shadow);border:1px solid var(--line);display:grid;place-items:center;font:700 1.4rem var(--f-body);color:var(--muted);pointer-events:none;transition:color .1s,background .1s}
+.swipe-back.ready{background:var(--accent);color:#fff;border-color:var(--accent)}
 .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
 .seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font:600 .85rem var(--f-body);color:var(--muted);cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
@@ -318,6 +320,9 @@ details.plan[open] summary::after{transform:rotate(-90deg)}
 
 /* ---- pregunta: ficha de progresión, ahora como tarjeta limpia con canto ámbar ---- */
 .strip{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--strip-edge);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;box-shadow:var(--shadow)}
+.strip .meta-r{display:inline-flex;align-items:center;gap:6px}
+.starb{border:0;background:none;padding:0;margin:-10px -8px -10px 0;width:40px;height:40px;display:grid;place-items:center;font-size:1.35rem;line-height:1;color:var(--muted);cursor:pointer;letter-spacing:0;text-transform:none}
+.starb.on{color:#E0A100}
 .strip .meta{display:flex;justify-content:space-between;gap:8px;font:600 .72rem var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);flex-wrap:wrap}
 .strip .q{font-size:1.12rem;font-weight:550;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .strip .a{border-top:1px dashed var(--line);padding-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
@@ -993,14 +998,59 @@ const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","
   BNAV.forEach(([v,l,ic])=>{ const b = el("button",{"data-v":v},[icon(ic), el("span",{text:l})]); if (v==="repaso") b.append(el("span",{class:"dot",hidden:true})); bn.append(b); });
   bn.addEventListener("click", e=>{ const b = e.target.closest("button"); if (b){ b.blur(); show(b.dataset.v); } });
   document.querySelectorAll(".tiles [data-icon]").forEach(t=>{ const ic = t.dataset.icon; if (ic) t.prepend(el("span",{class:"ico"},[icon(ic)])); });
-  $("#appBack").addEventListener("click", ()=>show(PARENT[current]||"hoy"));
+  $("#appBack").addEventListener("click", ()=>{ const f = backTarget(); if (f) f(); });
   window.addEventListener("scroll", ()=>$(".appbar").classList.toggle("scrolled", scrollY>4), {passive:true});
+})();
+/* volver atrás: botón ‹ de arriba y deslizar desde el borde izquierdo (como en iOS) */
+const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"]};
+function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
+function backTarget(){
+  if (document.querySelector(".sheet-ov.in")) return ()=>dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));
+  if (!$("#trip").hidden || inRun()) return null;   // en mitad de un test o del trayecto no se sale por accidente
+  if (current==="temas" && temaSel){
+    const d = $("#temaDetail");
+    if (d && d.dataset.mode==="custom") return ()=>{ renderTemas(); window.scrollTo(0,0); };
+    return ()=>{ temaSel = null; renderTemas(); window.scrollTo(0,0); };
+  }
+  if (PARENT[current]) return ()=>show(PARENT[current]);
+  return null;
+}
+function updateBack(){ const b = $("#appBack"); if (b) b.hidden = !backTarget(); }
+(function edgeSwipe(){
+  const EDGE = 28, GO = 80;
+  let sx = 0, sy = 0, on = false, act = null, hint = null;
+  addEventListener("touchstart", e=>{
+    if (e.touches.length!==1) return;
+    const t = e.touches[0]; on = false;
+    if (t.clientX > EDGE) return;
+    act = backTarget(); if (!act) return;
+    sx = t.clientX; sy = t.clientY; on = true;
+  }, {passive:true});
+  addEventListener("touchmove", e=>{
+    if (!on) return;
+    const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dy) > 40 && Math.abs(dy) > dx){ on = false; if (hint){ hint.remove(); hint = null; } return; }
+    if (dx > 6){
+      if (!hint){ hint = el("div",{class:"swipe-back","aria-hidden":"true"},["‹"]); document.body.append(hint); }
+      const p = Math.min(1, dx/GO);
+      hint.style.transform = "translate("+(Math.min(dx,GO)*.6 - 44)+"px,"+(t.clientY-22)+"px) scale("+(.7+.3*p)+")";
+      hint.classList.toggle("ready", dx >= GO);
+    }
+  }, {passive:true});
+  function end(e){
+    if (!on) return; on = false;
+    const t = e.changedTouches && e.changedTouches[0], dx = t ? t.clientX - sx : 0, dy = t ? Math.abs(t.clientY - sy) : 99;
+    if (hint){ hint.remove(); hint = null; }
+    if (dx >= GO && dy < dx*.7 && act){ const f = act; act = null; f(); setTimeout(updateBack, 0); }
+  }
+  addEventListener("touchend", end, {passive:true});
+  addEventListener("touchcancel", ()=>{ on = false; if (hint){ hint.remove(); hint = null; } }, {passive:true});
 })();
 function navUpdate(v){
   const hub = PARENT[v] || v;
   document.querySelectorAll("#bnav button").forEach(b=>b.setAttribute("aria-current", b.dataset.v===hub ? "true" : "false"));
   $("#appTitle").textContent = TITLES[v] || "";
-  $("#appBack").hidden = !PARENT[v];
+  setTimeout(updateBack, 0);
   $("#pgTitle").textContent = TITLES[v] || "";
   $("#pgCrumb").textContent = CRUMB[v] || "";
   try{ document.title = (TITLES[v] ? TITLES[v]+" · " : "")+"Entrenador ATC"; }catch(e){}
@@ -1317,7 +1367,7 @@ const PSICO_KINDS = [["velocidad","Velocidad y tiempo","kt, NM y minutos",40],["
 /* ---------- motor de ejercicios (compartido por psico e inglés) ---------- */
 function runBlock(host, menu, opts){
   // opts: {kind, title, gen(), count, perItem (s) | totalTime (s), onDone}
-  menu.hidden = true; host.textContent = "";
+  menu.hidden = true; host.textContent = ""; setTimeout(updateBack, 0);
   let i = 0, score = 0, wrong = 0, blank = 0, t0 = now(), tick = null, itemT = 0, finished = false;
   const view = host.closest("section.view").id.slice(2);
   const ctl = {choose:()=>{}, next:()=>{}, active:()=>!finished && document.body.contains(host) && host.childElementCount>0};
@@ -1354,7 +1404,7 @@ function runBlock(host, menu, opts){
     body.textContent = ""; body.answerable = null;
     const ask = () => {
       itemT = now();
-      const strip = el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label||KIND_NAMES[q.kind]||opts.title}),el("span",{text:(i+1)+" / "+opts.count})])]);
+      const strip = el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label||KIND_NAMES[q.kind]||opts.title}),el("span",{class:"meta-r"},[(i+1)+" / "+opts.count, starBtn(q.qid)])])]);
       if (q.audio && q.hideText){
         strip.append(el("div",{class:"q",text:"🔊 Escucha la instrucción y elige la colación correcta."}));
       } else strip.append(el("div",{class:"q",text:q.prompt}));
@@ -1609,7 +1659,7 @@ function temaCards(){
 async function loadTemas(){
   const res = await Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null)));
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
-  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; });
+  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
 }
@@ -1807,7 +1857,7 @@ function renderTemas(){
   if (!temasLoaded){ list.append(el("p",{class:"muted",text:"Cargando temas…"})); return; }
   if (!TEMAS.length){ list.append(el("p",{class:"muted",text:"No se han podido cargar los temas. Recarga la página."})); return; }
   if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; return renderTemaDetail(); }
-  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true;
+  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true; setTimeout(updateBack, 0);
   const cur = temaActual();
   TEMAS.forEach(t=>{
     const open = temaUnlocked(t.n), s = temaState(t), pct = temaPct(t.n);
@@ -1826,7 +1876,7 @@ function renderTemas(){
 }
 function renderTemaDetail(){
   const t = TEMAS.find(x=>x.n===temaSel), box = $("#temaDetail");
-  box.hidden = false; box.textContent = "";
+  box.hidden = false; box.textContent = ""; box.dataset.mode = "detail"; setTimeout(updateBack, 0);
   const p = TPROG[tid(t.n)];
   const pct = temaPct(t.n);
   const head = el("div",{class:"panel"},[
@@ -1861,12 +1911,15 @@ function sheetChoices(opts, def, onPick){
 }
 function temaTestSheet(t){
   const c = temaCounts(t), N = t.preguntas.length;
-  openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+" falladas por dominar":"")+").", (sh, close)=>{
+  openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+(c.fail===1?" fallada":" falladas")+" por dominar":"")+").", (sh, close)=>{
     sh.append(el("h3",{class:"sh-lbl",text:"Todo el tema · ¿cuántas preguntas?"}),
       sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(N<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
     const fl = temaFallos(t);
     if (fl.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaFallos(t); }},[
       el("span",{class:"tx"},[el("b",{text:"Repasar mis fallos de este tema"}), el("span",{text:fl.length+(fl.length===1?" pregunta":" preguntas")+" por dominar"+(fl.length>30?" (salen las 30 que más fallas)":"")+". Salen cuando las aciertas dos veces seguidas."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:String(fl.length)})]));
+    const du = temaDudosas(t);
+    if (du.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaDudosas(t); }},[
+      el("span",{class:"tx"},[el("b",{text:"Repasar mis dudosas"}), el("span",{text:"Las que marcaste con ★, aunque las acertaras. Se quitan tocando la estrella."})]), el("span",{class:"chip",style:"color:#C98A0B;border-color:#C98A0B",text:"★ "+du.length})]));
     if (t.secciones && t.secciones.length){
       const sel = loadSecSel(t);
       sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); renderTemaCustom(t); window.scrollTo(0,0); }},[
@@ -1888,6 +1941,22 @@ function secScore(st){
   const p = Math.max(0, Math.round(100*(st.seen - Math.min(st.miss, st.seen))/st.seen));
   return el("span",{class:"secsc "+(p>=80?"ok":p>=60?"mid":"bad"),title:"Acierto en este apartado: "+p+" % de "+st.seen+" respuestas"},[p+" % acierto"]);
 }
+/* preguntas dudosas: se marcan con ☆ en cualquier test y se repasan aunque se acertaran */
+let STAR = {};
+try{ STAR = JSON.parse(localStorage.getItem(LS+"-star")||"{}") || {}; }catch(e){ STAR = {}; }
+function starSave(){ try{ localStorage.setItem(LS+"-star", JSON.stringify(STAR)); }catch(e){} if (typeof ghLater==="function") ghLater(); }
+function starBtn(qid){
+  if (!qid || !QINDEX[qid]) return null;
+  const b = el("button",{class:"starb",type:"button"});
+  const paint = ()=>{ const on = STAR[qid]>0; b.textContent = on ? "★" : "☆"; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false"); b.setAttribute("aria-label", on ? "Quitar de dudosas" : "Marcar como dudosa"); b.title = on ? "Dudosa: saldrá en «Repasar mis dudosas»" : "Marcar como dudosa"; };
+  b.addEventListener("click", e=>{ e.stopPropagation(); STAR[qid] = STAR[qid]>0 ? -now() : now(); starSave(); paint(); });
+  paint(); return b;
+}
+function temaDudosas(t){ return Object.keys(STAR).filter(id=>STAR[id]>0 && QINDEX[id] && QINDEX[id].n===t.n).sort((a,b)=>STAR[a]-STAR[b]); }
+function startTemaDudosas(t){
+  const ids = shuffle(temaDudosas(t)).slice(0, 30); if (!ids.length) return;
+  runBlock($("#temaRun"), $("#temaMenu"), {kind:"tema"+t.n+"d", title:"Dudosas del tema "+t.n, count:ids.length, perItem:TEST_SECS, showMisses:20, gen:i=>qItem(ids[i]), onBack:renderTemas});
+}
 function temaFallos(t){ return trapIds().filter(id=>QINDEX[id] && QINDEX[id].n===t.n); }
 function startTemaFallos(t){
   const ids = temaFallos(t).slice(0, 30); if (!ids.length) return;
@@ -1898,7 +1967,7 @@ function loadSecSel(t){ try{ const v = JSON.parse(localStorage.getItem(secKey(t.
 function saveSecSel(t, sel){ try{ localStorage.setItem(secKey(t.n), JSON.stringify([...sel])); }catch(e){} }
 function secOrder(t){ const k = id=>id.split(/[–-]/)[0].split(".").map(Number); return t.secciones.slice().sort((a,b)=>{ const x=k(a.id), y=k(b.id); for(let i=0;i<Math.max(x.length,y.length);i++){ const d=(x[i]||0)-(y[i]||0); if (d) return d; } return 0; }); }
 function renderTemaCustom(t){
-  const box = $("#temaDetail"); box.hidden = false; box.textContent = "";
+  const box = $("#temaDetail"); box.hidden = false; box.textContent = ""; box.dataset.mode = "custom"; setTimeout(updateBack, 0);
   const sel = loadSecSel(t);
   const stats = {};
   t.secciones.forEach(s=>stats[s.id]={n:0,unseen:0,fail:0,seen:0,miss:0});
@@ -2601,7 +2670,7 @@ function tripNext(){
   const wasTrap = !!it.id && isTrap(it.id), EN = TRIP.mode==="ingles";
   if (it.id){ TRIP.seen.add(it.id); TRIP.recent.push(it.id); if (TRIP.recent.length>8) TRIP.recent.shift(); }
   const tag = wasTrap ? (EN ? "⚠ la fallaste "+TRAP[it.id].m+"× · "+(TRAP[it.id].s||0)+"/2 aciertos" : "⚠ trampa · fallada "+TRAP[it.id].m+"×") : (it.again ? "↻ otra vez" : "");
-  body.append(el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label}),el("span",{text:tag})]), el("div",{class:"q",text:q.prompt})]));
+  body.append(el("div",{class:"strip"},[el("div",{class:"meta"},[el("span",{text:q.label}),el("span",{class:"meta-r"},[tag, starBtn(it.id)])]), el("div",{class:"q",text:q.prompt})]));
   const fb = el("div",{class:"feedback",hidden:true}); body.append(fb);
   let done = false;
   const btns = q.options.map((o,k)=>tripBtn(o,"opt",()=>answer(k)));
@@ -2786,7 +2855,7 @@ function renderTrayecto(){
   box.append(el("div",{class:"row"},[el("button",{class:"btn primary big",disabled:!ids.length,onclick:()=>startTrip(0,"trampas")},[ids.length ? "Repasar "+Math.min(15,ids.length)+" antes de dormir" : "Aún no hay trampas"])]));
 }
 /* --- pasar el progreso entre dispositivos --- */
-function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE}); }
+function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE, star:STAR}); }
 function mergeData(d){
   if (!d || d.app!=="entrenador-atc") throw new Error("formato");
   let n = 0;
@@ -2803,6 +2872,8 @@ function mergeData(d){
   for (const id in (d.trampas||{})){ const a = d.trampas[id]; if (!TRAP[id] || (a.last||0) > (TRAP[id].last||0)){ TRAP[id] = a; n++; if (db) db.collection("trampas").doc(id).set(a).catch(()=>{}); } }
   const ap = (d.audio && d.audio.pos) || {}; ASTATE.pos = ASTATE.pos || {};
   for (const src in ap){ const a = ap[src], b = ASTATE.pos[src]; if (!b || (a.done && !b.done) || (!b.done && (a.t||0) > (b.t||0))){ ASTATE.pos[src] = a; n++; } }
+  for (const id in (d.star||{})){ const a = +d.star[id]||0; if (Math.abs(a) > Math.abs(STAR[id]||0)){ STAR[id] = a; n++; } }
+  starSave();
   audSave(); lsSave(); refreshCards(); renderTemas(); renderTrayecto(); renderSim();
   return n;
 }
