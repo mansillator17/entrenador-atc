@@ -242,6 +242,9 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .secpick .tx{display:flex;flex-direction:column;min-width:0;flex:1}
 .secpick .tx b{font-weight:600;line-height:1.25}
 .secpick .tx span{font-size:.8rem;color:var(--ink-2)}
+.secsc{white-space:nowrap;display:inline-block;margin-left:8px}
+.secsc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin:0 4px 1px 0;vertical-align:middle;background:currentColor}
+.secpick .tx .secsc.ok{color:var(--ok)}.secpick .tx .secsc.mid{color:#C98A0B}.secpick .tx .secsc.bad{color:var(--bad)}
 .secgo{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:10px;margin:0 -22px -22px;padding:14px 22px 22px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}
 .secgo .row{flex-wrap:nowrap}.secgo .btn{flex:1;justify-content:center;white-space:nowrap;padding-left:8px;padding-right:8px;min-height:48px}
 @media (max-width:899px){.secgo{bottom:calc(var(--bnav) + env(safe-area-inset-bottom,0px))}}
@@ -1606,7 +1609,7 @@ function temaCards(){
 async function loadTemas(){
   const res = await Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null)));
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
-  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; });
+  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
 }
@@ -1861,6 +1864,9 @@ function temaTestSheet(t){
   openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+" falladas por dominar":"")+").", (sh, close)=>{
     sh.append(el("h3",{class:"sh-lbl",text:"Todo el tema · ¿cuántas preguntas?"}),
       sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(N<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
+    const fl = temaFallos(t);
+    if (fl.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaFallos(t); }},[
+      el("span",{class:"tx"},[el("b",{text:"Repasar mis fallos de este tema"}), el("span",{text:fl.length+(fl.length===1?" pregunta":" preguntas")+" por dominar"+(fl.length>30?" (salen las 30 que más fallas)":"")+". Salen cuando las aciertas dos veces seguidas."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:String(fl.length)})]));
     if (t.secciones && t.secciones.length){
       const sel = loadSecSel(t);
       sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); renderTemaCustom(t); window.scrollTo(0,0); }},[
@@ -1876,6 +1882,17 @@ function tripSheet(){
       sheetChoices([[5,"min","Un par de paradas"],[10,"min","Lo normal"],[15,"min","Trayecto largo"]], 5, k=>{ close(); startTrip(k); }));
   });
 }
+/* acierto por apartado (respondidas − fallos), discreto: un punto de color y el % */
+function secScore(st){
+  if (st.seen < 3) return null;
+  const p = Math.max(0, Math.round(100*(st.seen - Math.min(st.miss, st.seen))/st.seen));
+  return el("span",{class:"secsc "+(p>=80?"ok":p>=60?"mid":"bad"),title:"Acierto en este apartado: "+p+" % de "+st.seen+" respuestas"},[p+" % acierto"]);
+}
+function temaFallos(t){ return trapIds().filter(id=>QINDEX[id] && QINDEX[id].n===t.n); }
+function startTemaFallos(t){
+  const ids = temaFallos(t).slice(0, 30); if (!ids.length) return;
+  runBlock($("#temaRun"), $("#temaMenu"), {kind:"tema"+t.n+"f", title:"Fallos del tema "+t.n, count:ids.length, perItem:TEST_SECS, showMisses:20, gen:i=>qItem(ids[i]), onBack:renderTemas});
+}
 function secKey(n){ return LS+"-sec"+n; }
 function loadSecSel(t){ try{ const v = JSON.parse(localStorage.getItem(secKey(t.n))||"null"); if (Array.isArray(v)) return new Set(v.filter(id=>t.secciones.some(s=>s.id===id))); }catch(e){} return new Set(); }
 function saveSecSel(t, sel){ try{ localStorage.setItem(secKey(t.n), JSON.stringify([...sel])); }catch(e){} }
@@ -1884,8 +1901,8 @@ function renderTemaCustom(t){
   const box = $("#temaDetail"); box.hidden = false; box.textContent = "";
   const sel = loadSecSel(t);
   const stats = {};
-  t.secciones.forEach(s=>stats[s.id]={n:0,unseen:0,fail:0});
-  t.preguntas.forEach(q=>{ const st = stats[q.s]; if (!st) return; const id = "q"+t.n+"-"+hsh(q.q); st.n++; if (!SEEN[id] && !TRAP[id]) st.unseen++; if (isTrap(id)) st.fail++; });
+  t.secciones.forEach(s=>stats[s.id]={n:0,unseen:0,fail:0,seen:0,miss:0});
+  t.preguntas.forEach(q=>{ const st = stats[q.s]; if (!st) return; const id = "q"+t.n+"-"+hsh(q.q); st.n++; if (!SEEN[id] && !TRAP[id]) st.unseen++; if (isTrap(id)) st.fail++; st.seen += SEEN[id]||0; st.miss += (TRAP[id] && TRAP[id].m)||0; });
   const list = el("div",{class:"secpick"});
   const info = el("p",{class:"muted",style:"margin:0"});
   const starts = el("div",{class:"row"});
@@ -1901,7 +1918,7 @@ function renderTemaCustom(t){
   secOrder(t).forEach(s=>{
     const st = stats[s.id];
     const inp = el("input",{type:"checkbox"});
-    const lb = el("label",{},[inp, el("span",{class:"tx"},[el("b",{},[el("span",{class:"num"},[s.id]), s.t]), el("span",{text:st.n+" preguntas"+(st.unseen?" · "+st.unseen+" sin ver":"")+(st.fail?" · "+st.fail+" falladas":"")})])]);
+    const lb = el("label",{},[inp, el("span",{class:"tx"},[el("b",{},[el("span",{class:"num"},[s.id]), s.t]), el("span",{},[st.n+" preguntas"+(st.unseen?" · "+st.unseen+" sin ver":"")+(st.fail?" · "+st.fail+" falladas":""), secScore(st)])])]);
     lb.dataset.id = s.id;
     inp.addEventListener("change",()=>{ inp.checked ? sel.add(s.id) : sel.delete(s.id); refresh(); });
     list.append(lb);
