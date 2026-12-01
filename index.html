@@ -366,6 +366,10 @@ body.has-player .wrap{padding-bottom:170px}
 }
 .parts{display:flex;flex-direction:column;gap:8px}
 .parts button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;justify-content:stretch}
+.parts .pt{min-width:0}
+.parts .dlok{display:block;margin-top:2px;font:600 .72rem var(--f-body);color:var(--ok)}
+.dlbtn{padding:7px 14px;font-size:.85rem;min-height:38px;white-space:nowrap}
+.dlbtn.on{color:var(--ok);border-color:var(--ok)}
 .parts button.now{border-color:var(--accent);background:var(--accent-soft)}
 .prog{height:4px;background:var(--panel-2);border-radius:2px;overflow:hidden;grid-column:1/-1}
 .prog i{display:block;height:100%;background:var(--ok)}
@@ -499,7 +503,7 @@ body.trip-open{overflow:hidden}
         <li>Abre en Safari el enlace de la versión para el iPhone.</li>
         <li>Toca el botón Compartir (el cuadrado con la flecha) y elige «Añadir a pantalla de inicio».</li>
         <li>Ábrela desde el icono: se ve a pantalla completa y funciona sin conexión.</li>
-        <li>En Temas, al final de la lista, descarga los audios que vayas a escuchar sin conexión.</li>
+        <li>Dentro de cada tema, pulsa «Descargar» en «Escuchar el tema» para oírlo sin conexión.</li>
       </ol>
     </div>
   </section>
@@ -518,7 +522,7 @@ body.trip-open{overflow:hidden}
     <div class="panel">
       <h2>Escuchar</h2>
       <p class="muted">Sigue el audio del temario donde lo dejaste. Suena con la pantalla bloqueada y se controla desde la pantalla de bloqueo.</p>
-      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button><button class="btn" id="trDl" hidden>Descargar audios</button></div>
+      <div class="row"><button class="btn primary big" id="trContinue">▶ Seguir escuchando</button></div>
     </div>
   </section>
 
@@ -556,11 +560,6 @@ body.trip-open{overflow:hidden}
         <div class="row"><button class="btn" id="mixtoBtn">Test mixto de 20 (todos los temas abiertos)</button></div>
       </div>
       <div id="temaList" class="courses"></div>
-      <div class="panel" id="trOffline" hidden>
-        <div class="row" style="justify-content:space-between"><h2>Audios sin conexión</h2><span class="chip" id="offSum"></span></div>
-        <p class="muted">Descarga los temas que vayas a escuchar en el metro o sin cobertura. Se guardan en el iPhone; los que ya tienes salen con ✓.</p>
-        <div class="parts" id="trAudList"></div>
-      </div>
       <div id="temaDetail" hidden></div>
     </div>
     <div id="temaRun"></div>
@@ -1634,7 +1633,7 @@ function renderEnAudio(){
   box.hidden = !parts.length; if (!parts.length) return;
   box.textContent = "";
   const p = audioPanel({n:"en"});
-  p.firstChild.textContent = "Escuchar: inglés aeronáutico";
+  p.querySelector("h3").textContent = "Escuchar: inglés aeronáutico";
   p.querySelector("p").textContent = parts.length+" partes, "+audMin("en")+" min. Controlador y piloto en inglés con pausas para que repitas en voz alta: ideal para el trayecto.";
   box.append(...p.childNodes);
 }
@@ -1643,19 +1642,48 @@ function audioPanel(t){
   const pnl = el("div",{class:"panel"},[el("h3",{text:"Escuchar el tema"})]);
   if (!parts.length){ pnl.append(el("p",{class:"muted",text:"El audio de este tema está en preparación. Aparecerá aquí en cuanto esté listo."})); return pnl; }
   pnl.append(el("p",{class:"muted",text:parts.length+" partes, "+audMin(t.n)+" min en total. Recuerda por dónde ibas y sigue sonando aunque cambies de pestaña."}));
-  const list = el("div",{class:"parts"});
+  const list = el("div",{class:"parts"}), marks = {};
   parts.forEach(x=>{
     const st = audState(x.src), pct = st.done ? 100 : x.seg ? Math.min(100, Math.round(100*st.t/x.seg)) : 0;
     const isNow = PL.src===x.src;
     list.append(el("button",{class:"btn"+(isNow?" now":""),onclick:()=>plPlay(t.n, x.parte)},[
       el("span",{class:"chip",text:"Parte "+x.parte}),
-      el("span",{text:x.titulo}),
+      marks[x.src] = el("span",{class:"pt"},[x.titulo]),
       el("span",{class:"muted",style:"font-size:.8rem",text: st.done ? "✓ escuchada" : st.t>5 ? mmss(st.t)+" / "+mmss(x.seg) : mmss(x.seg)}),
       el("span",{class:"prog"},[el("i",{style:"width:"+pct+"%"})])
     ]));
   });
   pnl.append(list);
+  if (offCan()){
+    const btn = el("button",{class:"btn dlbtn",text:"Comprobando…",disabled:true});
+    pnl.firstChild.replaceWith(el("div",{class:"row",style:"justify-content:space-between"},[pnl.firstChild.cloneNode(true), btn]));
+    offPaint(t.n, btn, marks);
+  }
   return pnl;
+}
+/* audios sin conexión: se marcan en cada tema (solo en la app instalada, que es la que los guarda) */
+function offCan(){ return "caches" in window && !!(navigator.serviceWorker && navigator.serviceWorker.controller); }
+const absU = src=>new URL(src, location.href).href;
+async function offPaint(n, btn, marks){
+  const parts = AUD[n]||[], c = await caches.open("atc-audio-v2");
+  let have = 0;
+  for (const p of parts){ const ok = !!(await c.match(absU(p.src))); if (ok) have++;
+    const m = marks[p.src]; if (m){ const o = m.querySelector(".dlok"); if (o) o.remove(); if (ok) m.append(el("small",{class:"dlok",text:"✓ En el móvil"})); } }
+  const all = have===parts.length;
+  btn.disabled = false; btn.classList.toggle("on", all);
+  btn.textContent = all ? "✓ Descargado" : have ? "Descargar el resto ("+(parts.length-have)+")" : "⤓ Descargar";
+  btn.title = all ? "Toca para quitarlo del móvil" : "Guardar en el móvil para escucharlo sin conexión";
+  btn.onclick = async ()=>{
+    btn.disabled = true;
+    if (all){ for (const p of parts) await c.delete(absU(p.src)); return offPaint(n, btn, marks); }
+    for (let k=0; k<parts.length; k++){
+      btn.textContent = "Bajando "+(k+1)+" de "+parts.length+"…";
+      const u = absU(parts[k].src);
+      try{ if (!(await c.match(u))){ const r = await fetch(u, {cache:"no-store"}); if (r.ok) await c.put(u, r); } }
+      catch(e){ btn.textContent = "Sin conexión. Reintentar"; btn.disabled = false; return; }
+    }
+    offPaint(n, btn, marks);
+  };
 }
 const PL = {src:null, n:null, parte:null};
 const RATES = [1, 1.25, 1.5, 1.75, 2, 0.85];
@@ -1756,8 +1784,8 @@ function renderTemas(){
   list.textContent = "";
   if (!temasLoaded){ list.append(el("p",{class:"muted",text:"Cargando temas…"})); return; }
   if (!TEMAS.length){ list.append(el("p",{class:"muted",text:"No se han podido cargar los temas. Recarga la página."})); return; }
-  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; $("#trOffline").dataset.away = "1"; $("#trOffline").hidden = true; return renderTemaDetail(); }
-  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true; delete $("#trOffline").dataset.away; renderOffline();
+  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; return renderTemaDetail(); }
+  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true;
   const cur = temaActual();
   TEMAS.forEach(t=>{
     const open = temaUnlocked(t.n), s = temaState(t), pct = temaPct(t.n);
@@ -2686,33 +2714,7 @@ function renderTrayecto(){
     box.append(list);
   }
   box.append(el("div",{class:"row"},[el("button",{class:"btn primary big",disabled:!ids.length,onclick:()=>startTrip(0,"trampas")},[ids.length ? "Repasar "+Math.min(15,ids.length)+" antes de dormir" : "Aún no hay trampas"])]));
-  renderOffline();
 }
-async function renderOffline(){
-  const box = $("#trOffline"); if (!box) return;
-  const can = "caches" in window && navigator.serviceWorker && navigator.serviceWorker.controller;
-  box.hidden = !can || !!box.dataset.away; const dl = $("#trDl"); if (dl) dl.hidden = !can; if (!can) return;
-  const c = await caches.open("atc-audio-v2");
-  const list = $("#trAudList"); list.textContent = ""; let full = 0, tot = 0;
-  for (const n of Object.keys(AUD).sort((a,b)=>(a==="en"?99:+a)-(b==="en"?99:+b)).map(k=>k==="en"?k:+k)){
-    const parts = AUD[n]; let have = 0;
-    for (const p of parts) if (await c.match(new URL(p.src, location.href).href)) have++;
-    tot++; if (have===parts.length) full++;
-    const b = el("button",{class:"btn",style:"display:flex;justify-content:space-between;gap:8px;text-align:left"},[el("span",{text:(n==="en"?"Inglés":"Tema "+n)+" · "+parts.length+(parts.length===1?" parte":" partes")}), el("span",{class:"chip",style:have===parts.length?"color:var(--ok);border-color:var(--ok)":"",text: have===parts.length ? "✓ en el móvil" : have ? have+"/"+parts.length : "descargar"})]);
-    b.addEventListener("click", async ()=>{
-      b.disabled = true;
-      for (let k=0; k<parts.length; k++){
-        b.lastChild.textContent = "bajando "+(k+1)+"/"+parts.length;
-        const url = new URL(parts[k].src, location.href).href;
-        try{ if (!(await c.match(url))){ const r = await fetch(url, {cache:"no-store"}); if (r.ok) await c.put(url, r); } }catch(e){ b.lastChild.textContent = "sin conexión"; b.disabled = false; return; }
-      }
-      renderOffline();
-    });
-    list.append(b);
-  }
-  const sm = $("#offSum"); if (sm) sm.textContent = full===tot ? "Todo en el móvil" : full+" de "+tot+" en el móvil";
-}
-
 /* --- pasar el progreso entre dispositivos --- */
 function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE}); }
 function mergeData(d){
@@ -2924,7 +2926,7 @@ $("#trContinue").addEventListener("click", ()=>{
   else if (TEMAS.length){ const t = temaActual(), p = (AUD[t.n]||[]).find(x=>!audState(x.src).done) || (AUD[t.n]||[])[0]; if (p) plPlay(t.n, p.parte); }
 });
 $("#trInstall").hidden = STANDALONE;
-$("#trDl").addEventListener("click", ()=>{ temaSel = null; show("temas"); renderTemas(); setTimeout(()=>{ const o = $("#trOffline"); if (o && !o.hidden) o.scrollIntoView({block:"start", behavior:"smooth"}); }, 120); });
+
 
 /* voz para el modo escucha cuando no hay la de Claude: la del propio sistema (funciona sin conexión en el iPhone) */
 function webTTS(){
