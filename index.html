@@ -16,7 +16,7 @@
 (function(){
   var KEYK = "atc-movil-key", AUDIO = "atc-audio-v2", CR = null, KEY = null;
   var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
-  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
+  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema\d+\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
   var meta = fetch("crypt.json").then(function(r){ return r.json(); }).then(function(j){ CR = j; return j; });
   async function getKey(){
     if (KEY) return KEY;
@@ -470,6 +470,131 @@ body.trip-open{overflow:hidden}
 #v-ingles:has(#enRun .panel) #enAudio{display:none}
 @media (max-width:520px){.grades{grid-template-columns:repeat(2,1fr)}.fps{font-size:.85rem}.hero h2{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- motor de los vídeos esquema (todo bajo .esq) ---- */
+.esq{--bg:#0A0F1C;--panel:#131A2B;--panel2:#182035;--line:#253049;--ink:#EEF1F7;--ink2:#C9D0DD;--muted:#98A2B3;--acc:#8EA2FF;--acc2:#B39DFF;--h1:#2F49D1;--h2:#6C47FF;
+  --ok:#47CD89;--okbg:rgba(71,205,137,.12);--bad:#F97066;--badbg:rgba(249,112,102,.12);--warn:#FDB022;--warnbg:rgba(253,176,34,.12);
+  position:relative;width:1920px;height:1080px;overflow:hidden;color:var(--ink);text-align:left;line-height:1.25;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:0;
+  background:radial-gradient(1200px 700px at 85% -10%,rgba(108,71,255,.16),transparent 60%),radial-gradient(1000px 600px at -10% 110%,rgba(47,73,209,.14),transparent 60%),#0A0F1C}
+.esq *{box-sizing:border-box;margin:0;padding:0}
+.esq b{color:#fff;font-weight:700}
+.esq .e-acc{color:var(--acc)}
+.esq .e-red{color:#FDA29B}.esq .e-grn{color:#A6F4C5}.esq .e-yel{color:#FEDF89}
+.esq .e-top{position:absolute;left:96px;right:96px;top:52px;height:64px;display:flex;align-items:center;gap:20px;z-index:5}
+.esq .e-top img{width:52px;height:52px;border-radius:14px}
+.esq .e-t1{font-size:28px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.esq .e-t2{font-size:22px;color:var(--muted);font-weight:500;margin-top:2px;white-space:nowrap}
+.esq .e-sp{flex:1}
+.esq .e-blocks{display:flex;gap:8px;align-items:center}
+.esq .e-blocks .e-lbl{font-size:22px;color:var(--muted);font-weight:600;margin-right:10px;white-space:nowrap}
+.esq .e-blocks i{display:block;width:40px;height:9px;border-radius:5px;background:var(--line)}
+.esq .e-blocks i.on{background:linear-gradient(90deg,var(--h1),var(--h2))}
+.esq .e-blocks i.cur{background:var(--acc);box-shadow:0 0 14px rgba(142,162,255,.7)}
+.esq .e-scene{position:absolute;inset:0;padding:170px 96px 70px;opacity:0;display:flex;flex-direction:column}
+.esq .e-h{font-size:76px;font-weight:800;letter-spacing:-.025em;line-height:1.05}
+.esq .e-kick{font-size:25px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+.esq .e-sub{font-size:34px;color:var(--ink2);margin-top:14px;font-weight:500}
+.esq .e-body{margin-top:44px;display:flex;flex-direction:column;gap:30px}
+.esq [data-r]{opacity:var(--p,0);transform:translateY(calc((1 - var(--p,0)) * 26px))}
+.esq .e-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:30px;padding:36px 44px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.esq .e-card .e-ct{font-size:46px;font-weight:750;letter-spacing:-.015em;line-height:1.12}
+.esq .e-card .e-cs{font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+.esq .e-card .e-cb{font-size:34px;color:var(--ink2);line-height:1.36;margin-top:12px}
+.esq .e-card.t-red{border-color:rgba(249,112,102,.4)} .esq .e-card.t-red .e-cs{color:#FDA29B}
+.esq .e-card.t-grn{border-color:rgba(71,205,137,.4)} .esq .e-card.t-grn .e-cs{color:#A6F4C5}
+.esq .e-card.t-yel{border-color:rgba(253,176,34,.45)} .esq .e-card.t-yel .e-cs{color:#FEDF89}
+.esq .e-card.t-acc{border-color:rgba(142,162,255,.5);background:linear-gradient(180deg,#1E2A5A,#151D3F)}
+.esq .e-card.t-pur{border-color:rgba(179,157,255,.5)} .esq .e-card.t-pur .e-cs{color:#D6CCFF}
+.esq .e-chip{display:inline-flex;align-items:center;gap:12px;font-size:31px;font-weight:600;padding:13px 22px;border-radius:999px;background:rgba(142,162,255,.12);color:#DCE2FF;border:1px solid rgba(142,162,255,.25);line-height:1.2}
+.esq .e-chip.hi{background:rgba(179,157,255,.22);border-color:rgba(179,157,255,.6)}
+.esq .e-chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.esq .e-chips.col{flex-direction:column;align-items:flex-start}
+.esq .e-num{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 8px;border-radius:13px;background:linear-gradient(135deg,var(--h1),var(--h2));font-size:25px;font-weight:800;color:#fff;flex:none}
+.esq .e-grid{display:grid;gap:30px}
+.esq .e-grid.eq{grid-auto-rows:1fr}
+.esq .e-ne{font-size:60px;color:var(--muted);font-weight:300;align-self:center}
+.esq .e-vs{display:grid;grid-template-columns:1fr auto 1fr;gap:28px;align-items:stretch}
+.esq .e-vs .e-ne{align-self:center}
+.esq .e-stat{white-space:nowrap;font-size:128px;font-weight:850;letter-spacing:-.045em;line-height:1;background:linear-gradient(135deg,#fff,var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.esq .e-statl{font-size:32px;color:var(--ink2);margin-top:8px;font-weight:550}
+.esq .e-quote{font-size:66px;font-weight:750;letter-spacing:-.02em;line-height:1.16;max-width:1600px}
+.esq .e-quote .e-acc{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.esq .e-note{font-size:36px;color:var(--ink2);display:flex;gap:18px;align-items:center;line-height:1.3}
+.esq .e-flow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.esq .e-flow .e-ar{font-size:34px;color:var(--muted)}
+.esq .e-tl{display:grid;gap:0;position:relative}
+.esq .e-tl .e-ti{position:relative;padding:0 18px 0 0}
+.esq .e-tl .e-ty{font-size:52px;font-weight:850;letter-spacing:-.03em;color:#fff}
+.esq .e-tl .e-tt{font-size:29px;color:var(--ink2);margin-top:12px;line-height:1.3;padding-right:10px}
+.esq .e-tl .e-tdot{height:4px;background:var(--line);margin:18px 0 22px;position:relative}
+.esq .e-tl .e-tdot:before{content:"";position:absolute;left:0;top:-9px;width:22px;height:22px;border-radius:50%;background:var(--acc);box-shadow:0 0 16px rgba(142,162,255,.7)}
+.esq .e-badge{display:inline-block;margin-top:18px;font-size:26px;font-weight:750;padding:8px 14px;border-radius:10px;background:var(--warnbg);color:#FEDF89;border:1px solid rgba(253,176,34,.4)}
+.esq .e-list{display:flex;flex-direction:column;gap:16px}
+.esq .e-li{display:flex;gap:18px;align-items:flex-start;font-size:34px;color:var(--ink2);line-height:1.32}
+.esq .e-li .e-num{margin-top:-2px}
+.esq .e-hero{width:1260px;border-radius:44px;padding:84px 80px;background:linear-gradient(135deg,var(--h1),var(--h2));box-shadow:0 30px 80px rgba(47,73,209,.45);position:relative;overflow:hidden;text-align:center}
+.esq .e-hero:after{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 90% 0%,rgba(255,255,255,.22),transparent 60%)}
+.esq .e-hero .k{font-size:26px;font-weight:700;letter-spacing:.2em;opacity:.85;text-transform:uppercase}
+.esq .e-hero .t{font-size:116px;font-weight:850;letter-spacing:-.04em;line-height:1;margin-top:22px}
+.esq .e-hero .s{font-size:40px;font-weight:600;margin-top:26px;opacity:.95;line-height:1.25}
+.esq .e-hero img{width:96px;height:96px;border-radius:24px;margin:0 auto 26px;display:block;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.esq .e-center{align-items:center;justify-content:center;padding-top:80px}
+.esq .e-hero[data-r]{transform:scale(calc(.94 + var(--p,0) * .06))}
+.esq .e-div{justify-content:center;padding-left:180px}
+.esq .e-div .n{font-size:240px;font-weight:850;letter-spacing:-.06em;line-height:.9;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:10px;align-self:flex-start}
+.esq .e-div .of{font-size:30px;color:var(--muted);font-weight:600;margin-top:18px;letter-spacing:.06em;text-transform:uppercase}
+.esq .e-div .dt{font-size:96px;font-weight:800;letter-spacing:-.035em;margin-top:34px;line-height:1.05;max-width:1500px}
+.esq .e-div .bar{width:180px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--h1),var(--h2));margin-top:40px;transform-origin:left;transform:scaleX(var(--p,0))}
+.esq .e-quiz{align-items:center;padding-top:240px}
+.esq .e-qwrap{width:1400px;position:relative}
+.esq .e-qn{font-size:24px;font-weight:750;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+.esq .e-qdots{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;max-width:1180px}
+.esq .e-qdots i{width:40px;height:8px;border-radius:4px;background:var(--line)}
+.esq .e-qdots i.on{background:var(--acc)}
+.esq .e-qq{font-size:72px;font-weight:800;letter-spacing:-.03em;line-height:1.12;margin-top:28px;min-height:250px;max-width:1200px}
+.esq .e-qa{margin-top:40px;border-radius:30px;padding:36px 46px;background:var(--okbg);border:2px solid rgba(71,205,137,.45);font-size:52px;font-weight:750;color:#D1FADF;display:flex;align-items:center;gap:26px;line-height:1.2}
+.esq .e-qa[data-r]{transform:scale(calc(.96 + var(--p,0) * .04))}
+.esq .e-qa .ck{flex:none;width:70px;height:70px;border-radius:50%;background:var(--ok);display:grid;place-items:center;color:#0A0F1C;font-size:42px;font-weight:900}
+.esq .e-ring{position:absolute;right:0;top:-40px;width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--q,0)*360deg),rgba(142,162,255,.14) 0);display:grid;place-items:center;opacity:0}
+.esq .e-ring:after{content:"";position:absolute;inset:12px;border-radius:50%;background:#0A0F1C}
+.esq .e-ring span{position:relative;z-index:1;font-size:54px;font-weight:800;font-variant-numeric:tabular-nums}
+.esq .e-think{font-size:30px;color:var(--muted);margin-top:24px;font-weight:600;opacity:0}
+.esq .e-s .e-body{margin-top:34px;gap:24px}
+.esq .e-s .e-card{padding:26px 32px;border-radius:26px}
+.esq .e-s .e-card .e-ct{font-size:38px}
+.esq .e-s .e-card .e-cs{font-size:21px}
+.esq .e-s .e-card .e-cb{font-size:29px;margin-top:8px}
+.esq .e-s .e-chip{font-size:26px;padding:9px 17px;gap:10px}
+.esq .e-s .e-chips{margin-top:14px;gap:10px}
+.esq .e-s .e-num{min-width:38px;height:38px;font-size:21px;border-radius:11px}
+.esq .e-s .e-grid{gap:22px}
+.esq .e-s .e-li{font-size:29px}
+.esq .e-s .e-stat{font-size:104px}
+.esq .e-s .e-note{font-size:31px}
+.esq .e-s .e-badge{font-size:23px;margin-top:12px}
+.esq .e-s .e-tl .e-ty{font-size:44px}.esq .e-s .e-tl .e-tt{font-size:26px}
+
+/* ---- vídeo esquema: diapositivas animadas sincronizadas con el audio ---- */
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
+.parts .esqbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 12px;min-width:64px;font:600 .74rem var(--f-body)}
+.parts .esqbtn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#esqv{position:fixed;inset:0;z-index:60;background:#05080F;color:#EEF1F7;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#esqv .ev-in{position:absolute;left:0;top:0;transform-origin:0 0}
+#esqv .ev-stage{position:absolute;transform-origin:0 0;border-radius:6px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#esqv .ev-bar{position:absolute;left:0;right:0;bottom:0;padding:14px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;background:linear-gradient(transparent,rgba(5,8,15,.92) 40%);transition:opacity .25s}
+#esqv .ev-top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;background:linear-gradient(rgba(5,8,15,.9),transparent);transition:opacity .25s}
+#esqv .ev-top b{flex:1;min-width:0;font:600 .92rem var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#esqv.tight .ev-top b{visibility:hidden}
+#esqv.tight .ev-top{background:none}
+#esqv.idle .ev-bar,#esqv.idle .ev-top{opacity:0;pointer-events:none}
+#esqv button{appearance:none;border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:99px;min-width:44px;height:44px;padding:0 14px;font:600 .9rem var(--f-body);display:grid;place-items:center;cursor:pointer;flex:none}
+#esqv button svg{width:20px;height:20px;fill:currentColor}
+#esqv .ev-play{width:52px;height:52px;background:#fff;color:#0A0F1C}
+#esqv input[type=range]{flex:1;min-width:60px;accent-color:#8EA2FF;margin:0}
+#esqv .ev-tm{font:600 .8rem var(--f-mono);color:#C9D0DD;white-space:nowrap}
+#esqv .ev-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 1rem var(--f-body);color:#C9D0DD}
+@media (max-width:520px){ #esqv .ev-skip{display:none} }
 </style>
 
 <div class="shell">
@@ -830,6 +955,89 @@ body.trip-open{overflow:hidden}
   <audio id="plAudio" preload="metadata"></audio>
 </div>
 
+<div id="esqv" hidden role="dialog" aria-modal="true" aria-label="Vídeo esquema">
+  <div class="ev-in" id="evIn">
+    <div class="ev-stage" id="evStage"><div id="evRoot"></div></div>
+    <div class="ev-msg" id="evMsg" hidden></div>
+    <div class="ev-top"><b id="evTitle"></b><button id="evClose" aria-label="Cerrar esquema"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
+    <div class="ev-bar">
+      <button class="ev-play" id="evPlay" aria-label="Pausa"></button>
+      <button class="ev-skip" id="evBack" aria-label="Retroceder 15 segundos">−15</button>
+      <button class="ev-skip" id="evFwd" aria-label="Avanzar 15 segundos">+15</button>
+      <input type="range" id="evSeek" min="0" max="1000" value="0" aria-label="Posición">
+      <span class="ev-tm" id="evTm">0:00</span>
+      <button id="evRate" aria-label="Velocidad">1×</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Motor de los vídeos esquema: monta un esquema (JSON) y lo pinta en el instante T del audio.
+   Lo usan la app (sobre el audio que suena) y el render a MP4 (Playwright, fotograma a fotograma). */
+(function(g){
+"use strict";
+function ease(p){ p = Math.max(0, Math.min(1, p)); return 1 - Math.pow(1 - p, 3); }
+function Esq(root, spec, icon){
+  this.root = root; this.spec = spec;
+  root.classList.add("esq");
+  const nb = spec.nb || 0;
+  let h = '<div class="e-top"><img alt="" src="'+(icon||"icon.png")+'"><div><div class="e-t1"></div><div class="e-t2"></div></div><div class="e-sp"></div><div class="e-blocks"><span class="e-lbl"></span>';
+  for (let i = 0; i < nb; i++) h += "<i></i>";
+  h += "</div></div>";
+  spec.scenes.forEach(s => { h += s.html; });
+  root.innerHTML = h;
+  root.querySelector(".e-t1").textContent = spec.title || "";
+  root.querySelector(".e-t2").textContent = spec.sub || "";
+  root.querySelectorAll("img[data-icon]").forEach(i => { i.src = icon || "icon.png"; });
+  this.top = root.querySelector(".e-top");
+  this.lbl = root.querySelector(".e-lbl");
+  this.dots = [...root.querySelectorAll(".e-blocks i")];
+  this.sc = [...root.querySelectorAll(".e-scene")];
+  this.rev = [...root.querySelectorAll("[data-r]")].map(e => [e, +e.dataset.r]);
+  this.bars = [...root.querySelectorAll("[data-bar]")].map(e => [e, +e.dataset.bar]);
+  this.rings = [...root.querySelectorAll(".e-ring")];
+  this.thinks = [...root.querySelectorAll(".e-think")];
+  this.cur = -1;
+}
+Esq.prototype.render = function(T){
+  const sp = this.spec.scenes; let cur = 0;
+  for (let i = 0; i < sp.length; i++) if (sp[i].t <= T) cur = i;
+  const S = sp[cur], el = this.sc[cur], dt = T - S.t;
+  for (let i = 0; i < this.sc.length; i++){
+    let o = 0;
+    if (i === cur) o = ease(dt / 0.45);
+    else if (i === cur - 1 && dt < 0.35) o = 1 - dt / 0.35;
+    const s = this.sc[i].style;
+    if (s.opacity !== String(o)) s.opacity = o;
+    s.visibility = o > 0 ? "visible" : "hidden";
+  }
+  for (const [e, t] of this.rev){ const p = ease((T - t) / 0.55).toFixed(3); if (e._p !== p){ e._p = p; e.style.setProperty("--p", p); } }
+  for (const [e, t] of this.bars) e.style.setProperty("--p", ease((T - t - 0.2) / 0.8).toFixed(3));
+  for (const r of this.rings){
+    const q0 = +r.dataset.q0, q1 = +r.dataset.q1;
+    r.style.setProperty("--q", Math.max(0, Math.min(1, (T - q0) / (q1 - q0))).toFixed(4));
+    r.style.opacity = T < q1 + 0.2 ? Math.min(1, Math.max(0, (T - q0 + 0.3) / 0.3)) : Math.max(0, 1 - (T - q1 - 0.2) / 0.3);
+    r.firstChild.textContent = Math.max(1, Math.ceil(q1 - T));
+  }
+  for (const k of this.thinks){ k.style.opacity = (T >= +k.dataset.q0 && T < +k.dataset.q1) ? 1 : 0; }
+  this.top.style.opacity = S.top === 0 ? 0 : 1;
+  if (cur !== this.cur){
+    this.cur = cur;
+    this.lbl.textContent = S.lbl || "";
+    this.dots.forEach((d, i) => { d.className = (S.blk > 0 && i + 1 < S.blk) || S.blk > this.dots.length ? "on" : (i + 1 === S.blk ? "cur" : ""); });
+  }
+};
+/* ¿hay algo moviéndose en T? (para el render a vídeo: si no, se repite el fotograma anterior) */
+Esq.prototype.moving = function(T){
+  for (const s of this.spec.scenes) if (T >= s.t && T <= s.t + 0.5) return true;
+  for (const [, t] of this.rev) if (T >= t && T <= t + 0.6) return true;
+  for (const [, t] of this.bars) if (T >= t + 0.2 && T <= t + 1.05) return true;
+  for (const r of this.rings) if (T >= +r.dataset.q0 - 0.35 && T <= +r.dataset.q1 + 0.55) return true;
+  return false;
+};
+g.Esq = Esq;
+})(typeof window !== "undefined" ? window : this);
+</script>
 <script>
 (function(){
 "use strict";
@@ -1248,6 +1456,7 @@ function bdClear(){
 const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"]};
 function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
 function backTarget(){
+  if ($("#esqv") && !$("#esqv").hidden) return esqClose;
   if (document.querySelector(".sheet-ov.in")) return ()=>dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));
   if (!$("#board").hidden) return bdClose;
   if (!$("#trip").hidden || inRun()) return null;   // en mitad de un test o del trayecto no se sale por accidente
@@ -1962,12 +2171,13 @@ function audioPanel(t){
   parts.forEach(x=>{
     const st = audState(x.src), pct = st.done ? 100 : x.seg ? Math.min(100, Math.round(100*st.t/x.seg)) : 0;
     const isNow = PL.src===x.src;
-    list.append(el("button",{class:"btn"+(isNow?" now":""),onclick:()=>plPlay(t.n, x.parte)},[
+    const row = el("button",{class:"btn"+(isNow?" now":""),onclick:()=>plPlay(t.n, x.parte)},[
       el("span",{class:"chip",text:x.repaso ? "Repaso" : "Parte "+x.parte}),
       marks[x.src] = el("span",{class:"pt"},[x.titulo]),
       el("span",{class:"muted",style:"font-size:.8rem",text: st.done ? "✓ escuchada" : st.t>5 ? mmss(st.t)+" / "+mmss(x.seg) : mmss(x.seg)}),
       el("span",{class:"prog"},[el("i",{style:"width:"+pct+"%"})])
-    ]));
+    ]);
+    list.append(x.esq ? el("div",{class:"prow"},[row, esqBtn(t.n, x)]) : row);
   });
   pnl.append(list);
   if (offCan()){
@@ -2091,6 +2301,88 @@ $("#plRate").addEventListener("click", ()=>{
 });
 $("#plClose").addEventListener("click", ()=>{ plStore(false); setTimeout(renderEnAudio, 0); au.pause(); $("#player").hidden = true; document.body.classList.remove("has-player"); });
 window.addEventListener("pagehide", ()=>plStore(false));
+
+/* ---------- VÍDEO ESQUEMA: diapositivas animadas encima del audio que suena ----------
+   videos/temaN.json = {"Tema08_Parte1": esquema, ...} (lo genera /mnt/project-files/videos/motor).
+   audios.json marca con "esq": true las pistas que lo tienen. Las diapositivas siguen a au.currentTime,
+   así que pausa, velocidad y saltos van solos. En el iPhone en vertical se gira para verse a lo ancho. */
+const ESQ_ICON = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPgogIDxkZWZzPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJiZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzNTUwRTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNkEzQ0YwIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPHJhZGlhbEdyYWRpZW50IGlkPSJnbG93IiBjeD0iMC43OCIgY3k9IjAuMiIgcj0iMC42Ij4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkZGRkZGIiBzdG9wLW9wYWNpdHk9Ii4yOCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkZGRkYiIHN0b3Atb3BhY2l0eT0iMCIvPgogICAgPC9yYWRpYWxHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIGZpbGw9InVybCgjZ2xvdykiLz4KICA8IS0tIGJhcnJpZG8gZGUgcmFkYXIgLS0+CiAgPGNpcmNsZSBjeD0iMjU2IiBjeT0iNDcwIiByPSIyNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLW9wYWNpdHk9Ii4xMCIgc3Ryb2tlLXdpZHRoPSIxMCIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjQ3MCIgcj0iMTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuMTAiIHN0cm9rZS13aWR0aD0iMTAiLz4KICA8IS0tIGVzdGVsYSBkZWwgYXZpw7NuIC0tPgogIDxwYXRoIGQ9Ik05NiAyMzYgQyAxNzAgMTUwLCAyNjAgMTE2LCAzNTIgMTEyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS1vcGFjaXR5PSIuNTUiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtZGFzaGFycmF5PSIyIDIyIi8+CiAgPCEtLSBhdmnDs24gdmlzdG8gZGVzZGUgYXJyaWJhLCBydW1ibyBub3Jlc3RlIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5MiAxMDQpIHJvdGF0ZSg2MikiIGZpbGw9IiNGRkZGRkYiPgogICAgPHBhdGggZD0iTTAgLTYyIEMgNyAtNjIgMTAgLTUyIDEwIC00MCBMIDEwIC0xNCBMIDYyIDEyIEwgNjIgMjQgTCAxMCAxMiBMIDkgNDAgTCAyNiA1NCBMIDI2IDYzIEwgMCA1NiBMIC0yNiA2MyBMIC0yNiA1NCBMIC05IDQwIEwgLTEwIDEyIEwgLTYyIDI0IEwgLTYyIDEyIEwgLTEwIC0xNCBMIC0xMCAtNDAgQyAtMTAgLTUyIC03IC02MiAwIC02MiBaIi8+CiAgPC9nPgogIDwhLS0gdG9ycmUgZGUgY29udHJvbCAtLT4KICA8ZyBmaWxsPSIjRkZGRkZGIj4KICAgIDxyZWN0IHg9IjI1MSIgeT0iMTI4IiB3aWR0aD0iMTAiIGhlaWdodD0iMzQiIHJ4PSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIxMjYiIHI9IjkiLz4KICAgIDxwYXRoIGQ9Ik0yMDYgMTYwIEgzMDYgTDMxNCAxNzQgSDE5OCBaIi8+CiAgICA8cGF0aCBkPSJNMTkwIDE4MiBIMzIyIEwzMDQgMjUwIEgyMDggWiIvPgogICAgPHJlY3QgeD0iMjA0IiB5PSIyNTIiIHdpZHRoPSIxMDQiIGhlaWdodD0iMTYiIHJ4PSI0Ii8+CiAgICA8cGF0aCBkPSJNMjI2IDI3MCBIMjg2IEwzMDAgNDU2IEgyMTIgWiIvPgogICAgPHJlY3QgeD0iMTc2IiB5PSI0NTIiIHdpZHRoPSIxNjAiIGhlaWdodD0iMjAiIHJ4PSI4Ii8+CiAgPC9nPgogIDwhLS0gY3Jpc3RhbGVzIGRlbCBmYW5hbCAtLT4KICA8cGF0aCBkPSJNMjA0IDE5NCBIMzA4IEwyOTYgMjM4IEgyMTYgWiIgZmlsbD0iIzJCM0ZCOCIvPgogIDxwYXRoIGQ9Ik0yMzggMTk0IEwyMzQgMjM4IE0yNzQgMTk0IEwyNzggMjM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iNyIvPgo8bWV0YWRhdGE+PGMycGE6bWFuaWZlc3Q+QUFBV2dtcDFiV0lBQUFBZWFuVnRaR015Y0dFQUVRQVFnQUFBcWdBNG0zRURZekp3WVFBQUFCWmNhblZ0WWdBQUFFZHFkVzFrWXpKdFlRQVJBQkNBQUFDcUFEaWJjUU4xY200Nll6SndZVHBrTVRoaU9EQTFOaTB5TTJFeExUUmpOVE10WWpNek5pMHlaR000TkRBeE5tRTVaallBQUFBRGwycDFiV0lBQUFBcGFuVnRaR015WVhNQUVRQVFnQUFBcWdBNG0zRURZekp3WVM1aGMzTmxjblJwYjI1ekFBQUFBTHhxZFcxaUFBQUFSR3AxYldSalltOXlBQkVBRUlBQUFLb0FPSnR4RTJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTXdBQUFBQVlZekp6YUIrM3hGM3R0djNsZ0VQWjB2VmExa29BQUFCd1kySnZjcU5wWkdNNlptOXliV0YwYldsdFlXZGxMM04yWnl0NGJXeHFhVzV6ZEdGdVkyVkpSSGdzZUcxd09tbHBaRHBsT1dRM1lXRXdNUzA0WVdFMExUUmhZekV0T0dJd01pMW1aak5pTW1VNFlqTXdaREJzY21Wc1lYUnBiMjV6YUdsd2FIQmhjbVZ1ZEU5bUFBQUI0bXAxYldJQUFBQkJhblZ0WkdOaWIzSUFFUUFRZ0FBQXFnQTRtM0VUWXpKd1lTNWhZM1JwYjI1ekxuWXlBQUFBQUJoak1uTm9wb2FFdjZNblVRV3NkSmthdDZKcThRQUFBWmxqWW05eW9tZGhZM1JwYjI1emdxSm1ZV04wYVc5dWEyTXljR0V1YjNCbGJtVmthbkJoY21GdFpYUmxjbk9oYTJsdVozSmxaR2xsYm5SemdhSmpkWEpzZUMxelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbWx1WjNKbFpHbGxiblF1ZGpOa2FHRnphRmdncExUM3BJbnVGUTQ4TW1IM2IySUhVVURjZ3p4UUxjRVlqZE5pL2VZTjcrR2tabUZqZEdsdmJuZ2RZMjl0TG1GdWRHaHliM0JwWXk1amJHRjFaR1V1Y0hKdmRtbGtaV1JxY0dGeVlXMWxkR1Z5YzZGNEgyTnZiUzVoYm5Sb2NtOXdhV011YjNKcFoybHVMV052Ym1acFpHVnVZMlZuZFc1cmJtOTNibXRrWlhOamNtbHdkR2x2Ym5obVEyeGhkV1JsSUhCeWIzWnBaR1ZrSUhSb2FYTWdabWxzWlNCaGRDQjBhR1VnY21WeGRXVnpkQ0J2WmlCaElIVnpaWElnWVc1a0lHMWhlU0JvWVhabElHTnlaV0YwWldRZ2IzSWdiVzlrYVdacFpXUWdkR2hsSUdacGJHVWdZMjl1ZEdWdWRITXViWE52Wm5SM1lYSmxRV2RsYm5TaFpHNWhiV1ZtUTJ4aGRXUmxjbUZzYkVGamRHbHZibk5KYm1Oc2RXUmxaUFVBQUFESWFuVnRZZ0FBQUVCcWRXMWtZMkp2Y2dBUkFCQ0FBQUNxQURpYmNSTmpNbkJoTG1oaGMyZ3VaR0YwWVFBQUFBQVlZekp6YURYUXpNSytHSyt5QnhYRFhyZ1daY2NBQUFDQVkySnZjcVZqWVd4blpuTm9ZVEkxTm1Od1lXUk1BQUFBQUFBQUFBQUFBQUFBWkdoaGMyaFlJQit5dUY4bXZ2aTlMci8vNjJtZlVhVFdsQk1FTmViR2pJeWZTNWN5WldWdFpHNWhiV1Z1YW5WdFltWWdiV0Z1YVdabGMzUnFaWGhqYkhWemFXOXVjNEdpWlhOMFlYSjBHUWV6Wm14bGJtZDBhQmtlQkFBQUFqNXFkVzFpQUFBQUoycDFiV1JqTW1Oc0FCRUFFSUFBQUtvQU9KdHhBMk15Y0dFdVkyeGhhVzB1ZGpJQUFBQUNEMk5pYjNLbFkyRnNaMlp6YUdFeU5UWnBjMmxuYm1GMGRYSmxlRTF6Wld4bUkycDFiV0ptUFM5ak1uQmhMM1Z5Ympwak1uQmhPbVF4T0dJNE1EVTJMVEl6WVRFdE5HTTFNeTFpTXpNMkxUSmtZemcwTURFMllUbG1OaTlqTW5CaExuTnBaMjVoZEhWeVpXcHBibk4wWVc1alpVbEVlQ3g0YlhBNmFXbGtPakkzT0RSaFpXTTFMVE16TW1RdE5HWmlNaTA0T0dGbExUa3dNVEF6T0dReU9USTVPWEpqY21WaGRHVmtYMkZ6YzJWeWRHbHZibk9Eb21OMWNteDRMWE5sYkdZamFuVnRZbVk5WXpKd1lTNWhjM05sY25ScGIyNXpMMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNMlJvWVhOb1dDQ2t0UGVraWU0VkRqd3lZZmR2WWdkUlFOeURQRkF0d1JpTjAyTDk1ZzN2NGFKamRYSnNlQ3B6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtRmpkR2x2Ym5NdWRqSmthR0Z6YUZnZ0tUMzlQZW0reDVEWGI5NDVZY3RibGM3YTdyVGl6RVpYZzJYZCt1QjdrMkNpWTNWeWJIZ3BjMlZzWmlOcWRXMWlaajFqTW5CaExtRnpjMlZ5ZEdsdmJuTXZZekp3WVM1b1lYTm9MbVJoZEdGa2FHRnphRmdndUJXNnRQRzNickQrRWRBc243M3pLU2p0cHRyWHhwbkcrNjh5dkprUnhhbDBZMnhoYVcxZloyVnVaWEpoZEc5eVgybHVabStqWkc1aGJXVnZRVzUwYUhKdmNHbGpJRVpwYkdWelozWmxjbk5wYjI1bE1TNHdMakJyYzNCbFkxWmxjbk5wYjI1bE1pNDBMakFBQUJBNGFuVnRZZ0FBQUNocWRXMWtZekpqY3dBUkFCQ0FBQUNxQURpYmNRTmpNbkJoTG5OcFoyNWhkSFZ5WlFBQUFCQUlZMkp2Y3RLRVdRSVNvZ0VtR0NGWkFnb3dnZ0lHTUlJQmphQURBZ0VDQWhSQTVhQUs3c0k1MEw2NGcvb0dRZ1U5WjFVVEFEQUtCZ2dxaGtqT1BRUURBekJKTVJjd0ZRWURWUVFLRXc1QmJuUm9jbTl3YVdNc0lGQkNRekV1TUN3R0ExVUVBeE1sUVc1MGFISnZjR2xqSUVOdmJuUmxiblFnUTNKbFpHVnVkR2xoYkhNZ1VtOXZkQ0JEUVRBZUZ3MHlOakE0TURjeE9EUXpOVFphRncweU9EQTRNRFl4T1RRek5UWmFNRVF4RnpBVkJnTlZCQW9URGtGdWRHaHliM0JwWXl3Z1VFSkRNU2t3SndZRFZRUURFeUJCYm5Sb2NtOXdhV01nUTJ4aGRXUmxJRU52Ym5SbGJuUWdVMmxuYm1sdVp6QlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJKaDZDbXZMVUJnRkZOVTB2VUtsT1Z0RTZkamQxN0w1U3V3WDBMZW1GaXNCTTNka2QvM2N5anhGQTNRbzVTNDZmWDAvaWhZMFZaN21mYjlLRjcwM3Q1T2pXREJXTUE0R0ExVWREd0VCL3dRRUF3SUhnREFWQmdOVkhTVUVEakFNQmdvckJnRUVBWVBvWGdJQk1Bd0dBMVVkRXdFQi93UUNNQUF3SHdZRFZSMGpCQmd3Rm9BVXpsSGlCSUZPWkZzaitPUEV6NW8rbk1IWFhNSXdDZ1lJS29aSXpqMEVBd01EWndBd1pBSXdNWE1kRko0QmV0TExWWTdPUnVFOW5vcWJiQVpPWm4vYUFyWHlUd0ZBWmZLclB6eEYydlBvSk5mMStVQ2RnMVhHQWpCd1gxemQ5V0dxWWtxbUw1U0ZxdzFReVNqcjF6SmZwSk05KzFyZER3U1BMTU9QT2pLdWlYam9VL3BVVWVHOVJ3bWhZM0JoWkZrTm5nQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBUFpZUUVNaUZ3RTJidlM4QnNiaDdmd2VHU3pGNHovYWtOOUh5Z052Mk0yQWgwaTNZMjhTWWdDeUdjd1ZyNDRRWkJ3V1hlZkl0bHo4dW9nSjhnSld1TXBodDVVPTwvYzJwYTptYW5pZmVzdD48L21ldGFkYXRhPjwvc3ZnPgo=";
+const ESQ = {json:{}, E:null, src:null, raf:0, idle:0};
+const esqKey = src => src.split("?")[0].split("/").pop().replace(/\.mp3$/,"");
+function esqLoad(n){
+  if (!ESQ.json[n]) ESQ.json[n] = fetch("videos/tema"+n+".json").then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }).catch(e=>{ delete ESQ.json[n]; throw e; });
+  return ESQ.json[n];
+}
+function esqBtn(n, x){
+  return el("button",{class:"btn esqbtn",title:"Ver el esquema animado de esta pista","aria-label":"Ver esquema: "+x.titulo,onclick:e=>{ e.stopPropagation(); esqOpen(n, x.parte); }},[
+    (()=>{ const t = document.createElement("span"); t.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="m10 8.5 4 2.5-4 2.5z" fill="currentColor"/><path d="M8 20h8"/></svg>'; return t.firstChild; })(),
+    "Esquema"]);
+}
+function esqLayout(){
+  const v = $("#esqv"); if (v.hidden) return;
+  let W = innerWidth, Hh = innerHeight;
+  const rot = Hh > W && W < 600;           // iPhone en vertical: se gira la vista para verla a lo ancho
+  const inn = $("#evIn");
+  if (rot){ [W, Hh] = [Hh, W]; inn.style.transform = "translateX("+innerWidth+"px) rotate(90deg)"; }
+  else inn.style.transform = "none";
+  inn.style.width = W+"px"; inn.style.height = Hh+"px";
+  const s = Math.min(W/1920, Hh/1080), st = $("#evStage");
+  st.style.width = "1920px"; st.style.height = "1080px";
+  st.style.transform = "scale("+s+")";
+  st.style.left = ((W - 1920*s)/2)+"px"; st.style.top = ((Hh - 1080*s)/2)+"px";
+  v.classList.toggle("tight", (Hh - 1080*s)/2 < 64);   // sin franja libre arriba: el título ya va en la diapositiva
+}
+function esqMsg(t){ const m = $("#evMsg"); m.hidden = !t; m.textContent = t||""; $("#evStage").style.visibility = t ? "hidden" : "visible"; }
+async function esqMount(){
+  const n = PL.n, x = (AUD[n]||[]).find(y=>y.parte===PL.parte);
+  ESQ.src = PL.src; ESQ.E = null; $("#evRoot").textContent = "";
+  $("#evTitle").textContent = audName(n)+" · "+(x ? (x.repaso ? "" : "Parte "+x.parte+": ")+x.titulo : "");
+  if (!x || !x.esq){ esqMsg("Esta pista aún no tiene esquema animado. El audio sigue sonando."); return; }
+  esqMsg("Cargando el esquema…");
+  try{
+    const all = await esqLoad(n), spec = all[esqKey(x.src)];
+    if (ESQ.src !== PL.src) return;
+    if (!spec) throw new Error("sin esquema");
+    ESQ.E = new Esq($("#evRoot"), spec, ESQ_ICON);
+    esqMsg(null); esqLayout(); ESQ.E.render(au.currentTime||0);
+  }catch(e){ esqMsg("No se pudo cargar el esquema. Comprueba la conexión."); }
+}
+function esqTick(){
+  if ($("#esqv").hidden){ ESQ.raf = 0; return; }
+  if (PL.src !== ESQ.src) esqMount();
+  if (ESQ.E) ESQ.E.render(au.currentTime||0);
+  const d = au.duration||0, sk = $("#evSeek");
+  if (!sk.dragging) sk.value = d ? Math.round(1000*au.currentTime/d) : 0;
+  $("#evTm").textContent = mmss(au.currentTime)+" / "+mmss(d);
+  const pl = !au.paused; if (ESQ.pl !== pl){ ESQ.pl = pl; $("#evPlay").innerHTML = pl ? PLI.pause : PLI.play; $("#evPlay").setAttribute("aria-label", pl ? "Pausa" : "Reproducir"); }
+  ESQ.raf = requestAnimationFrame(esqTick);
+}
+function esqPoke(){ const v = $("#esqv"); v.classList.remove("idle"); clearTimeout(ESQ.idle); ESQ.idle = setTimeout(()=>{ if (!au.paused) v.classList.add("idle"); }, 3000); }
+function esqOpen(n, parte){
+  const x = (AUD[n]||[]).find(y=>y.parte===parte); if (!x) return;
+  if (PL.src !== x.src) plPlay(n, parte); else if (au.paused) au.play().catch(()=>{});
+  const v = $("#esqv"); v.hidden = false; ESQ.pl = null;
+  $("#evRate").textContent = String(PL.rate).replace(".",",")+"×";
+  esqLayout(); esqMount(); esqPoke();
+  if (!ESQ.raf) ESQ.raf = requestAnimationFrame(esqTick);
+}
+function esqClose(){ $("#esqv").hidden = true; ESQ.E = null; ESQ.src = null; $("#evRoot").textContent = ""; }
+addEventListener("resize", esqLayout);
+addEventListener("orientationchange", ()=>setTimeout(esqLayout, 250));
+$("#evClose").addEventListener("click", esqClose);
+$("#evPlay").addEventListener("click", e=>{ e.stopPropagation(); plToggle(); esqPoke(); });
+$("#evBack").addEventListener("click", e=>{ e.stopPropagation(); au.currentTime = Math.max(0, au.currentTime-15); esqPoke(); });
+$("#evFwd").addEventListener("click", e=>{ e.stopPropagation(); au.currentTime = Math.min(au.duration||1e9, au.currentTime+15); esqPoke(); });
+$("#evRate").addEventListener("click", e=>{ e.stopPropagation(); $("#plRate").click(); $("#evRate").textContent = String(PL.rate).replace(".",",")+"×"; esqPoke(); });
+$("#evSeek").addEventListener("input", e=>{ e.target.dragging = true; esqPoke(); });
+$("#evSeek").addEventListener("change", e=>{ e.target.dragging = false; if (au.duration) au.currentTime = au.duration*e.target.value/1000; });
+$("#esqv").addEventListener("click", e=>{ if (e.target.closest("button,input")) return; const v = $("#esqv"); if (v.classList.contains("idle")) esqPoke(); else { v.classList.add("idle"); clearTimeout(ESQ.idle); } });
+$("#esqv").addEventListener("pointermove", ()=>{ if (matchMedia("(hover:hover)").matches) esqPoke(); });
+addEventListener("keydown", e=>{ if ($("#esqv").hidden) return;
+  if (e.key==="Escape"){ e.stopPropagation(); esqClose(); }
+  else if (e.key===" "){ e.preventDefault(); e.stopPropagation(); plToggle(); esqPoke(); }
+  else if (e.key==="ArrowLeft"){ au.currentTime = Math.max(0, au.currentTime-5); esqPoke(); }
+  else if (e.key==="ArrowRight"){ au.currentTime = au.currentTime+5; esqPoke(); } }, true);
 function renderTemas(){
   const list = $("#temaList"); if (!list) return;
   const passed = temasPassed();
