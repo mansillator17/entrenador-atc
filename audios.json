@@ -260,55 +260,64 @@
    "parte": 1,
    "titulo": "Fundamentos de la fraseología OACI",
    "src": "audios/ingles/Ingles_Parte1.mp3?v=d32f9ff0",
-   "seg": 720
+   "seg": 720,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Fraseología en el aeropuerto. Autorización, rodaje, despegue y aterrizaje",
    "src": "audios/ingles/Ingles_Parte2.mp3?v=cbabb3ae",
-   "seg": 574
+   "seg": 574,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Fraseología en salida, aproximación y ruta, y emergencias",
    "src": "audios/ingles/Ingles_Parte3.mp3?v=197b2334",
-   "seg": 636
+   "seg": 636,
+   "esq": true
   },
   {
    "parte": 4,
    "titulo": "Vocabulario en lenguaje claro para situaciones no rutinarias",
    "src": "audios/ingles/Ingles_Parte4.mp3?v=9ec7a906",
-   "seg": 462
+   "seg": 462,
+   "esq": true
   },
   {
    "parte": 5,
    "titulo": "Inglés C1 para la entrevista y vocabulario de la profesión",
    "src": "audios/ingles/Ingles_Parte5.mp3?v=b62826cf",
-   "seg": 477
+   "seg": 477,
+   "esq": true
   },
   {
    "parte": 6,
    "titulo": "Phrasal verbs de nivel C1",
    "src": "audios/ingles/Ingles_Parte6.mp3?v=fa4ae222",
-   "seg": 1129
+   "seg": 1129,
+   "esq": true
   },
   {
    "parte": 7,
    "titulo": "Los errores de gramática más típicos en el nivel C1",
    "src": "audios/ingles/Ingles_Parte7.mp3?v=54bcff61",
-   "seg": 842
+   "seg": 842,
+   "esq": true
   },
   {
    "parte": 8,
    "titulo": "Colocaciones y falsos amigos",
    "src": "audios/ingles/Ingles_Parte8.mp3?v=6010b039",
-   "seg": 728
+   "seg": 728,
+   "esq": true
   },
   {
    "parte": 9,
    "titulo": "Conectores y preposiciones",
    "src": "audios/ingles/Ingles_Parte9.mp3?v=27dabee4",
-   "seg": 689
+   "seg": 689,
+   "esq": true
   }
  ]
 }

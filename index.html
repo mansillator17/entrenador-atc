@@ -16,7 +16,7 @@
 (function(){
   var KEYK = "atc-movil-key", AUDIO = "atc-audio-v2", CR = null, KEY = null;
   var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
-  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema\d+\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
+  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema(\d+|en)\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
   var meta = fetch("crypt.json").then(function(r){ return r.json(); }).then(function(j){ CR = j; return j; });
   async function getKey(){
     if (KEY) return KEY;
@@ -574,6 +574,34 @@ body.trip-open{overflow:hidden}
 .esq .e-s .e-note{font-size:31px}
 .esq .e-s .e-badge{font-size:23px;margin-top:12px}
 .esq .e-s .e-tl .e-ty{font-size:44px}.esq .e-s .e-tl .e-tt{font-size:26px}
+
+/* ---- pistas de inglés ---- */
+.esq .e-en .e-body{gap:22px;margin-top:34px}
+.esq .e-rule{font-size:31px;line-height:1.35;max-width:1680px}
+.esq .e-item{padding:26px 36px;display:flex;flex-direction:column;gap:8px}
+.esq .e-term{font-size:50px;font-weight:800;letter-spacing:-.015em;color:var(--acc);line-height:1.1}
+.esq .e-es{font-size:32px;color:var(--ink2);line-height:1.34}
+.esq .e-es .e-acc,.esq .e-rule .e-acc,.esq .e-cb .e-acc,.esq .e-h .e-acc{color:var(--acc);font-weight:650}
+.esq .e-ex{font-size:38px;color:#fff;font-weight:600;line-height:1.3;padding-left:22px;border-left:5px solid var(--h2);margin:4px 0}
+.esq .e-ex mark{background:none;color:#C8D2FF;text-decoration:underline;text-decoration-color:rgba(142,162,255,.7);text-decoration-thickness:4px;text-underline-offset:7px}
+.esq .e-spk{display:inline-block;font-size:20px;font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:#D6CCFF;background:rgba(179,157,255,.16);border:1px solid rgba(179,157,255,.4);border-radius:8px;padding:3px 10px;margin-right:14px;vertical-align:5px}
+.esq .e-intro{display:flex;flex-direction:column;gap:18px}
+.esq .e-intro .e-cb{margin-top:0}
+.esq .e-qen{padding-top:190px}
+.esq .e-qen .e-qq{min-height:0;font-size:62px;margin-top:22px}
+.esq .e-qen .e-es{margin-top:14px}
+.esq .e-blank{color:var(--acc);letter-spacing:.05em}
+.esq .e-opts{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px}
+.esq .e-opts .e-chip{font-size:38px;padding:14px 26px}
+.esq .e-qen .e-qa{margin-top:30px;font-size:46px;padding:26px 40px}
+.esq .e-why{margin-top:18px;font-size:34px}
+.esq .e-s .e-term{font-size:42px}
+.esq .e-s .e-ex{font-size:30px}
+.esq .e-s .e-es{font-size:26px}
+.esq .e-s .e-item{padding:18px 28px;gap:5px}
+.esq .e-s .e-rule{font-size:27px}
+.esq .e-s.e-en .e-body{gap:16px;margin-top:24px}
+.esq .e-s .e-qq{font-size:52px}
 
 /* ---- vídeo esquema: diapositivas animadas sincronizadas con el audio ---- */
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:stretch}
