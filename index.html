@@ -1963,7 +1963,7 @@ function audioPanel(t){
     const st = audState(x.src), pct = st.done ? 100 : x.seg ? Math.min(100, Math.round(100*st.t/x.seg)) : 0;
     const isNow = PL.src===x.src;
     list.append(el("button",{class:"btn"+(isNow?" now":""),onclick:()=>plPlay(t.n, x.parte)},[
-      el("span",{class:"chip",text:"Parte "+x.parte}),
+      el("span",{class:"chip",text:x.repaso ? "Repaso" : "Parte "+x.parte}),
       marks[x.src] = el("span",{class:"pt"},[x.titulo]),
       el("span",{class:"muted",style:"font-size:.8rem",text: st.done ? "✓ escuchada" : st.t>5 ? mmss(st.t)+" / "+mmss(x.seg) : mmss(x.seg)}),
       el("span",{class:"prog"},[el("i",{style:"width:"+pct+"%"})])
@@ -2010,7 +2010,7 @@ function plPlay(n, parte){
   const x = (AUD[n]||[]).find(y=>y.parte===parte); if (!x) return;
   const t = TEMAS.find(y=>y.n===n);
   $("#player").hidden = false; document.body.classList.add("has-player"); bnavH();
-  $("#plTitle").textContent = audName(n)+" · Parte "+parte+": "+x.titulo;
+  $("#plTitle").textContent = audName(n)+" · "+(x.repaso ? "" : "Parte "+parte+": ")+x.titulo;
   if (PL.src !== x.src){
     if (PL.src) plStore(false);
     PL.src = x.src; PL.n = n; PL.parte = parte;
@@ -2031,7 +2031,7 @@ function plPlay(n, parte){
   $("#plRate").textContent = String(PL.rate).replace(".",",")+"×";
   if ("mediaSession" in navigator){
     try{
-      navigator.mediaSession.metadata = new MediaMetadata({title:"Parte "+parte+": "+x.titulo, artist:audName(n)+(t?" · "+t.titulo:""), album:"Entrenador ATC"});
+      navigator.mediaSession.metadata = new MediaMetadata({title:(x.repaso ? "" : "Parte "+parte+": ")+x.titulo, artist:audName(n)+(t?" · "+t.titulo:""), album:"Entrenador ATC"});
       navigator.mediaSession.setActionHandler("play", ()=>au.play());
       navigator.mediaSession.setActionHandler("pause", ()=>au.pause());
       navigator.mediaSession.setActionHandler("seekbackward", ()=>{ au.currentTime = Math.max(0, au.currentTime-15); });
