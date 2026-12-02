@@ -187,26 +187,30 @@
    "parte": 1,
    "titulo": "Conceptos, modelos y visión sistémica de la seguridad",
    "src": "audios/tema08/Tema08_Parte1.mp3?v=4a40ad7f",
-   "seg": 608
+   "seg": 608,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Equipo, cognición y comunicación",
    "src": "audios/tema08/Tema08_Parte2.mp3?v=969b0728",
-   "seg": 485
+   "seg": 485,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Fatiga, estrés y error humano",
    "src": "audios/tema08/Tema08_Parte3.mp3?v=27126150",
-   "seg": 813
+   "seg": 813,
+   "esq": true
   },
   {
    "parte": 4,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
    "src": "audios/tema08/Tema08_Repaso.mp3?v=afdbd48e",
-   "seg": 428
+   "seg": 428,
+   "esq": true
   }
  ],
  "9": [
