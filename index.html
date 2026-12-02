@@ -622,7 +622,13 @@ body.trip-open{overflow:hidden}
 #esqv input[type=range]{flex:1;min-width:60px;accent-color:#8EA2FF;margin:0}
 #esqv .ev-tm{font:600 .8rem var(--f-mono);color:#C9D0DD;white-space:nowrap}
 #esqv .ev-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 1rem var(--f-body);color:#C9D0DD}
-@media (max-width:520px){ #esqv .ev-skip{display:none} }
+#esqv.narrow .ev-skip{display:none}
+/* girado (iPhone en vertical): los márgenes seguros del móvil caen en otros lados de la vista */
+#esqv.rot .ev-bar{padding:14px max(16px,var(--sb)) calc(12px + var(--sl)) max(16px,var(--st))}
+#esqv.rot .ev-top{padding:calc(10px + var(--sr)) max(16px,var(--sb)) 18px max(16px,var(--st))}
+#esqv .ev-fb{position:absolute;top:50%;transform:translate(-50%,-50%) scale(.9);width:120px;height:120px;border-radius:50%;background:rgba(10,15,28,.72);color:#fff;display:grid;place-items:center;font:700 1.15rem var(--f-body);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#esqv .ev-fb.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#esqv .ev-safe{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 </style>
 
 <div class="shell">
@@ -984,9 +990,11 @@ body.trip-open{overflow:hidden}
 </div>
 
 <div id="esqv" hidden role="dialog" aria-modal="true" aria-label="Vídeo esquema">
+  <div class="ev-safe" id="evSafe"></div>
   <div class="ev-in" id="evIn">
     <div class="ev-stage" id="evStage"><div id="evRoot"></div></div>
     <div class="ev-msg" id="evMsg" hidden></div>
+    <div class="ev-fb" id="evFb" aria-hidden="true"></div>
     <div class="ev-top"><b id="evTitle"></b><button id="evClose" aria-label="Cerrar esquema"><svg viewBox="0 0 24 24"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z"/></svg></button></div>
     <div class="ev-bar">
       <button class="ev-play" id="evPlay" aria-label="Pausa"></button>
@@ -2350,15 +2358,22 @@ function esqLayout(){
   const v = $("#esqv"); if (v.hidden) return;
   let W = innerWidth, Hh = innerHeight;
   const rot = Hh > W && W < 600;           // iPhone en vertical: se gira la vista para verla a lo ancho
-  const inn = $("#evIn");
-  if (rot){ [W, Hh] = [Hh, W]; inn.style.transform = "translateX("+innerWidth+"px) rotate(90deg)"; }
-  else inn.style.transform = "none";
+  ESQ.rot = rot;
+  const inn = $("#evIn"), cs = getComputedStyle($("#evSafe"));
+  const sa = {t:parseFloat(cs.paddingTop)||0, r:parseFloat(cs.paddingRight)||0, b:parseFloat(cs.paddingBottom)||0, l:parseFloat(cs.paddingLeft)||0};
+  ["t","r","b","l"].forEach(k=>v.style.setProperty("--s"+k, sa[k]+"px"));
+  // zona libre (sin muesca ni barra de inicio), en las coordenadas de la vista ya girada
+  let pad;
+  if (rot){ [W, Hh] = [Hh, W]; inn.style.transform = "translateX("+innerWidth+"px) rotate(90deg)"; pad = {l:sa.t, r:sa.b, t:sa.r, b:sa.l}; }
+  else { inn.style.transform = "none"; pad = {l:sa.l, r:sa.r, t:sa.t, b:sa.b}; }
+  v.classList.toggle("rot", rot); v.classList.toggle("narrow", W < 520);
   inn.style.width = W+"px"; inn.style.height = Hh+"px";
-  const s = Math.min(W/1920, Hh/1080), st = $("#evStage");
+  const aw = W - pad.l - pad.r, ah = Hh - pad.t - pad.b;
+  const s = Math.min(aw/1920, ah/1080), st = $("#evStage");
   st.style.width = "1920px"; st.style.height = "1080px";
   st.style.transform = "scale("+s+")";
-  st.style.left = ((W - 1920*s)/2)+"px"; st.style.top = ((Hh - 1080*s)/2)+"px";
-  v.classList.toggle("tight", (Hh - 1080*s)/2 < 64);   // sin franja libre arriba: el título ya va en la diapositiva
+  st.style.left = (pad.l + (aw - 1920*s)/2)+"px"; st.style.top = (pad.t + (ah - 1080*s)/2)+"px";
+  v.classList.toggle("tight", (ah - 1080*s)/2 < 64);   // sin franja libre arriba: el título ya va en la diapositiva
 }
 function esqMsg(t){ const m = $("#evMsg"); m.hidden = !t; m.textContent = t||""; $("#evStage").style.visibility = t ? "hidden" : "visible"; }
 async function esqMount(){
@@ -2404,7 +2419,24 @@ $("#evFwd").addEventListener("click", e=>{ e.stopPropagation(); au.currentTime =
 $("#evRate").addEventListener("click", e=>{ e.stopPropagation(); $("#plRate").click(); $("#evRate").textContent = String(PL.rate).replace(".",",")+"×"; esqPoke(); });
 $("#evSeek").addEventListener("input", e=>{ e.target.dragging = true; esqPoke(); });
 $("#evSeek").addEventListener("change", e=>{ e.target.dragging = false; if (au.duration) au.currentTime = au.duration*e.target.value/1000; });
-$("#esqv").addEventListener("click", e=>{ if (e.target.closest("button,input")) return; const v = $("#esqv"); if (v.classList.contains("idle")) esqPoke(); else { v.classList.add("idle"); clearTimeout(ESQ.idle); } });
+function esqSkip(d, side){
+  au.currentTime = Math.max(0, Math.min((au.duration||1e9) - 0.5, au.currentTime + d));
+  const fb = $("#evFb"), W = parseFloat($("#evIn").style.width) || innerWidth;
+  fb.textContent = (d < 0 ? "−" : "+") + Math.abs(d) + " s";
+  fb.style.left = (side < 0 ? W * 0.22 : W * 0.78) + "px";
+  fb.classList.add("on"); clearTimeout(ESQ.fbT); ESQ.fbT = setTimeout(()=>fb.classList.remove("on"), 650);
+}
+$("#esqv").addEventListener("click", e=>{
+  if (e.target.closest("button,input")) return;
+  // posición del toque en la vista (girada o no): izquierda o derecha
+  const x = ESQ.rot ? e.clientY : e.clientX, w = ESQ.rot ? innerHeight : innerWidth;
+  const side = x < w * 0.4 ? -1 : x > w * 0.6 ? 1 : 0, t = Date.now();
+  if (side && ESQ.tap && t - ESQ.tap.t < 320 && ESQ.tap.side === side){
+    clearTimeout(ESQ.tapT); ESQ.tap = {t, side}; esqSkip(15 * side, side); return;   // doble toque (y siguientes)
+  }
+  ESQ.tap = {t, side}; clearTimeout(ESQ.tapT);
+  ESQ.tapT = setTimeout(()=>{ const v = $("#esqv"); if (v.classList.contains("idle")) esqPoke(); else { v.classList.add("idle"); clearTimeout(ESQ.idle); } }, side ? 300 : 0);
+});
 $("#esqv").addEventListener("pointermove", ()=>{ if (matchMedia("(hover:hover)").matches) esqPoke(); });
 addEventListener("keydown", e=>{ if ($("#esqv").hidden) return;
   if (e.key==="Escape"){ e.stopPropagation(); esqClose(); }
