@@ -1574,7 +1574,11 @@ function ring(pct, size, ok, label){
   if (label!==false){ const t = sv("text",{x:"50%",y:"50%","text-anchor":"middle","dominant-baseline":"central"}); t.textContent = label || (ok ? "✓" : Math.round(p)+"%"); s.append(t); }
   return s;
 }
-function temaPct(n){ const p = TPROG[tid(n)]; return p ? (p.passed ? 100 : p.best||0) : 0; }
+/* progreso de un tema = % de su banco que dominas: preguntas respondidas al menos una vez y sin fallo pendiente.
+   Avanza con cualquier test (10, 20, 30, por apartados, fallos, dudosas, mixto), el trayecto y el simulacro.
+   Desbloquear el siguiente tema sigue pidiendo un 70 % en un test de 20 o 30. */
+function temaDom(n){ const ids = temaIds(n); if (!ids.length) return {ok:0, seen:0, n:0, pct:0}; let ok = 0, seen = 0; ids.forEach(id=>{ if (SEEN[id] || TRAP[id]){ seen++; if (!isTrap(id)) ok++; } }); return {ok, seen, n:ids.length, pct:100*ok/ids.length}; }
+function temaPct(n){ const p = TPROG[tid(n)]; return p && p.passed ? 100 : Math.max(temaDom(n).pct, 0); }
 function temaState(t){
   const p = TPROG[tid(t.n)], open = temaUnlocked(t.n);
   if (p && p.passed) return {cls:"ok", text:"Superado · "+p.best+" %"};
@@ -2455,7 +2459,7 @@ function renderTemas(){
   const list = $("#temaList"); if (!list) return;
   const passed = temasPassed();
   $("#temaCount").textContent = passed+" / 10 superados";
-  $("#temaBar").style.width = (passed*10)+"%";
+  $("#temaBar").style.width = (TEMAS.length ? TEMAS.reduce((a,x)=>a+temaPct(x.n),0)/TEMAS.length : 0).toFixed(1)+"%";
   $("#temaFree").checked = temaFree;
   list.textContent = "";
   if (!temasLoaded){ list.append(el("p",{class:"muted",text:"Cargando temas…"})); return; }
@@ -2486,7 +2490,8 @@ function renderTemaDetail(){
   const head = el("div",{class:"panel"},[
     el("button",{class:"btn soft",style:"align-self:flex-start;padding:6px 12px",text:"‹ Todos los temas",onclick:()=>{ temaSel=null; renderTemas(); window.scrollTo(0,0); }}),
     el("div",{class:"row",style:"gap:16px;flex-wrap:nowrap;align-items:center"},[ring(pct, 64, pct>=100), el("div",{style:"min-width:0"},[el("div",{class:"crumb muted",style:"font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em",text:"Tema "+t.n}), el("h2",{text:t.titulo})])]),
-    el("p",{class:"muted",text: p && p.attempts ? "Intentos: "+p.attempts+". Mejor nota: "+p.best+" %."+(p.passed?" Superado.":" Necesitas un 70 % para pasar al tema "+(t.n+1)+".") : "Lee el resumen, repasa las tarjetas y haz el test cuando te veas preparado. "+t.preguntas.length+" preguntas en el banco; cada test las saca al azar."}),
+    (d=>el("p",{class:"muted",style:"margin:0"},[el("b",{style:"color:var(--ink)",text:"Dominas "+d.ok+" de "+d.n+" preguntas"}), " ("+Math.round(d.pct)+" %). Cuenta cualquier test o trayecto: una pregunta cuenta cuando la aciertas y no tienes un fallo pendiente con ella."]))(temaDom(t.n)),
+    el("p",{class:"muted",text: p && p.attempts ? "Test para desbloquear: "+p.attempts+(p.attempts===1?" intento":" intentos")+", mejor nota "+p.best+" %."+(p.passed?" Superado.":(t.n<10?" Para pasar al tema "+(t.n+1):" Para darlo por superado")+" necesitas un 70 % en un test de 20 o 30.") : (t.n<10?"Para desbloquear el tema "+(t.n+1):"Para darlo por superado")+" necesitas un 70 % en un test de 20 o 30 preguntas."}),
     el("div",{class:"row"},[
       el("button",{class:"btn primary",text:"Hacer un test",onclick:()=>temaTestSheet(t)}),
       el("button",{class:"btn",text: t.esquema ? "Esquema y pizarra" : "Pizarra",onclick:()=>bdOpen(t)}),
