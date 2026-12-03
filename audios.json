@@ -34,7 +34,7 @@
    "parte": 6,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema01/Tema01_Repaso.mp3?v=6f2f7e94",
+   "src": "audios/tema01/Tema01_Repaso.mp3?v=dbaa6e27",
    "seg": 468
   }
  ],
@@ -61,7 +61,7 @@
    "parte": 4,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema02/Tema02_Repaso.mp3?v=4b047ad6",
+   "src": "audios/tema02/Tema02_Repaso.mp3?v=8e7c1d25",
    "seg": 410
   }
  ],
@@ -186,21 +186,21 @@
   {
    "parte": 1,
    "titulo": "Conceptos, modelos y visión sistémica de la seguridad",
-   "src": "audios/tema08/Tema08_Parte1.mp3?v=4a40ad7f",
+   "src": "audios/tema08/Tema08_Parte1.mp3?v=4d5d6dd2",
    "seg": 608,
    "esq": true
   },
   {
    "parte": 2,
    "titulo": "Equipo, cognición y comunicación",
-   "src": "audios/tema08/Tema08_Parte2.mp3?v=969b0728",
+   "src": "audios/tema08/Tema08_Parte2.mp3?v=458abfb3",
    "seg": 485,
    "esq": true
   },
   {
    "parte": 3,
    "titulo": "Fatiga, estrés y error humano",
-   "src": "audios/tema08/Tema08_Parte3.mp3?v=27126150",
+   "src": "audios/tema08/Tema08_Parte3.mp3?v=57a0cca1",
    "seg": 813,
    "esq": true
   },
@@ -208,7 +208,7 @@
    "parte": 4,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema08/Tema08_Repaso.mp3?v=afdbd48e",
+   "src": "audios/tema08/Tema08_Repaso.mp3?v=9bba5c97",
    "seg": 428,
    "esq": true
   }
@@ -259,63 +259,63 @@
   {
    "parte": 1,
    "titulo": "Fundamentos de la fraseología OACI",
-   "src": "audios/ingles/Ingles_Parte1.mp3?v=d32f9ff0",
+   "src": "audios/ingles/Ingles_Parte1.mp3?v=493b82b7",
    "seg": 720,
    "esq": true
   },
   {
    "parte": 2,
    "titulo": "Fraseología en el aeropuerto. Autorización, rodaje, despegue y aterrizaje",
-   "src": "audios/ingles/Ingles_Parte2.mp3?v=cbabb3ae",
+   "src": "audios/ingles/Ingles_Parte2.mp3?v=efd2fba1",
    "seg": 574,
    "esq": true
   },
   {
    "parte": 3,
    "titulo": "Fraseología en salida, aproximación y ruta, y emergencias",
-   "src": "audios/ingles/Ingles_Parte3.mp3?v=197b2334",
+   "src": "audios/ingles/Ingles_Parte3.mp3?v=9b260d47",
    "seg": 636,
    "esq": true
   },
   {
    "parte": 4,
    "titulo": "Vocabulario en lenguaje claro para situaciones no rutinarias",
-   "src": "audios/ingles/Ingles_Parte4.mp3?v=9ec7a906",
+   "src": "audios/ingles/Ingles_Parte4.mp3?v=3e0ee5b9",
    "seg": 462,
    "esq": true
   },
   {
    "parte": 5,
    "titulo": "Inglés C1 para la entrevista y vocabulario de la profesión",
-   "src": "audios/ingles/Ingles_Parte5.mp3?v=b62826cf",
+   "src": "audios/ingles/Ingles_Parte5.mp3?v=12d13e65",
    "seg": 477,
    "esq": true
   },
   {
    "parte": 6,
    "titulo": "Phrasal verbs de nivel C1",
-   "src": "audios/ingles/Ingles_Parte6.mp3?v=fa4ae222",
+   "src": "audios/ingles/Ingles_Parte6.mp3?v=a12bfc35",
    "seg": 1129,
    "esq": true
   },
   {
    "parte": 7,
    "titulo": "Los errores de gramática más típicos en el nivel C1",
-   "src": "audios/ingles/Ingles_Parte7.mp3?v=54bcff61",
+   "src": "audios/ingles/Ingles_Parte7.mp3?v=fadfdbb2",
    "seg": 842,
    "esq": true
   },
   {
    "parte": 8,
    "titulo": "Colocaciones y falsos amigos",
-   "src": "audios/ingles/Ingles_Parte8.mp3?v=6010b039",
+   "src": "audios/ingles/Ingles_Parte8.mp3?v=66c54aab",
    "seg": 728,
    "esq": true
   },
   {
    "parte": 9,
    "titulo": "Conectores y preposiciones",
-   "src": "audios/ingles/Ingles_Parte9.mp3?v=27dabee4",
+   "src": "audios/ingles/Ingles_Parte9.mp3?v=6010ed68",
    "seg": 689,
    "esq": true
   }

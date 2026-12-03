@@ -2180,7 +2180,15 @@ const AKEY = LS+"-audio";
 let ASTATE = {};
 try{ ASTATE = JSON.parse(localStorage.getItem(AKEY)||"{}"); }catch(e){ ASTATE = {}; }
 function audSave(){ try{ localStorage.setItem(AKEY, JSON.stringify(ASTATE)); }catch(e){} if (typeof ghLater==="function") ghLater(20000); }
-function audState(src){ return (ASTATE.pos && ASTATE.pos[src]) || {t:0, done:false}; }
+function audState(src){
+  const P = ASTATE.pos || {};
+  if (P[src]) return P[src];
+  // si el audio se ha vuelto a generar (cambia el ?v=), se conserva por dónde ibas en esa misma pista
+  const base = String(src).split("?")[0];
+  let best = null;
+  for (const k in P) if (k.split("?")[0] === base && (!best || (P[k].at||0) >= (best.at||0))) best = P[k];
+  return best || {t:0, done:false};
+}
 function audMin(n){ return Math.round((AUD[n]||[]).reduce((a,x)=>a+(x.seg||0),0)/60); }
 function mmss(x){ x = Math.max(0, Math.floor(x||0)); const h = Math.floor(x/3600), m = Math.floor(x%3600/60), s2 = x%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(s2).padStart(2,"0"); }
 async function loadAudios(){
@@ -2298,7 +2306,7 @@ function plNext(){ if (PL.n && (AUD[PL.n]||[]).some(y=>y.parte===PL.parte+1)) pl
 function plStore(done){
   if (!PL.src) return;
   ASTATE.pos = ASTATE.pos || {};
-  const prev = ASTATE.pos[PL.src] || {};
+  const prev = audState(PL.src);
   ASTATE.pos[PL.src] = {t: done ? 0 : au.currentTime, done: done || !!prev.done || (au.duration && au.currentTime > au.duration - 20)};
   audSave();
 }
