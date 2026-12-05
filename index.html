@@ -378,6 +378,15 @@ details.plan[open] summary::after{transform:rotate(-90deg)}
 .strip .q{font-size:1.12rem;font-weight:550;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .strip .a{border-top:1px dashed var(--line);padding-top:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink-2)}
 .opts{display:grid;gap:10px}
+.cnt-list{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;line-height:1.4}
+.opts button svg.fg{width:60px;height:60px;flex:none}
+#psicoMenu[hidden] + #psicoWeek{display:none}
+@media (max-width:520px){.fgrow{gap:4px}.fgrow>svg{width:50px;height:50px;padding:2px}.fgrow .fgq{width:50px;height:50px;font-size:1.3rem}.fgmat{grid-template-columns:repeat(3,68px)}.fgmat>div{width:68px;height:68px}}
+.fgmat{display:grid;grid-template-columns:repeat(3,72px);gap:6px;justify-content:center;margin:6px auto}
+.fgmat>div{width:72px;height:72px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px}
+.fgrow{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fgrow>svg{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.fgq{display:grid;place-items:center;font:800 1.6rem var(--f-body);color:var(--accent);width:68px;height:68px;border:2px dashed var(--accent)!important;border-radius:12px;background:var(--accent-soft)!important}
 .opts button{display:flex;align-items:flex-start;gap:12px;text-align:left;font:500 .97rem var(--f-body);padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;overflow-wrap:anywhere;box-shadow:var(--shadow);transition:border-color .12s,background .12s}
 .opts button .kbd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;padding:0;margin:0!important;font:700 .78rem var(--f-body);background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
 .opts button:hover:not(:disabled){border-color:var(--accent)}
@@ -1855,7 +1864,7 @@ const G = {
     return Object.assign({prompt:`¿Qué ${names[field]} tenía ${s.cs}?`, strips, explain:`${s.cs}: ${s.fl}, rumbo ${s.hdg}, destino ${s.dest}.`}, r);
   }
 };
-const PSICO_KINDS = [["velocidad","Velocidad y tiempo","kt, NM y minutos",40],["ascenso","Ascensos y descensos","FL y ft/min",40],["rumbo","Rumbos","virajes y recíprocos",20],["reloj","Posición relativa","tránsito «a las 3»",20],["convergencia","Anticipación de conflictos","quién llega antes a un punto",50],["aritmetica","Cálculo rápido","sin calculadora",20],["comparar","Comparar datos","detecta la diferencia",10],["memoria","Memoria de fichas","4–5 fichas, 10 s",25]];
+const PSICO_KINDS = [["matriz","Matrices de figuras","completa la casilla que falta",45],["seriefig","Series de figuras","qué figura sigue",35],["distinta","La figura distinta","giros, espejos y reglas",30],["velocidad","Velocidad y tiempo","kt, NM y minutos",40],["ascenso","Ascensos y descensos","FL y ft/min",40],["rumbo","Rumbos","virajes y recíprocos",20],["reloj","Posición relativa","tránsito «a las 3»",20],["convergencia","Anticipación de conflictos","quién llega antes a un punto",50],["aritmetica","Cálculo rápido","sin calculadora",20],["comparar","Comparar datos","detecta la diferencia",10],["memoria","Memoria de fichas","4–5 fichas, 10 s",25]];
 
 /* ---------- motor de ejercicios (compartido por psico e inglés) ---------- */
 function runBlock(host, menu, opts){
@@ -1906,7 +1915,7 @@ function runBlock(host, menu, opts){
       body.append(strip);
       if (q.audio){ const play = el("button",{class:"btn",text:"Escuchar otra vez",onclick:()=>q.audio()}); body.append(el("div",{class:"row"},[play])); q.audio(); }
       const ob = el("div",{class:"opts"});
-      const btns = q.options.map((o,k)=>el("button",{onclick:()=>answer(k),"aria-label":o},[el("span",{class:"kbd",text:"ABCDE"[k]}), q.optionNodes ? q.optionNodes[k] : o]));
+      const btns = q.options.map((o,k)=>el("button",{onclick:()=>answer(k),"aria-label":o},[el("span",{class:"kbd",text:"ABCDEF"[k]}), q.optionNodes ? q.optionNodes[k] : o]));
       if (q.optionNodes){ ob.style.gridTemplateColumns = "repeat(auto-fit,minmax(110px,1fr))"; btns.forEach(b=>{ b.style.display="flex"; b.style.alignItems="center"; b.style.justifyContent="center"; }); }
       btns.forEach(b=>ob.append(b));
       body.append(ob);
@@ -1980,6 +1989,98 @@ function runBlock(host, menu, opts){
   }
   clock(); nextItem();
 }
+
+/* ---------- PSICOTÉCNICOS DE FIGURAS Y PATRONES (matrices, series, figura distinta) ----------
+   Ítems generados al azar, cada uno con la regla explicada. Figura = {sides: 0 círculo | 3–6 lados,
+   fill: 0 vacío | 1 relleno | 2 rayas, dots: 1–6 puntos dentro, pos: 0–3 esquina del triángulo pequeño}. */
+let FIGN = 0;
+function fgSvg(f, size){
+  const g = sv("svg",{viewBox:"0 0 100 100",width:size,height:size,role:"img",class:"fg"});
+  const id = "fgp"+(++FIGN);
+  if (f.fill===2){ const d = sv("defs"); const p = sv("pattern",{id,width:8,height:8,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"}); p.append(sv("line",{x1:0,y1:0,x2:0,y2:8,stroke:"var(--ink)","stroke-width":3})); d.append(p); g.append(d); }
+  const fill = f.fill===1 ? "var(--accent)" : f.fill===2 ? "url(#"+id+")" : "none";
+  const st = {stroke:"var(--ink)","stroke-width":3.2,fill,"stroke-linejoin":"round"};
+  if (!f.sides) g.append(sv("circle",Object.assign({cx:50,cy:50,r:30},st)));
+  else { const pts = []; for (let k=0;k<f.sides;k++){ const a = -Math.PI/2 + k*2*Math.PI/f.sides + (f.sides===4?Math.PI/4:0); pts.push((50+33*Math.cos(a)).toFixed(1)+","+(52+33*Math.sin(a)).toFixed(1)); } g.append(sv("polygon",Object.assign({points:pts.join(" ")},st))); }
+  const n = f.dots||0, col = f.fill===1 ? "#fff" : "var(--ink)", bg = f.fill===2;
+  const rows = n>3 ? [Math.ceil(n/2), Math.floor(n/2)] : [n];
+  rows.forEach((m,ri)=>{ for (let k=0;k<m;k++){ const cx = 50-(m-1)*7+k*14, cy = 52+(rows.length>1 ? (ri?8:-8) : 0);
+    if (bg) g.append(sv("circle",{cx,cy,r:6.2,fill:"var(--panel)"})); g.append(sv("circle",{cx,cy,r:4.4,fill:col})); } });
+  if (f.pos!=null){ const P = [[12,12],[88,12],[88,88],[12,88]][f.pos]; const [x,y] = P; g.append(sv("polygon",{points:(x-7)+","+(y+6)+" "+(x+7)+","+(y+6)+" "+x+","+(y-7),fill:"var(--bad)"})); }
+  return g;
+}
+const fgKey = f => [f.sides,f.fill,f.dots,f.pos].join("|");
+const FGN = {sides:"la forma", fill:"el relleno", dots:"el número de puntos", pos:"la esquina del triángulo rojo"};
+const FGV = {sides:[0,3,4,5,6], fill:[0,1,2], dots:[1,2,3,4], pos:[0,1,2,3]};
+function fgOpts(ans, pool, nOpt){
+  const opts = [ans], seen = new Set([fgKey(ans)]); let guard = 0;
+  const attrs = Object.keys(FGV);
+  while (opts.length<nOpt && guard++<400){
+    const v = Object.assign({}, ans);
+    const ch = guard<120 ? 1 : 2;
+    shuffle(attrs).slice(0,ch).forEach(a=>{ const vals = (pool && pool[a] && pool[a].length>1 && Math.random()<.75) ? pool[a] : FGV[a]; v[a] = pick(vals.filter(x=>x!==ans[a])); });
+    const k = fgKey(v); if (!seen.has(k)){ seen.add(k); opts.push(v); }
+  }
+  const order = shuffle(opts.map((_,i)=>i));
+  return {list: order.map(i=>opts[i]), answer: order.indexOf(0)};
+}
+function fgItem(prompt, node, o, explain){
+  return {prompt, node, optionNodes:o.list.map(f=>fgSvg(f,60)), options:o.list.map((f,k)=>"Opción "+"ABCDEF"[k]), answer:o.answer, explain};
+}
+/* 1. Matriz 3×3: falta la casilla de abajo a la derecha */
+function genMatriz(){
+  const attrs = shuffle(Object.keys(FGV));
+  const fixed = attrs.pop(), rules = {}, vals = {};
+  const kinds = shuffle(["latino", pick(["latino","fila","col"]), pick(["fila","col","latino2"])]);
+  attrs.forEach((a,i)=>{ rules[a] = kinds[i]; vals[a] = shuffle(FGV[a]).slice(0,3); });
+  vals[fixed] = [pick(FGV[fixed])]; rules[fixed] = "fijo";
+  const cell = (r,c)=>{ const f = {}; for (const a in rules){ const v = vals[a], R = rules[a];
+    f[a] = R==="fijo" ? v[0] : R==="fila" ? v[r] : R==="col" ? v[c] : R==="latino" ? v[(r+c)%3] : v[(c-r+3)%3]; } return f; };
+  const ans = cell(2,2);
+  const node = ()=>{ const gr = el("div",{class:"fgmat"}); for (let r=0;r<3;r++) for (let c=0;c<3;c++){ gr.append(r===2&&c===2 ? el("div",{class:"fgq",text:"?"}) : el("div",{},[fgSvg(cell(r,c),64)])); } return gr; };
+  const RT = {fila:"es igual en toda la fila y cambia de una fila a otra", col:"es igual en toda la columna y cambia de una columna a otra", latino:"va rotando: en cada fila y en cada columna sale una vez cada variante", latino2:"va rotando en sentido contrario: en cada fila y en cada columna sale una vez cada variante", fijo:"no cambia"};
+  const why = "Reglas:\n"+Object.keys(rules).filter(a=>rules[a]!=="fijo").map(a=>"• "+FGN[a][0].toUpperCase()+FGN[a].slice(1)+" "+RT[rules[a]]+".").join("\n")+"\n• "+FGN[fixed][0].toUpperCase()+FGN[fixed].slice(1)+" no cambia.\nTruco: mira cada rasgo por separado, fila a fila, y descarta opciones.";
+  return fgItem("¿Qué figura completa la matriz?", node, fgOpts(ans, vals, 6), why);
+}
+/* 2. Serie de figuras con dos o tres reglas a la vez */
+function genSerieFig2(){
+  const ch = shuffle(Object.keys(FGV)).slice(0, rnd(2,3));
+  const s0 = {sides:pick([3,4]), fill:rnd(0,2), dots:rnd(1,2), pos:rnd(0,3)};
+  const st = {sides:1, fill:pick([1,2]), dots:pick([1,1,-1]), pos:pick([1,2,3])};
+  if (st.dots<0) s0.dots = 4;
+  const at = i => ({
+    sides: ch.includes("sides") ? [3,4,5,6][(s0.sides-3+i)%4] : s0.sides,
+    fill: ch.includes("fill") ? (s0.fill + i*st.fill)%3 : s0.fill,
+    dots: ch.includes("dots") ? ((s0.dots-1 + i*st.dots)%4+4)%4+1 : s0.dots,
+    pos: ch.includes("pos") ? (s0.pos + i*st.pos)%4 : s0.pos
+  });
+  const seq = [0,1,2,3].map(at), ans = at(4);
+  const RT = {sides:"la forma gana un lado cada vez (triángulo, cuadrado, pentágono, hexágono y vuelta a empezar)", fill:"el relleno va en ciclo vacío → relleno → rayas"+(st.fill===2?" saltando uno cada vez":""), dots:st.dots>0?"suma un punto cada vez (de 4 vuelve a 1)":"resta un punto cada vez (de 1 vuelve a 4)", pos:"el triángulo rojo avanza "+st.pos+(st.pos===1?" esquina":" esquinas")+" en el sentido de las agujas del reloj"};
+  const node = ()=>el("div",{class:"fgrow"},[...seq.map(f=>fgSvg(f,60)), el("div",{class:"fgq",text:"?"})]);
+  return fgItem("¿Qué figura sigue la serie?", node, fgOpts(ans, null, 5), "Reglas:\n"+ch.map(a=>"• "+RT[a][0].toUpperCase()+RT[a].slice(1)+".").join("\n"));
+}
+/* 3. La figura distinta: cuatro cumplen una regla y una no */
+function glyph(rot, mir, size){
+  const g = sv("svg",{viewBox:"0 0 100 100",width:size,height:size,role:"img",class:"fg"});
+  const t = sv("g",{transform:"rotate("+rot+" 50 50)"+(mir?" translate(100 0) scale(-1 1)":"")});
+  t.append(sv("polyline",{points:"32,22 32,78 68,78",fill:"none",stroke:"var(--ink)","stroke-width":7,"stroke-linecap":"round","stroke-linejoin":"round"}),
+    sv("line",{x1:32,y1:50,x2:56,y2:50,stroke:"var(--ink)","stroke-width":7,"stroke-linecap":"round"}),
+    sv("circle",{cx:66,cy:28,r:8,fill:"var(--accent)"}));
+  g.append(t); return g;
+}
+function genDistinta(){
+  const odd = rnd(0,4), labels = "ABCDE";
+  if (Math.random()<.55){
+    const rots = [0,1,2,3,4].map(()=>pick([0,45,90,135,180,225,270,315]));
+    const nodes = rots.map((r,k)=>glyph(r, k===odd, 64));
+    return {prompt:"¿Qué figura es distinta de las demás?", optionNodes:nodes, options:nodes.map((_,k)=>"Figura "+labels[k]), answer:odd,
+      explain:"Cuatro son la misma figura girada; la "+labels[odd]+" es su imagen en un espejo, y ningún giro la convierte en las otras.\nTruco: fíjate hacia qué lado queda el punto azul respecto al palo largo."};
+  }
+  const figs = [0,1,2,3,4].map(k=>{ const s = rnd(3,6); return {sides:s, fill:rnd(0,2), dots: k===odd ? s+pick([1,-1]) : s, pos:null}; });
+  return {prompt:"¿Qué figura es distinta de las demás?", optionNodes:figs.map(f=>fgSvg(f,64)), options:figs.map((_,k)=>"Figura "+labels[k]), answer:odd,
+    explain:"En cuatro figuras hay tantos puntos como lados tiene la figura. En la "+labels[odd]+" no: tiene "+figs[odd].sides+" lados y "+figs[odd].dots+" puntos. El relleno no importa."};
+}
+Object.assign(G, {matriz:genMatriz, seriefig:genSerieFig2, distinta:genDistinta});
 
 /* menú psico */
 PSICO_KINDS.forEach(([k,name,sub,secs])=>{
@@ -2152,7 +2253,7 @@ function temaCards(){
 async function loadTemas(){
   const res = await Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null)));
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
-  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; });
+  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; KIND_NAMES["tema"+t.n+"x"] = "Modo difícil T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
 }
@@ -2524,6 +2625,8 @@ function temaTestSheet(t){
   openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+(c.fail===1?" fallada":" falladas")+" por dominar":"")+").", (sh, close)=>{
     sh.append(el("h3",{class:"sh-lbl",text:"Todo el tema · ¿cuántas preguntas?"}),
       sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(N<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
+    sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaDificil(t); }},[
+      el("span",{class:"tx"},[el("b",{text:"Modo difícil · 20 preguntas"}), el("span",{text:"Más cerca del examen: «¿cuál es incorrecta?», «¿cuántas son correctas?» y menos tiempo por pregunta."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:"🔥"})]));
     const fl = temaFallos(t);
     if (fl.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaFallos(t); }},[
       el("span",{class:"tx"},[el("b",{text:"Repasar mis fallos de este tema"}), el("span",{text:fl.length+(fl.length===1?" pregunta":" preguntas")+" por dominar"+(fl.length>30?" (salen las 30 que más fallas)":"")+". Salen cuando las aciertas dos veces seguidas."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:String(fl.length)})]));
@@ -2566,6 +2669,37 @@ function temaDudosas(t){ return Object.keys(STAR).filter(id=>STAR[id]>0 && QINDE
 function startTemaDudosas(t){
   const ids = shuffle(temaDudosas(t)).slice(0, 30); if (!ids.length) return;
   runBlock($("#temaRun"), $("#temaMenu"), {kind:"tema"+t.n+"d", title:"Dudosas del tema "+t.n, count:ids.length, perItem:TEST_SECS, showMisses:20, gen:i=>qItem(ids[i]), onBack:renderTemas});
+}
+/* modo difícil: preguntas compuestas a partir del banco (todo sale del temario oficial) */
+const NEGQ = /\b(NO|INCORRECT|FALS|EXCEPTO|SALVO|no es|no corresponde)|\b(estas|estos|siguientes|anteriores|todas|ninguna|opciones)\b/i;
+function pairTxt(q, a){ let p = q.q.trim().replace(/\s+/g," "); if (/(…|\.\.\.)$/.test(p)) p = p.replace(/(…|\.\.\.)$/,"…"); return p+" → "+a; }
+function startTemaDificil(t){
+  const N = 20, pool = t.preguntas.filter(q=>!NEGQ.test(q.q) && q.q.length<170 && q.o.every(o=>o.length<90));
+  const bySec = {}; pool.forEach(q=>(bySec[q.s||"_"] = bySec[q.s||"_"] || []).push(q));
+  const near = q=>{ const a = bySec[q.s||"_"]||[]; return a.length>=6 ? a : pool; };
+  const base = temaPick(t, N*2).filter(q=>pool.includes(q));
+  const items = [];
+  for (let i=0; i<N; i++){
+    const q0 = base[i % Math.max(1,base.length)] || pick(pool), r = Math.random();
+    const others = shuffle(near(q0).filter(x=>x!==q0)).slice(0,3);
+    if (others.length<3 || r<.3){ // pregunta normal, con menos tiempo
+      const opts = shuffle(q0.o.slice());
+      items.push({qid:"q"+t.n+"-"+hsh(q0.q), prompt:q0.q, options:opts, answer:opts.indexOf(q0.o[0]), explain:q0.e||""});
+    } else if (r<.7){ // ¿cuál es INCORRECTA?
+      const qs = shuffle([q0].concat(others)), bad = qs.indexOf(q0), wrong = pick(q0.o.slice(1));
+      const options = qs.map((q,k)=>pairTxt(q, k===bad ? wrong : q.o[0]));
+      items.push({qid:"q"+t.n+"-"+hsh(q0.q), prompt:"¿Cuál de estas afirmaciones es INCORRECTA?", options, answer:bad,
+        explain:"La incorrecta: «"+q0.q.trim()+"» no es «"+wrong+"», sino «"+q0.o[0]+"». "+(q0.e||"")});
+    } else { // ¿cuántas son correctas?
+      const qs = [q0].concat(others), k = rnd(1,4), okSet = new Set(shuffle([0,1,2,3]).slice(0,k));
+      const lines = qs.map((q,j)=>({q, ok:okSet.has(j), a: okSet.has(j) ? q.o[0] : pick(q.o.slice(1))}));
+      const node = ()=>el("ol",{class:"cnt-list"}, lines.map(x=>el("li",{text:pairTxt(x.q, x.a)})));
+      items.push({prompt:"¿Cuántas de estas cuatro afirmaciones son correctas?", node, options:["Una","Dos","Tres","Las cuatro"], answer:k-1,
+        explain:"Son correctas "+k+". "+lines.filter(x=>!x.ok).map(x=>"Falla «"+x.a+"»: lo correcto es «"+x.q.o[0]+"».").join(" ")});
+    }
+  }
+  runBlock($("#temaRun"), $("#temaMenu"), {kind:"tema"+t.n+"x", title:"Tema "+t.n+" · modo difícil", count:items.length, perItem:35, showMisses:20,
+    gen:i=>Object.assign({label:"Tema "+t.n+" · modo difícil"}, items[i]), onBack:renderTemas});
 }
 function temaFallos(t){ return trapIds().filter(id=>QINDEX[id] && QINDEX[id].n===t.n); }
 function startTemaFallos(t){
@@ -3393,7 +3527,7 @@ function renderDebiles(){
 }
 
 /* --- psicotécnicos: evolución semana a semana --- */
-const PSICO_K = ["sim","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
+const PSICO_K = ["sim","matriz","seriefig","distinta","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
 function weekStart(t){ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return +d; }
 function renderPsicoWeek(){
   let box = $("#psicoWeek");
@@ -3594,7 +3728,7 @@ function startMixto(host, menu, onBack, n){
 
 /* --- simulacro completo de la Fase 1 --- */
 const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:20*60}, ap:{n:24, secs:12*60}};
-Object.assign(KIND_NAMES, {simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
+Object.assign(KIND_NAMES, {matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
 function net(p){ return p ? Math.max(0, p.s - p.w/3) : 0; }
 function simItemsTemario(){
   // 5 preguntas de cada uno de los 10 temas, como un examen que cubre todo el temario
