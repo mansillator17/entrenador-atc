@@ -380,12 +380,19 @@ details.plan[open] summary::after{transform:rotate(-90deg)}
 .opts{display:grid;gap:10px}
 .cnt-list{margin:4px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:.95rem;line-height:1.4}
 .opts button svg.fg{width:60px;height:60px;flex:none}
+.opts button svg.mgrid{width:88px;height:88px;flex:none}
 #psicoMenu[hidden] + #psicoWeek{display:none}
 @media (max-width:520px){.fgrow{gap:4px}.fgrow>svg{width:50px;height:50px;padding:2px}.fgrow .fgq{width:50px;height:50px;font-size:1.3rem}.fgmat{grid-template-columns:repeat(3,68px)}.fgmat>div{width:68px;height:68px}}
 .fgmat{display:grid;grid-template-columns:repeat(3,72px);gap:6px;justify-content:center;margin:6px auto}
 .fgmat>div{width:72px;height:72px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px}
 .fgrow{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap;margin:6px 0}
 .fgrow>svg{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.memlist{margin:4px 0;padding:0 0 0 1.8em;columns:2;column-gap:18px;font:650 1.15rem var(--f-mono)}.memlist li{padding:3px 0}
+.meminst{font:600 1.12rem/1.6 var(--f-mono);background:var(--strip);color:var(--strip-ink);border-left:8px solid var(--strip-edge);border-radius:8px;padding:12px 14px;overflow-wrap:anywhere}
+.memseq{font:750 1.9rem var(--f-mono);letter-spacing:.06em;text-align:center;padding:10px 0;overflow-wrap:anywhere}
+.memfig .mf{display:flex;flex-direction:column;align-items:center;gap:3px;font:600 .8rem var(--f-body);color:var(--muted)}
+.memfig .mf svg{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:3px}
+@media (max-width:520px){.memfig .mf svg{width:56px;height:56px}.memseq{font-size:1.55rem}}
 .fgq{display:grid;place-items:center;font:800 1.6rem var(--f-body);color:var(--accent);width:68px;height:68px;border:2px dashed var(--accent)!important;border-radius:12px;background:var(--accent-soft)!important}
 .opts button{display:flex;align-items:flex-start;gap:12px;text-align:left;font:500 .97rem var(--f-body);padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;overflow-wrap:anywhere;box-shadow:var(--shadow);transition:border-color .12s,background .12s}
 .opts button .kbd{flex:none;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;padding:0;margin:0!important;font:700 .78rem var(--f-body);background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line)}
@@ -476,7 +483,7 @@ body.trip-open{overflow:hidden}
 #trip .trip-act button:disabled{opacity:1;cursor:default}
 #trip .trip-act button.opt:disabled:not(.ok):not(.bad){opacity:.5}
 #trip .strip .q{font-size:1.15rem}
-#v-ingles:has(#enRun .panel) #enAudio{display:none}
+#v-ingles:has(#enRun .panel) #enAudio,#v-ingles:has(#enRun .panel) #enC1,#v-ingles:has(#enRun .panel) #enLoop{display:none}
 @media (max-width:520px){.grades{grid-template-columns:repeat(2,1fr)}.fps{font-size:.85rem}.hero h2{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -860,6 +867,7 @@ body.trip-open{overflow:hidden}
 
   <!-- INGLÉS -->
   <section class="view" id="v-ingles" hidden>
+    <div class="panel" id="enC1"></div>
     <div class="panel" id="enLoop"></div>
     <div class="panel" id="enMenu">
       <h2>Inglés aeronáutico</h2>
@@ -1864,13 +1872,13 @@ const G = {
     return Object.assign({prompt:`¿Qué ${names[field]} tenía ${s.cs}?`, strips, explain:`${s.cs}: ${s.fl}, rumbo ${s.hdg}, destino ${s.dest}.`}, r);
   }
 };
-const PSICO_KINDS = [["matriz","Matrices de figuras","completa la casilla que falta",45],["seriefig","Series de figuras","qué figura sigue",35],["distinta","La figura distinta","giros, espejos y reglas",30],["velocidad","Velocidad y tiempo","kt, NM y minutos",40],["ascenso","Ascensos y descensos","FL y ft/min",40],["rumbo","Rumbos","virajes y recíprocos",20],["reloj","Posición relativa","tránsito «a las 3»",20],["convergencia","Anticipación de conflictos","quién llega antes a un punto",50],["aritmetica","Cálculo rápido","sin calculadora",20],["comparar","Comparar datos","detecta la diferencia",10],["memoria","Memoria de fichas","4–5 fichas, 10 s",25]];
+const PSICO_KINDS = [["matriz","Matrices de figuras","completa la casilla que falta",45],["seriefig","Series de figuras","qué figura sigue",35],["distinta","La figura distinta","giros, espejos y reglas",30],["velocidad","Velocidad y tiempo","kt, NM y minutos",40],["ascenso","Ascensos y descensos","FL y ft/min",40],["rumbo","Rumbos","virajes y recíprocos",20],["reloj","Posición relativa","tránsito «a las 3»",20],["convergencia","Anticipación de conflictos","quién llega antes a un punto",50],["aritmetica","Cálculo rápido","sin calculadora",20],["comparar","Comparar datos","detecta la diferencia",10],["memoria","Memoria de fichas","4–5 fichas, 10 s",25],["memmix","Memoria · test mixto","de todo un poco, 12 ítems",25],["memgrid","Memoria de posiciones","casillas en una cuadrícula",20],["memcs","Memoria de indicativos","listas de 6–7 indicativos",20],["meminst","Memoria de autorizaciones","rumbo, nivel, squawk…",20],["memserie","Memoria de secuencias","letras y números, 5 s",15],["memfig","Memoria de figuras","qué figura y en qué orden",20]];
 
 /* ---------- motor de ejercicios (compartido por psico e inglés) ---------- */
 function runBlock(host, menu, opts){
   // opts: {kind, title, gen(), count, perItem (s) | totalTime (s), onDone}
   menu.hidden = true; host.textContent = ""; setTimeout(updateBack, 0);
-  let i = 0, score = 0, wrong = 0, blank = 0, t0 = now(), tick = null, itemT = 0, finished = false;
+  let i = 0, score = 0, wrong = 0, blank = 0, t0 = now(), tick = null, itemT = 0, finished = false, curQ = null;
   const view = host.closest("section.view").id.slice(2);
   const ctl = {choose:()=>{}, next:()=>{}, active:()=>!finished && document.body.contains(host) && host.childElementCount>0};
   RUNS[view] = ctl;
@@ -1892,7 +1900,7 @@ function runBlock(host, menu, opts){
         timerEl.classList.toggle("low", left<=60);
         if (!left) end(false);
       } else {
-        const left = Math.max(0, opts.perItem - Math.round((now()-itemT)/1000));
+        const lim = (curQ && curQ.secs) || opts.perItem, left = Math.max(0, Math.min(lim, lim - Math.round((now()-itemT)/1000)));
         timerEl.textContent = left+" s"; timerEl.classList.toggle("low", left<=5);
         if (!left && body.answerable) body.answerable(-1);
       }
@@ -1902,7 +1910,7 @@ function runBlock(host, menu, opts){
     if (finished) return;
     if (i>=opts.count) return end(false);
     prog.firstChild.style.width = Math.round(100*i/opts.count)+"%";
-    const q = opts.gen(i);
+    const q = opts.gen(i); curQ = q;
     body.textContent = ""; body.answerable = null;
     const ask = () => {
       itemT = now();
@@ -1916,7 +1924,7 @@ function runBlock(host, menu, opts){
       if (q.audio){ const play = el("button",{class:"btn",text:"Escuchar otra vez",onclick:()=>q.audio()}); body.append(el("div",{class:"row"},[play])); q.audio(); }
       const ob = el("div",{class:"opts"});
       const btns = q.options.map((o,k)=>el("button",{onclick:()=>answer(k),"aria-label":o},[el("span",{class:"kbd",text:"ABCDEF"[k]}), q.optionNodes ? q.optionNodes[k] : o]));
-      if (q.optionNodes){ ob.style.gridTemplateColumns = "repeat(auto-fit,minmax(110px,1fr))"; btns.forEach(b=>{ b.style.display="flex"; b.style.alignItems="center"; b.style.justifyContent="center"; }); }
+      if (q.optionNodes){ ob.style.gridTemplateColumns = "repeat(auto-fit,minmax("+(q.optMin||110)+"px,1fr))"; btns.forEach(b=>{ b.style.display="flex"; b.style.alignItems="center"; b.style.justifyContent="center"; }); }
       btns.forEach(b=>ob.append(b));
       body.append(ob);
       const fb = el("div",{class:"feedback",hidden:true});
@@ -1943,11 +1951,11 @@ function runBlock(host, menu, opts){
       ctl.choose = k => { if (k < btns.length) answer(k); };
       ctl.next = () => { if (done && !nextB.hidden) nextB.click(); };
     };
-    if (q.strips){
-      const show = 10;
-      const wrap = el("div",{class:"strips"}, q.strips.map(s=>el("div",{class:"fps"},[el("div",{text:s.cs}),el("div",{text:s.fl}),el("div",{text:s.hdg}),el("div",{text:s.dest})])));
+    if (q.strips && !q.memo) q.memo = {title:"Memoriza las fichas", secs:10, node:()=>el("div",{class:"strips"}, q.strips.map(s=>el("div",{class:"fps"},[el("div",{text:s.cs}),el("div",{text:s.fl}),el("div",{text:s.hdg}),el("div",{text:s.dest})])))};
+    if (q.memo){
+      const show = q.memo.secs || 10;
       const cd = el("p",{class:"muted"});
-      body.append(el("div",{class:"panel"},[el("h3",{text:"Memoriza las fichas"}), cd, wrap]));
+      body.append(el("div",{class:"panel memo"},[el("h3",{text:q.memo.title}), cd, q.memo.node()]));
       let left = show; cd.textContent = "Desaparecen en "+left+" s";
       const iv = setInterval(()=>{ left--; cd.textContent="Desaparecen en "+left+" s"; if(left<=0||finished){ clearInterval(iv); if(!finished){ body.textContent=""; ask(); } } }, 1000);
       itemT = now() + show*1000;
@@ -2082,9 +2090,103 @@ function genDistinta(){
 }
 Object.assign(G, {matriz:genMatriz, seriefig:genSerieFig2, distinta:genDistinta});
 
+/* ---------- PSICOTÉCNICOS DE MEMORIA ----------
+   Cada ítem trae q.memo = {title, secs, node()}: se enseña unos segundos, desaparece y luego llega la pregunta. */
+function memGridSvg(cells, size, n){
+  const g = sv("svg",{viewBox:"0 0 100 100",width:size,height:size,role:"img",class:"mgrid"}), c = 100/n;
+  for (let k=0;k<n*n;k++) g.append(sv("rect",{x:(k%n)*c+2.5,y:Math.floor(k/n)*c+2.5,width:c-5,height:c-5,rx:3.5,fill:cells.has(k)?"var(--accent)":"var(--panel-2)",stroke:"var(--line)","stroke-width":1.2}));
+  return g;
+}
+function genMemGrid(){
+  const n = 4, m = rnd(5,7), all = [...Array(n*n).keys()];
+  const cells = new Set(shuffle(all).slice(0,m)), key = st=>[...st].sort((a,b)=>a-b).join();
+  const opts = [cells], seen = new Set([key(cells)]); let guard = 0;
+  while (opts.length<4 && guard++<300){
+    const out = pick([...cells]), free = all.filter(k=>!cells.has(k));
+    const adj = free.filter(k=>Math.abs(k%n-out%n)+Math.abs(Math.floor(k/n)-Math.floor(out/n))===1);
+    const s2 = new Set([...cells].filter(k=>k!==out)); s2.add(pick(adj.length && Math.random()<.75 ? adj : free));
+    if (!seen.has(key(s2))){ seen.add(key(s2)); opts.push(s2); }
+  }
+  const order = shuffle([0,1,2,3]);
+  return {memo:{title:"Memoriza las casillas marcadas", secs:m>6?7:6, node:()=>el("div",{style:"display:flex;justify-content:center"},[memGridSvg(cells,190,n)])},
+    prompt:"¿Cuál es la cuadrícula que acabas de ver?", optionNodes:order.map(i=>memGridSvg(opts[i],78,n)), options:order.map((_,k)=>"Opción "+"ABCD"[k]), answer:order.indexOf(0), optMin:140,
+    explain:"En las otras tres hay una casilla movida, casi siempre a la de al lado. Truco: no memorices casilla a casilla, busca formas (una L, una diagonal, una fila casi llena)."};
+}
+function csNear(cs){
+  const code = cs.slice(0,3), num = cs.slice(3), r = Math.random();
+  if (r<.4 && num.length>1){ const i = rnd(0,num.length-2); if (num[i]!==num[i+1]) return code+num.slice(0,i)+num[i+1]+num[i]+num.slice(i+2); }
+  if (r<.8){ const i = rnd(1,num.length-1); return code+num.slice(0,i)+String((+num[i]+rnd(1,9))%10)+num.slice(i+1); }
+  return pick(AIRLINES.filter(a=>a[0]!==code))[0]+num;
+}
+function genMemCs(){
+  const n = rnd(6,7), used = new Set(), list = [];
+  while (list.length<n){ const cs = pick(AIRLINES)[0]+rnd(100,9899); if (!used.has(cs)){ used.add(cs); list.push(cs); } }
+  const memo = {title:"Memoriza los indicativos", secs:9, node:()=>el("ol",{class:"memlist"}, list.map(c=>el("li",{text:c})))};
+  const near = k=>{ const ds = []; let g = 0; while (ds.length<k && g++<200){ const d = csNear(pick(list)); if (!used.has(d) && !ds.includes(d)) ds.push(d); } return ds; };
+  const v = rnd(0,2), lst = "Lista: "+list.map((c,k)=>(k+1)+". "+c).join(", ")+".";
+  if (v===0){ const s = pick(list);
+    return Object.assign({memo, prompt:"¿Cuál de estos indicativos estaba en la lista?", explain:"Estaba "+s+". Los otros se parecen a indicativos de la lista, pero cambian un dígito, el orden de dos cifras o la compañía. "+lst}, mc(s, near(3))); }
+  if (v===1){ const d = near(1)[0];
+    return Object.assign({memo, prompt:"¿Cuál de estos indicativos NO estaba en la lista?", explain:d+" no estaba: se parece a uno de la lista pero no es igual. "+lst}, mc(d, shuffle(list).slice(0,3))); }
+  const k = rnd(0,n-1), pos = [...Array(n).keys()].filter(x=>x!==k), ds = shuffle(pos).sort((a,b)=>Math.abs(a-k)-Math.abs(b-k)).slice(0,3);
+  return Object.assign({memo, prompt:"¿En qué posición de la lista estaba "+list[k]+"?", explain:list[k]+" era el "+(k+1)+".º. "+lst}, mc((k+1)+".º", ds.map(x=>(x+1)+".º")));
+}
+function genMemInst(){
+  const cs = pick(AIRLINES)[0]+rnd(100,9899), turn = pick(["left","right"]), H = rnd(1,36)*10, up = Math.random()<.5;
+  const FL = rnd(up?12:6, up?38:30)*10, SPD = rnd(16,28)*10, SQ = Array.from({length:4},()=>rnd(0,7)).join(""), QNH = rnd(996,1031);
+  const FR = rnd(118,135)+"."+pick(["025","050","105","175","200","275","305","350","400","455","500","575","600","705","750","800","855","900","950"]);
+  const P = {
+    hdg:{txt:"turn "+turn+" heading "+hdg(H), q:"¿Qué rumbo le dieron?", a:hdg(H), w:[hdg(H+10),hdg(H-10),hdg(H+20),hdg(H+180)]},
+    turn:{txt:null, q:"¿Hacia qué lado tenía que virar?", a:turn==="left"?"Izquierda":"Derecha", w:[turn==="left"?"Derecha":"Izquierda","Por el lado más corto","No le dieron viraje"]},
+    fl:{txt:(up?"climb":"descend")+" FL"+FL, q:"¿A qué nivel le autorizaron?", a:"FL"+FL, w:["FL"+(FL+10),"FL"+(FL-10),"FL"+(FL+20),"FL"+(FL-20)]},
+    spd:{txt:"reduce speed "+SPD+" knots", q:"¿Qué velocidad le asignaron?", a:SPD+" kt", w:[(SPD+10)+" kt",(SPD-10)+" kt",(SPD+20)+" kt",(SPD-20)+" kt"]},
+    sq:{txt:"squawk "+SQ, q:"¿Qué código de transpondedor (squawk)?", a:SQ, w:[SQ[1]+SQ[0]+SQ.slice(2), SQ.slice(0,2)+SQ[3]+SQ[2], SQ.slice(0,3)+((+SQ[3]+1)%8), ((+SQ[0]+1)%8)+SQ.slice(1)]},
+    qnh:{txt:"QNH "+QNH, q:"¿Qué QNH le dieron?", a:String(QNH), w:[String(QNH+1),String(QNH-1),String(QNH+10),String(QNH-10)]},
+    fr:{txt:"contact Madrid Control "+FR, q:"¿En qué frecuencia tenía que llamar?", a:FR, w:[FR.slice(0,-2)+((+FR.slice(-2,-1)+1)%10)+FR.slice(-1), (+FR.split(".")[0]+1)+"."+FR.split(".")[1], (+FR.split(".")[0]-1)+"."+FR.split(".")[1], FR.split(".")[0]+"."+FR.split(".")[1].split("").reverse().join("")]}
+  };
+  const keys = shuffle(["fl","spd","sq","qnh","fr"]).slice(0, rnd(2,3)), order = ["hdg"].concat(keys);
+  const parts = shuffle(order).map(k=>P[k].txt);
+  const text = cs+", "+parts.join(", ")+".";
+  const ask = pick(order.concat(["turn"]));
+  const p = P[ask], w = shuffle([...new Set(p.w.filter(x=>x!==p.a))]).slice(0,3);
+  let guard = 0;
+  while (w.length<3 && guard++<100){ const d = [...p.a].map((c,j)=>/[0-9]/.test(c)?j:-1).filter(j=>j>=0); if (!d.length) break;
+    const j = pick(d), v = p.a.slice(0,j)+String((+p.a[j]+rnd(1,ask==="sq"?7:9))%(ask==="sq"?8:10))+p.a.slice(j+1); if (v!==p.a && !w.includes(v)) w.push(v); }
+  return Object.assign({memo:{title:"Memoriza la autorización", secs:order.length>3?9:8, node:()=>el("div",{class:"meminst",text:text})},
+    prompt:cs+": "+p.q, explain:"La autorización era: «"+text+"». Truco: agrupa por tipo (dirección + número) y repítela mentalmente como si colacionaras."}, mc(p.a, w));
+}
+const sp = x=>x.split("").join(" ");
+function genMemSerie(){
+  const L = "ABCDEFGHJKLMNPRSTVXZ", D = "23456789", n = rnd(7,8);
+  let seq = ""; while (seq.length<n){ const c = (seq.length%2 ? D : L)[rnd(0, (seq.length%2 ? D : L).length-1)]; if (!seq.includes(c)) seq += c; }
+  if (Math.random()<.5) seq = seq.split("").reverse().join("");
+  const vars = new Set(); let g = 0;
+  while (vars.size<3 && g++<200){ const a = seq.split(""), r = Math.random(), i = rnd(0,n-2);
+    if (r<.45){ [a[i],a[i+1]] = [a[i+1],a[i]]; }
+    else if (r<.8){ const pool = (/[0-9]/.test(a[i]) ? D : L).split("").filter(c=>!seq.includes(c)); a[i] = pick(pool); }
+    else { const j = rnd(i+2, Math.min(n-1,i+3)); if (j<n) [a[i],a[j]] = [a[j],a[i]]; }
+    const v = a.join(""); if (v!==seq) vars.add(v); }
+  return Object.assign({memo:{title:"Memoriza la secuencia", secs:5, node:()=>el("div",{class:"memseq",text:seq.split("").join(" ")})},
+    prompt:"¿Cuál era la secuencia exacta?", explain:"Era "+seq.split("").join(" ")+". Truco: divídela en bloques de 3 o 4 («"+seq.slice(0,4)+" · "+seq.slice(4)+"») y léela en voz baja."}, mc(sp(seq), [...vars].map(sp)));
+}
+function genMemFig(){
+  const n = 5, figs = [], keys = new Set();
+  while (figs.length<n){ const f = {sides:pick(FGV.sides), fill:pick(FGV.fill), dots:pick(FGV.dots)}; const k = [f.sides,f.fill,f.dots].join(); if (!keys.has(k)){ keys.add(k); figs.push(f); } }
+  const k = rnd(0,n-1), ans = figs[k];
+  const others = shuffle(figs.filter((_,j)=>j!==k)).slice(0,2);
+  let alt; do { alt = Object.assign({}, ans); const at = pick(["sides","fill","dots"]); alt[at] = pick(FGV[at].filter(x=>x!==ans[at])); } while (keys.has([alt.sides,alt.fill,alt.dots].join()));
+  const list = shuffle([ans].concat(others, [alt])), ord = ["1.ª","2.ª","3.ª","4.ª","5.ª"];
+  return {memo:{title:"Memoriza las figuras y su orden", secs:8, node:()=>el("div",{class:"fgrow memfig"}, figs.map((f,j)=>el("div",{class:"mf"},[fgSvg(f,62), el("span",{text:String(j+1)})])))},
+    prompt:"¿Qué figura estaba en la posición "+(k+1)+"?", optionNodes:list.map(f=>fgSvg(f,60)), options:list.map((_,j)=>"Opción "+"ABCD"[j]), answer:list.indexOf(ans), optMin:140,
+    explain:"En la "+ord[k]+" posición estaba la opción "+"ABCD"[list.indexOf(ans)]+". Dos de las otras estaban en la fila pero en otro sitio y una se parece a la buena salvo en un detalle (forma, relleno o puntos)."};
+}
+Object.assign(G, {memgrid:genMemGrid, memcs:genMemCs, meminst:genMemInst, memserie:genMemSerie, memfig:genMemFig});
+const MEM_K = ["memoria","memgrid","memcs","meminst","memserie","memfig"];
+
 /* menú psico */
 PSICO_KINDS.forEach(([k,name,sub,secs])=>{
-  $("#psicoKinds").append(el("button",{class:"btn",style:"text-align:left",onclick:()=>runBlock($("#psicoRun"),$("#psicoMenu"),{kind:k,title:name,count:10,perItem:secs,gen:()=>Object.assign({kind:k},G[k]())})},
+  const gen = k==="memmix" ? (i=>{ const kk = MEM_K[i % MEM_K.length]; return Object.assign({kind:kk},G[kk]()); }) : (()=>Object.assign({kind:k},G[k]()));
+  $("#psicoKinds").append(el("button",{class:"btn",style:"text-align:left",onclick:()=>runBlock($("#psicoRun"),$("#psicoMenu"),{kind:k,title:name,count:k==="memmix"?12:10,perItem:secs,gen})},
     [el("div",{style:"font-weight:600",text:name}), el("div",{class:"muted",style:"font-weight:400;font-size:.82rem",text:sub+" · "+secs+" s/ítem"})]));
 });
 $("#startSim").addEventListener("click", ()=>{
@@ -3220,11 +3322,12 @@ let ENQ = [];                      // banco de inglés C1 (ingles.json)
 const QINDEX = {};                 // id -> {label, q:{q,o,e}, n}
 function indexQuestions(){
   TEMAS.forEach(t=>(t.preguntas||[]).forEach(q=>{ QINDEX["q"+t.n+"-"+hsh(q.q)] = {label:"Tema "+t.n+" · "+t.titulo, q, n:t.n}; }));
-  ENQ.forEach(q=>{ QINDEX["e-"+hsh(q.q)] = {label:"Inglés · "+(q.t||"Gramática y vocabulario"), q, n:0}; });
+  const cnt = {}; ENQ.forEach(q=>{ cnt[q.q] = (cnt[q.q]||0)+1; });
+  ENQ.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); QINDEX[q.id] = {label:"Inglés · "+(q.t||"Gramática y vocabulario"), q, n:0}; });
 }
 async function loadIngles(){
   try{ const r = await fetch("ingles.json"); ENQ = r.ok ? ((await r.json()).preguntas||[]) : []; }catch(e){ ENQ = []; }
-  indexQuestions(); renderTrayecto(); renderSim();
+  indexQuestions(); renderTrayecto(); renderSim(); renderEnC1();
 }
 function qItem(id){
   const x = QINDEX[id]; if (!x) return null;
@@ -3233,7 +3336,7 @@ function qItem(id){
 }
 function temaIds(n){ const t = TEMAS.find(x=>x.n===n); return t ? t.preguntas.map(q=>"q"+n+"-"+hsh(q.q)) : []; }
 function openTemaIds(){ return TEMAS.filter(t=>temaUnlocked(t.n)).flatMap(t=>temaIds(t.n)); }
-function enIds(){ return ENQ.map(q=>"e-"+hsh(q.q)); }
+function enIds(){ return ENQ.map(q=>q.id); }
 
 /* --- preguntas trampa: las que fallas. Salen del banco cuando aciertas 2 veces seguidas --- */
 const trapQ = {};
@@ -3464,6 +3567,42 @@ function enMore(queue, k){
   }
   return queue;
 }
+/* --- Inglés C1 tipo ENAIRE: tests con el banco difícil, tiempo por pregunta según la longitud --- */
+const EN_GROUPS = [
+  ["mix","Test C1 tipo examen","20 preguntas de todo, sobre todo de las difíciles",20,()=>true],
+  ["gram","Gramática C1 y detecta el error","inversiones, condicionales mixtos, subjuntivo, estilo indirecto",15,q=>["Gramática C1","Detecta el error","Frases"].includes(q.t)],
+  ["voc","Vocabulario C1 y falsos amigos","colocaciones, phrasal verbs, actually / currently…",15,q=>["Vocabulario C1","Falsos amigos"].includes(q.t) || (!q.t && /closest|means|word/i.test(q.q))],
+  ["txt","Textos: huecos y comprensión","párrafos completos, con más tiempo",12,q=>["Texto con huecos","Comprensión"].includes(q.t)]
+];
+function enSecs(q){ return q.t==="Comprensión" ? 100 : q.t==="Texto con huecos" ? (q.q.length>300 ? 60 : 45) : 40; }
+function enC1Pick(f, N){
+  const pool = ENQ.filter(f).map(q=>{ const id = q.id;
+    const r = (isTrap(id) ? 0 : 2) + (SEEN[id] ? 1.2 : 0) + (q.d===2 ? 0 : 1) + Math.random()*1.6; return {id, r}; });
+  return pool.sort((a,b)=>a.r-b.r).slice(0, N).map(x=>x.id);
+}
+function startEnC1(g){
+  const [k, name, , N, f] = g, ids = shuffle(enC1Pick(f, N));
+  if (!ids.length) return;
+  runBlock($("#enRun"), $("#enMenu"), {kind:"enc1_"+k, title:"Inglés C1 · "+name, count:ids.length, perItem:40, showMisses:20,
+    gen:i=>{ const q = qItem(ids[i]); q.secs = enSecs(QINDEX[ids[i]].q); return q; },
+    onBack:renderEnC1});
+  window.scrollTo(0,0);
+}
+function renderEnC1(){
+  const box = $("#enC1"); if (!box) return; box.textContent = "";
+  const hard = ENQ.filter(q=>q.d===2).length;
+  box.append(el("h2",{text:"Inglés C1 tipo ENAIRE"}),
+    el("p",{class:"muted",text:"El nivel de la prueba real: gramática de C1, vocabulario, falsos amigos, detectar errores y textos con huecos y de comprensión. Cada pregunta trae la explicación en español. Salen antes las que fallaste y las que no has visto."}),
+    ENQ.length ? el("div",{class:"row",style:"gap:6px;flex-wrap:wrap"},[el("span",{class:"chip",text:ENQ.length+" preguntas"}), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:"🔥 "+hard+" de nivel alto"})]) : el("p",{class:"muted",text:"Cargando preguntas…"}),
+    el("div",{class:"row"},[el("button",{class:"btn primary big",disabled:!ENQ.length,onclick:()=>enC1Sheet()},["Hacer un test de inglés"])]));
+}
+function enC1Sheet(){
+  openSheet("Test de inglés C1", "40 s por pregunta, 60 s por hueco en un párrafo y 100 s por pregunta de comprensión.", (sh, close)=>{
+    EN_GROUPS.forEach(g=>{ const n = ENQ.filter(g[4]).length;
+      sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startEnC1(g); }},[
+        el("span",{class:"tx"},[el("b",{text:g[1]+" · "+Math.min(g[3],n)}), el("span",{text:g[2]})]), el("span",{class:"chip",text:n+""})])); });
+  });
+}
 function renderEnLoop(){
   const st = ENQ.length ? enStats() : null;
   ["#enLoop","#trEnLoop"].forEach(sel=>{
@@ -3527,7 +3666,7 @@ function renderDebiles(){
 }
 
 /* --- psicotécnicos: evolución semana a semana --- */
-const PSICO_K = ["sim","matriz","seriefig","distinta","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
+const PSICO_K = ["sim","matriz","seriefig","distinta","memmix","memgrid","memcs","meminst","memserie","memfig","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
 function weekStart(t){ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return +d; }
 function renderPsicoWeek(){
   let box = $("#psicoWeek");
@@ -3728,7 +3867,7 @@ function startMixto(host, menu, onBack, n){
 
 /* --- simulacro completo de la Fase 1 --- */
 const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:20*60}, ap:{n:24, secs:12*60}};
-Object.assign(KIND_NAMES, {matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
+Object.assign(KIND_NAMES, {memmix:"Memoria · test mixto", memgrid:"Memoria de posiciones", memcs:"Memoria de indicativos", meminst:"Memoria de autorizaciones", memserie:"Memoria de secuencias", memfig:"Memoria de figuras", enc1_mix:"Inglés C1 · tipo examen", enc1_gram:"Inglés C1 · gramática y errores", enc1_voc:"Inglés C1 · vocabulario", enc1_txt:"Inglés C1 · textos", matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
 function net(p){ return p ? Math.max(0, p.s - p.w/3) : 0; }
 function simItemsTemario(){
   // 5 preguntas de cada uno de los 10 temas, como un examen que cubre todo el temario
