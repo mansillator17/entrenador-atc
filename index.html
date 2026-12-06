@@ -328,13 +328,35 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 #board .bd-ink path.hl{mix-blend-mode:multiply;stroke-opacity:.38}
 :root[data-theme="dark"] #board .bd-ink path.hl{mix-blend-mode:screen;stroke-opacity:.32}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #board .bd-ink path.hl{mix-blend-mode:screen;stroke-opacity:.32}}
-#board .bd-blank{min-height:180vh;background-image:radial-gradient(circle,var(--line) 1.2px,transparent 1.3px);background-size:28px 28px;border-radius:16px}
+#board .bd-blank{min-height:180vh;border-radius:16px;background-color:var(--panel);box-shadow:0 1px 0 var(--line),0 8px 30px rgba(16,24,40,.06);position:relative}
+#board .bd-blank.paper-dots{background-image:radial-gradient(circle,var(--line) 1.2px,transparent 1.3px);background-size:28px 28px}
+#board .bd-blank.paper-lines{background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 32px;background-position:0 31px}
+#board .bd-blank.paper-grid{background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:26px 26px}
+#board .bd-imports{display:flex;flex-direction:column;gap:14px;padding:0 0 14px}
+#board .bd-imports img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#fff}
+#board .bd-cur{position:absolute;left:0;top:0;z-index:4;border-radius:50%;border:1.5px solid var(--ink-2);background:color-mix(in srgb,var(--panel) 40%,transparent);pointer-events:none}
+#board .tb .tdot{position:absolute;right:6px;bottom:6px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1.5px var(--panel)}
+#board .bd-opts{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;padding:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(16,24,40,.18);max-width:calc(100vw - 24px);overflow-x:auto}
+#board .bd-opts[hidden]{display:none}
+#board .bd-opts .ol{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 6px 0 8px;white-space:nowrap}
+#board .bd-opts .oc{display:flex;align-items:center;gap:7px;border:0;background:var(--panel-2);color:var(--ink);font:600 .85rem var(--f-body);padding:8px 12px;border-radius:12px;cursor:pointer;white-space:nowrap;min-height:38px}
+#board .bd-opts .oc.on{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent)}
+#board .bd-opts .wl{display:inline-block;width:20px;border-radius:9px}
+#board .bd-opts .hlb{width:18px;height:11px;border-radius:3px;transform:rotate(-20deg)}
+#board .bd-busy{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-align:center;padding:24px}
+#board .bd-busy span{color:var(--muted);font-size:.85rem}
+#board .bd-busy .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:bdspin .8s linear infinite}
+@keyframes bdspin{to{transform:rotate(360deg)}}
+.paper-seg{display:flex;width:100%}.paper-seg button{flex:1}
+.sheet .btn.big svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;vertical-align:-4px}
+@media (max-width:420px){#board .tb.col-green{display:none}}
 #board .bd-tools{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:4px;padding:6px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(16,24,40,.18);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 #board .bd-tools::-webkit-scrollbar{display:none}
 #board .bd-tools .sep{width:1px;height:26px;background:var(--line);margin:0 4px;flex:none}
 #board .tb{flex:none;width:42px;height:42px;border-radius:14px;border:0;background:none;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;position:relative}
 #board .tb svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #board .tb[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
+#board .tb.tool[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--accent)}
 #board .tb:disabled{opacity:.35}
 #board .tb .dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 0 0 1px var(--line)}
 #board .tb[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
@@ -1079,7 +1101,7 @@ body.trip-open{overflow:hidden}
     <div class="bd-ttl"><small id="bdSub"></small><b id="bdTitle">Esquema</b></div>
     <div class="seg" role="group" aria-label="Página"><button id="bdPgEsq" aria-pressed="true">Esquema</button><button id="bdPgPz" aria-pressed="false">Pizarra</button></div>
   </div>
-  <div class="bd-scroll" id="bdScroll"><div class="bd-page" id="bdPage"><div id="bdContent"></div><svg class="bd-ink" id="bdInk" xmlns="http://www.w3.org/2000/svg"></svg></div></div>
+  <div class="bd-scroll" id="bdScroll"><div class="bd-page" id="bdPage"><div id="bdContent"></div><svg class="bd-ink" id="bdInk" xmlns="http://www.w3.org/2000/svg"></svg><div class="bd-cur" id="bdCur" hidden></div></div></div>
   <div class="bd-hint" id="bdHint"></div>
   <div class="bd-tools" id="bdTools" role="toolbar" aria-label="Herramientas de dibujo"></div>
 </div>
@@ -1473,13 +1495,15 @@ function mdRender(md){
   return out.join("\n");
 }
 const INK_COL = {ink:"var(--ink)", red:"#E5484D", blue:"#3E63DD", green:"#1F9D55", hly:"#FFD60A", hlg:"#4ADE80", hlp:"#F472B6"};
-const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", finger:false, strokes:[], redo:[], cur:null, k:1};
-try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
+const INK_HEX = Object.assign({}, INK_COL, {ink:"#1A1D24"});
+const PEN_W = {f:1.5, m:2.4, g:3.8}, ER_R = {f:6, g:16};
+const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", pw:"m", er:"f", erMode:"area", paper:"dots", finger:false, strokes:[], hist:[], redo:[], cur:null, k:1, opts:false, prev:"pen"};
+try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger","pw","er","erMode","paper"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
 function bdKey(){ return LS+"-ink-"+BD.t.n+"-"+BD.page; }
-function bdLoad(){ try{ BD.strokes = JSON.parse(localStorage.getItem(bdKey())||"[]") || []; }catch(e){ BD.strokes = []; } BD.redo = []; }
+function bdLoad(){ try{ BD.strokes = JSON.parse(localStorage.getItem(bdKey())||"[]") || []; }catch(e){ BD.strokes = []; } BD.redo = []; BD.hist = []; }
 let bdSaveT = null;
-function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
-function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger})); }catch(e){} }
+function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
+function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper})); }catch(e){} }
 let bdHintT = null;
 function bdHint(t){ const h = $("#bdHint"); h.textContent = t; h.classList.add("on"); clearTimeout(bdHintT); bdHintT = setTimeout(()=>h.classList.remove("on"), 2200); }
 const IC = {
@@ -1489,21 +1513,48 @@ const IC = {
   undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/>',
   redo:'<path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/>',
   finger:'<path d="M9 11V5a1.5 1.5 0 0 1 3 0v5"/><path d="M12 10V8.5a1.5 1.5 0 0 1 3 0V11"/><path d="M15 10.5a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 15.5a1.5 1.5 0 0 1 2.3-2L9 16"/>',
-  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'
+  trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
+  share:'<path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'
 };
 function tbIcon(k){ const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); s.innerHTML = IC[k]; return s; }
+function bdSetTool(t){ if (t!=="eraser") BD.prev = t; BD.tool = t; bdTool(); bdTools(); }
 function bdTools(){
   const box = $("#bdTools"); box.textContent = "";
-  const tb = (label, kids, on, fn, dis)=>{ const b = el("button",{class:"tb",type:"button","aria-label":label,title:label,"aria-pressed":on===null?null:(on?"true":"false"),disabled:!!dis,onclick:fn}, kids); if (on===null) b.removeAttribute("aria-pressed"); return b; };
-  [["ink","Negro"],["blue","Azul"],["red","Rojo"]].forEach(([c,n])=>box.append(tb("Bolígrafo "+n.toLowerCase(), [el("span",{class:"dot",style:"background:"+INK_COL[c]})], BD.tool==="pen" && BD.col===c, ()=>{ BD.tool="pen"; BD.col=c; bdTool(); bdTools(); })));
-  box.append(tb("Subrayador", [el("span",{class:"hlb",style:"background:"+INK_COL[BD.hl]})], BD.tool==="hl", ()=>{ if (BD.tool==="hl"){ const o=["hly","hlg","hlp"]; BD.hl = o[(o.indexOf(BD.hl)+1)%o.length]; } BD.tool="hl"; bdTool(); bdTools(); }));
-  box.append(tb("Goma: toca un trazo para borrarlo", [tbIcon("eraser")], BD.tool==="eraser", ()=>{ BD.tool="eraser"; bdTool(); bdTools(); }));
+  const tb = (label, kids, on, fn, dis, cls)=>{ const b = el("button",{class:"tb"+(cls?" "+cls:""),type:"button","aria-label":label,title:label,"aria-pressed":on===null?null:(on?"true":"false"),disabled:!!dis,onclick:fn}, kids); if (on===null) b.removeAttribute("aria-pressed"); return b; };
+  const tool = (k, label, kids)=>tb(label, kids, BD.tool===k, ()=>{ if (BD.tool===k){ BD.opts = !BD.opts; bdOpts(); } else { bdSetTool(k); BD.opts = false; bdOpts(); } }, false, "tool");
+  box.append(tool("pen","Bolígrafo (toca otra vez para el grosor)",[tbIcon("pen"), el("i",{class:"tdot",style:"background:"+INK_COL[BD.col]})]));
+  box.append(tool("hl","Subrayador (toca otra vez para el color)",[tbIcon("hl"), el("i",{class:"tdot",style:"background:"+INK_COL[BD.hl]})]));
+  const er = tool("eraser","Goma (toca otra vez para el tamaño; mantén pulsado para borrar mientras escribes)",[tbIcon("eraser")]);
+  // mantener pulsado el botón de la goma con un dedo = goma mientras lo sueltas (para la otra mano)
+  let holdT = null, held = false;
+  er.addEventListener("pointerdown", e=>{ if (BD.tool==="eraser") return; held = false; holdT = setTimeout(()=>{ held = true; BD.tmpEr = BD.tool; BD.tool = "eraser"; er.setAttribute("aria-pressed","true"); bdHint("Goma mientras mantengas pulsado"); }, 320); });
+  const rel = ()=>{ clearTimeout(holdT); if (held){ held = false; BD.tool = BD.tmpEr || "pen"; BD.tmpEr = null; setTimeout(bdTools, 0); } };
+  er.addEventListener("pointerup", e=>{ if (held){ e.preventDefault(); er.dataset.skip = "1"; } rel(); }); er.addEventListener("pointercancel", rel); er.addEventListener("pointerleave", rel);
+  er.addEventListener("click", e=>{ if (er.dataset.skip){ delete er.dataset.skip; e.stopImmediatePropagation(); } }, true);
+  box.append(er, el("span",{class:"sep"}));
+  [["ink","Negro"],["blue","Azul"],["red","Rojo"],["green","Verde"]].forEach(([c,n])=>box.append(tb("Color "+n.toLowerCase(), [el("span",{class:"dot",style:"background:"+INK_COL[c]})], BD.tool!=="hl" && BD.col===c, ()=>{ BD.col=c; if (BD.tool!=="pen") BD.tool = "pen"; BD.prev = "pen"; bdTool(); bdTools(); }, false, "col col-"+c)));
   box.append(el("span",{class:"sep"}));
-  box.append(tb("Deshacer", [tbIcon("undo")], null, bdUndo, !BD.strokes.length));
+  box.append(tb("Deshacer (o toca con dos dedos)", [tbIcon("undo")], null, bdUndo, !BD.hist.length));
   box.append(tb("Rehacer", [tbIcon("redo")], null, bdRedo, !BD.redo.length));
-  box.append(tb("Dibujar también con el dedo", [tbIcon("finger")], BD.finger, ()=>{ BD.finger=!BD.finger; bdTool(); bdTools(); bdHint(BD.finger ? "Dedo: dibuja. Para desplazarte, usa dos dedos." : "Dedo: desplaza. Dibuja con el Apple Pencil."); }));
-  box.append(tb("Borrar todo lo escrito en esta página", [tbIcon("trash")], null, bdClear, !BD.strokes.length));
+  box.append(tb("Más: papel, exportar a GoodNotes, importar", [tbIcon("more")], null, bdMenu));
   $("#board").classList.toggle("finger", BD.finger);
+  bdOpts();
+}
+function bdOpts(){
+  let o = $("#bdOpts"); if (!o){ o = el("div",{class:"bd-opts",id:"bdOpts"}); $("#board").append(o); }
+  o.textContent = ""; o.hidden = !BD.opts;
+  if (!BD.opts) return;
+  const ch = (label, on, fn, kids)=>el("button",{type:"button",class:"oc"+(on?" on":""),"aria-pressed":on?"true":"false",onclick:()=>{ fn(); bdTool(); bdTools(); }}, kids || [label]);
+  if (BD.tool==="pen"){
+    o.append(el("span",{class:"ol",text:"Grosor"}), ...[["f","Fino"],["m","Medio"],["g","Grueso"]].map(([k,n])=>ch(n, BD.pw===k, ()=>{ BD.pw = k; }, [el("i",{class:"wl",style:"height:"+(PEN_W[k]*1.4)+"px;background:"+INK_COL[BD.col]}), n])));
+  } else if (BD.tool==="hl"){
+    o.append(el("span",{class:"ol",text:"Color"}), ...[["hly","Amarillo"],["hlg","Verde"],["hlp","Rosa"]].map(([k,n])=>ch(n, BD.hl===k, ()=>{ BD.hl = k; }, [el("i",{class:"hlb",style:"background:"+INK_COL[k]}), n])));
+  } else {
+    o.append(el("span",{class:"ol",text:"Goma"}), ch("Precisa fina", BD.erMode==="area" && BD.er==="f", ()=>{ BD.erMode = "area"; BD.er = "f"; }),
+      ch("Precisa gruesa", BD.erMode==="area" && BD.er==="g", ()=>{ BD.erMode = "area"; BD.er = "g"; }),
+      ch("Trazo entero", BD.erMode==="stroke", ()=>{ BD.erMode = "stroke"; }));
+  }
 }
 function bdOpen(t, page){
   BD.t = t; BD.page = page || (t.esquema ? "esq" : "pz");
@@ -1511,22 +1562,38 @@ function bdOpen(t, page){
   $("#board").hidden = false; document.body.classList.add("board-open");
   bdPageRender(); setTimeout(updateBack, 0);
 }
-function bdClose(){ bdFlush(); $("#board").hidden = true; document.body.classList.remove("board-open"); setTimeout(updateBack, 0); }
+function bdClose(){ bdFlush(); BD.opts = false; $("#board").hidden = true; document.body.classList.remove("board-open"); setTimeout(updateBack, 0); }
 function bdFlush(){ if (bdSaveT){ clearTimeout(bdSaveT); bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){} } }
+/* documentos importados (PDF o imágenes) en la pizarra: imágenes en IndexedDB, lista en localStorage */
+const IDB = {db:null,
+  open(){ return this.db || (this.db = new Promise((res,rej)=>{ const r = indexedDB.open("atc-ink",1); r.onupgradeneeded = ()=>r.result.createObjectStore("img"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); })); },
+  async run(mode, fn){ const db = await this.open(); return new Promise((res,rej)=>{ const tx = db.transaction("img", mode), st = tx.objectStore("img"), r = fn(st); tx.oncomplete = ()=>res(r && r.result); tx.onerror = ()=>rej(tx.error); }); },
+  put(k,v){ return this.run("readwrite", s=>s.put(v,k)); }, get(k){ return this.run("readonly", s=>s.get(k)); }, del(k){ return this.run("readwrite", s=>s.delete(k)); }
+};
+function bgKey(n){ return LS+"-inkbg-"+n; }
+function bgList(n){ try{ return JSON.parse(localStorage.getItem(bgKey(n))||"[]") || []; }catch(e){ return []; } }
+function bgRender(box, n){
+  const list = bgList(n); if (!list.length) return Promise.resolve();
+  const wrap = el("div",{class:"bd-imports"}); box.prepend(wrap);
+  return Promise.all(list.map(it=>{ const im = el("img",{alt:"",style:"aspect-ratio:"+it.w+"/"+it.h}); wrap.append(im);
+    return IDB.get(it.id).then(b=>{ if (!b) return; im.src = URL.createObjectURL(b); return im.decode ? im.decode().catch(()=>{}) : null; }).catch(()=>{}); }));
+}
 function bdPageRender(){
   const t = BD.t, esq = BD.page==="esq";
   $("#bdPgEsq").setAttribute("aria-pressed", esq?"true":"false"); $("#bdPgPz").setAttribute("aria-pressed", esq?"false":"true");
   $("#bdPgEsq").disabled = !t.esquema;
   $("#bdTitle").textContent = esq ? "Esquema" : "Pizarra";
-  const c = $("#bdContent"); c.textContent = "";
+  const c = $("#bdContent"); c.textContent = ""; c.style.minHeight = "";
+  let ready = Promise.resolve();
   if (esq){
     c.className = "md"; c.innerHTML = mdRender(t.esquema);
     const hs = [...c.querySelectorAll("h2")];
     if (hs.length > 2){ const nav = el("nav",{class:"bd-toc","aria-label":"Apartados del esquema"}, hs.map(h=>el("button",{type:"button",onclick:()=>{ const sc = $("#bdScroll"); sc.scrollTo({top: h.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 12, behavior:"smooth"}); }},[h.textContent]))); const h1 = c.querySelector("h1"); (h1 ? h1.nextElementSibling : c.firstChild) ? c.insertBefore(nav, h1 ? h1.nextElementSibling : c.firstChild) : c.append(nav); }
   }
-  else { c.className = "bd-blank"; }
+  else { c.className = "bd-blank paper-"+BD.paper; ready = bgRender(c, t.n).then(()=>bdSize()); }
   bdLoad(); bdTools(); $("#bdScroll").scrollTop = 0;
   requestAnimationFrame(bdSize);
+  return ready;
 }
 function bdSize(){
   const pg = $("#bdPage"), svg = $("#bdInk");
@@ -1553,55 +1620,243 @@ function bdPathEl(s){
 }
 function bdDraw(){ const svg = $("#bdInk"); svg.textContent = ""; BD.strokes.forEach(s=>svg.append(bdPathEl(s))); }
 function bdPt(e){ const r = $("#bdInk").getBoundingClientRect(); return [+((e.clientX - r.left)/BD.k).toFixed(1), +((e.clientY - r.top)/BD.k).toFixed(1)]; }
-function bdHit(x, y){
-  const R2 = 14*14;
-  for (let k=BD.strokes.length-1; k>=0; k--){ const p = BD.strokes[k].p, rr = R2 + Math.pow(BD.strokes[k].w/2,2); for (let j=0;j<p.length;j+=2){ const dx = p[j]-x, dy = p[j+1]-y; if (dx*dx+dy*dy <= rr) return k; } }
-  return -1;
+/* goma: «precisa» corta los trazos solo por donde pasa; «trazo entero» quita el trazo tocado */
+const BBOX = new WeakMap();
+function bdBox(s){ let b = BBOX.get(s); if (!b){ b = [1e9,1e9,-1e9,-1e9]; for (let j=0;j<s.p.length;j+=2){ const x = s.p[j], y = s.p[j+1]; if (x<b[0]) b[0]=x; if (y<b[1]) b[1]=y; if (x>b[2]) b[2]=x; if (y>b[3]) b[3]=y; } BBOX.set(s, b); } return b; }
+function segDist2(px, py, x0, y0, x1, y1){ const dx = x1-x0, dy = y1-y0, L = dx*dx+dy*dy; let t = L ? ((px-x0)*dx+(py-y0)*dy)/L : 0; t = t<0?0:t>1?1:t; const qx = x0+t*dx-px, qy = y0+t*dy-py; return qx*qx+qy*qy; }
+function bdDensify(p, step){
+  const o = [p[0], p[1]];
+  for (let j=2;j<p.length;j+=2){ const x0 = o[o.length-2], y0 = o[o.length-1], x = p[j], y = p[j+1], d = Math.hypot(x-x0, y-y0);
+    if (d>step){ const n = Math.ceil(d/step); for (let i=1;i<n;i++) o.push(+(x0+(x-x0)*i/n).toFixed(1), +(y0+(y-y0)*i/n).toFixed(1)); }
+    o.push(x, y); }
+  return o;
 }
-function bdUndo(){ if (!BD.strokes.length) return; BD.redo.push(BD.strokes.pop()); bdDraw(); bdSave(); bdTools(); }
-function bdRedo(){ if (!BD.redo.length) return; BD.strokes.push(BD.redo.pop()); bdDraw(); bdSave(); bdTools(); }
+function bdErase(x0, y0, x1, y1){
+  const R = ER_R[BD.er]/BD.k, out = []; let changed = false;
+  const bx0 = Math.min(x0,x1), by0 = Math.min(y0,y1), bx1 = Math.max(x0,x1), by1 = Math.max(y0,y1);
+  for (const s of BD.strokes){
+    const rr = (BD.erMode==="stroke" ? Math.max(R, 10/BD.k) : R) + s.w/2, b = bdBox(s);
+    if (b[0]>bx1+rr || b[2]<bx0-rr || b[1]>by1+rr || b[3]<by0-rr){ out.push(s); continue; }
+    const r2 = rr*rr;
+    if (BD.erMode==="stroke"){
+      const p = bdDensify(s.p, 4); let hit = false;
+      for (let j=0;j<p.length && !hit;j+=2) if (segDist2(p[j],p[j+1],x0,y0,x1,y1)<=r2) hit = true;
+      if (hit) changed = true; else out.push(s);
+      continue;
+    }
+    const p = bdDensify(s.p, Math.max(1.2, R/3)); let seg = [], any = false;
+    const flush = ()=>{ if (seg.length>=4) out.push({c:s.c, w:s.w, h:s.h, p:seg}); seg = []; };
+    for (let j=0;j<p.length;j+=2){ if (segDist2(p[j],p[j+1],x0,y0,x1,y1)<=r2){ any = true; flush(); } else seg.push(p[j], p[j+1]); }
+    if (!any){ out.push(s); continue; }
+    changed = true; flush();
+  }
+  if (changed){ BD.strokes = out; bdDraw(); }
+  return changed;
+}
+function bdCursor(x, y){ const c = $("#bdCur"); if (x==null){ c.hidden = true; return; } const r = ER_R[BD.er]*(BD.erMode==="stroke"?.6:1); c.hidden = false; c.style.width = c.style.height = (2*r)+"px"; c.style.transform = "translate("+(x*BD.k-r)+"px,"+(y*BD.k-r)+"px)"; }
+function bdPush(prev){ BD.hist.push(prev); if (BD.hist.length>150) BD.hist.shift(); BD.redo = []; }
+function bdUndo(){ if (!BD.hist.length) return; BD.redo.push(BD.strokes); BD.strokes = BD.hist.pop(); bdDraw(); bdSave(); bdTools(); }
+function bdRedo(){ if (!BD.redo.length) return; BD.hist.push(BD.strokes); BD.strokes = BD.redo.pop(); bdDraw(); bdSave(); bdTools(); }
 function bdClear(){
   openSheet("Borrar la "+(BD.page==="esq"?"tinta del esquema":"pizarra"), "Se quitan todos los trazos de esta página del tema "+BD.t.n+". Puedes recuperarlos con «Deshacer» mientras no cierres.", (sh, close)=>{
-    sh.append(el("div",{class:"row"},[el("button",{class:"btn primary",style:"background:var(--bad);border-color:var(--bad)",onclick:()=>{ close(); BD.redo = BD.redo.concat(BD.strokes.slice().reverse()); BD.strokes = []; bdDraw(); bdSave(); bdTools(); }},["Borrar todo"]), el("button",{class:"btn",onclick:()=>close()},["Cancelar"])]));
+    sh.append(el("div",{class:"row"},[el("button",{class:"btn primary",style:"background:var(--bad);border-color:var(--bad)",onclick:()=>{ close(); bdPush(BD.strokes); BD.strokes = []; bdDraw(); bdSave(); bdTools(); }},["Borrar todo"]), el("button",{class:"btn",onclick:()=>close()},["Cancelar"])]));
+  });
+}
+/* menú «⋯»: papel, dedo, exportar a PDF (GoodNotes), importar, borrar */
+function bdMenu(){
+  BD.opts = false; bdOpts();
+  const n = BD.t.n, imp = bgList(n).length;
+  openSheet("Tema "+n+" · "+(BD.page==="esq"?"Esquema":"Pizarra"), "", (sh, close)=>{
+    const row = (b, s, chip, fn, dis)=>el("button",{class:"btn sh-row",disabled:!!dis,onclick:()=>{ close(); fn(); }},[el("span",{class:"tx"},[el("b",{text:b}), s ? el("span",{text:s}) : null]), chip ? el("span",{class:"chip",text:chip}) : el("span",{"aria-hidden":"true",text:"›"})]);
+    sh.append(...[el("h3",{class:"sh-lbl",text:"Llevar a GoodNotes"}),
+      row("Exportar este tema en PDF", (BD.t.esquema ? "Esquema y pizarra, con lo que hayas escrito" : "La pizarra con lo que hayas escrito")+". Luego eliges GoodNotes en Compartir.", "PDF", ()=>bdExport([BD.t])),
+      row("Exportar todos los temas", "Un PDF con los esquemas y las pizarras que tengan algo escrito. Tarda un poco.", "PDF", ()=>bdExport(TEMAS.slice())),
+      el("h3",{class:"sh-lbl",text:"Traer de GoodNotes u otra app"}),
+      row("Importar un PDF o una imagen", "Se pone al principio de la pizarra de este tema y puedes escribir encima. En GoodNotes: Compartir → Exportar → PDF.", null, bdImportPick),
+      imp ? row("Quitar lo importado", imp+(imp===1?" página importada":" páginas importadas")+" en la pizarra. Lo escrito no se borra.", null, bdImportClear) : null,
+      el("h3",{class:"sh-lbl",text:"Papel de la pizarra"}),
+      el("div",{class:"seg paper-seg",role:"group","aria-label":"Papel"}, [["dots","Puntos"],["lines","Rayas"],["grid","Cuadros"],["plain","Liso"]].map(([k,l])=>el("button",{type:"button","aria-pressed":BD.paper===k?"true":"false",onclick:()=>{ BD.paper = k; bdTool(); close(); if (BD.page==="pz") $("#bdContent").className = "bd-blank paper-"+k; else bdHint("Papel cambiado: se ve en la pizarra"); }},[l]))),
+      el("h3",{class:"sh-lbl",text:"Escritura"}),
+      row(BD.finger ? "Dibujar con el dedo: sí" : "Dibujar con el dedo: no", BD.finger ? "El dedo escribe; para moverte usa dos dedos." : "El dedo desplaza la página; escribes con el Apple Pencil.", BD.finger ? "Sí" : "No", ()=>{ BD.finger = !BD.finger; bdTool(); bdTools(); }),
+      row("Borrar todo lo escrito en esta página", "Se puede deshacer mientras no cierres.", null, bdClear, !BD.strokes.length),
+      el("p",{class:"muted",style:"font-size:.82rem;margin:6px 2px 0",text:"El doble toque del Apple Pencil solo lo reciben las apps instaladas desde la App Store; Safari no se lo pasa a las webs. Para cambiar rápido a la goma: mantén pulsado el botón de la goma con un dedo de la otra mano mientras borras con el Pencil. Para deshacer, toca la pantalla con dos dedos."})].filter(Boolean));
+  });
+}
+/* --- exportar a PDF: cada página A4 se dibuja con html2canvas y la tinta encima; PDF hecho aquí (JPEG por página) --- */
+function loadJs(src){ return new Promise((res,rej)=>{ const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = ()=>rej(new Error("load")); document.head.append(s); }); }
+let H2C = null;
+function needH2C(){ return H2C || (H2C = window.html2canvas ? Promise.resolve() : loadJs("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js").catch(e=>{ H2C = null; throw e; })); }
+function pdfBuild(pages){ // pages: [{jpg:Uint8Array, w, h}] → Blob PDF A4
+  const enc = new TextEncoder(), parts = [], off = []; let len = 0;
+  const add = x=>{ const b = typeof x==="string" ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const PW = 595.28, PH = 841.89, N = pages.length;
+  add("%PDF-1.4\n");
+  const obj = (id, ...body)=>{ off[id] = len; add(id+" 0 obj\n"); body.forEach(add); add("\nendobj\n"); };
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Count "+N+" /Kids ["+pages.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>");
+  pages.forEach((p,i)=>{ const pid = 3+i*3, cid = pid+1, iid = pid+2;
+    const cs = "q "+PW+" 0 0 "+PH+" 0 0 cm /Im0 Do Q";
+    obj(pid, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+PW+" "+PH+"] /Resources << /XObject << /Im0 "+iid+" 0 R >> >> /Contents "+cid+" 0 R >>");
+    obj(cid, "<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream");
+    obj(iid, "<< /Type /XObject /Subtype /Image /Width "+p.w+" /Height "+p.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+p.jpg.length+" >>\nstream\n", p.jpg, "\nendstream");
+  });
+  const nObj = 3+N*3, xref = len;
+  let x = "xref\n0 "+nObj+"\n0000000000 65535 f \n"; for (let i=1;i<nObj;i++) x += String(off[i]).padStart(10,"0")+" 00000 n \n";
+  add(x+"trailer\n<< /Size "+nObj+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF");
+  return new Blob(parts, {type:"application/pdf"});
+}
+function inkSvg(strokes, y0, h, hl){
+  const ps = strokes.filter(s=>!!s.h===hl && bdBox(s)[3]+s.w>=y0 && bdBox(s)[1]-s.w<=y0+h).map(s=>'<path d="'+bdPathD(s.p)+'" stroke="'+(INK_HEX[s.c]||INK_HEX.ink)+'" stroke-width="'+s.w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(hl?' stroke-opacity=".45"':'')+'/>').join("");
+  return ps ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 '+y0+' 1000 '+h+'" width="1000" height="'+h+'">'+ps+'</svg>' : null;
+}
+function svgImg(src){ return new Promise((res,rej)=>{ const im = new Image(); im.onload = ()=>res(im); im.onerror = rej; im.src = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(src); }); }
+/* html2canvas 1.4 no entiende color()/color-mix()/oklch(): se pasan a rgb en la copia que dibuja */
+function h2cColors(doc, root){
+  if (!root) return;
+  const cv = doc.createElement("canvas"); cv.width = cv.height = 1; const cx = cv.getContext("2d", {willReadFrequently:true});
+  const bad = v=>/color\(|color-mix|oklch|oklab|lab\(|lch\(/.test(v||"");
+  const rgb = v=>{ cx.clearRect(0,0,1,1); cx.fillStyle = "#000"; cx.fillStyle = v; cx.fillRect(0,0,1,1); const d = cx.getImageData(0,0,1,1).data; return "rgba("+d[0]+","+d[1]+","+d[2]+","+(d[3]/255).toFixed(3)+")"; };
+  const props = ["color","backgroundColor","borderTopColor","borderRightColor","borderBottomColor","borderLeftColor","outlineColor","textDecorationColor","columnRuleColor"];
+  [root, ...root.querySelectorAll("*")].forEach(n=>{ const cs = doc.defaultView.getComputedStyle(n);
+    props.forEach(p=>{ if (bad(cs[p])) n.style[p] = rgb(cs[p]); });
+    if (bad(cs.boxShadow)) n.style.boxShadow = "none";
+    if (bad(cs.backgroundImage)) n.style.backgroundImage = "none";
+    if (bad(cs.fill)) n.style.fill = rgb(cs.fill); if (bad(cs.stroke)) n.style.stroke = rgb(cs.stroke); });
+}
+async function bdCapture(out, prog){ // la página visible del board → páginas A4
+  const pg = $("#bdPage"), W = pg.clientWidth, H = pg.scrollHeight, S = Math.min(2, 1400/W), sliceH = Math.round(W*841.89/595.28);
+  let last = 0; // no exportar el espacio vacío del final
+  if (BD.page==="pz"){ const maxY = BD.strokes.reduce((m,s)=>Math.max(m, bdBox(s)[3]), 0)*BD.k; const im = pg.querySelector(".bd-imports"); last = Math.max(maxY + 40, im ? im.offsetTop + im.offsetHeight : 0, sliceH*.5); }
+  else { const c = $("#bdContent"); last = Math.max(c.offsetTop + c.offsetHeight + 24, BD.strokes.reduce((m,s)=>Math.max(m, bdBox(s)[3]), 0)*BD.k + 40); }
+  last = Math.min(H, last);
+  $("#bdScroll").scrollTop = 0; const R0 = pg.getBoundingClientRect(), ox = R0.left + scrollX, oy = R0.top + scrollY;
+  for (let y=0; y<last; y+=sliceH){
+    prog();
+    const cv = await html2canvas(pg, {x:ox-R0.left, y:oy-R0.top+y, width:W, height:sliceH, windowWidth:document.documentElement.clientWidth, scale:S, backgroundColor:"#ffffff", logging:false, useCORS:true,
+      onclone:(doc)=>{ doc.documentElement.setAttribute("data-theme","light"); ["bdInk","bdCur"].forEach(id=>{ const i = doc.getElementById(id); if (i) i.style.display = "none"; }); const b = doc.getElementById("board"); if (b) b.style.background = "#fff"; h2cColors(doc, doc.getElementById("bdPage")); }});
+    const ctx = cv.getContext("2d"), y0 = y/BD.k, h = sliceH/BD.k;
+    for (const hl of [true,false]){ const src = inkSvg(BD.strokes, y0, h, hl); if (!src) continue;
+      const im = await svgImg(src); ctx.save(); if (hl) ctx.globalCompositeOperation = "multiply"; ctx.drawImage(im, 0, 0, cv.width, cv.height); ctx.restore(); }
+    const blob = await new Promise(r=>cv.toBlob(r, "image/jpeg", .88));
+    out.push({jpg:new Uint8Array(await blob.arrayBuffer()), w:cv.width, h:cv.height});
+    cv.width = cv.height = 0;
+  }
+}
+async function bdExport(temas){
+  const keep = {t:BD.t, page:BD.page, scroll:$("#bdScroll").scrollTop}, pages = [];
+  const busy = el("div",{class:"bd-busy"},[el("div",{class:"spin"}), el("b",{text:"Preparando el PDF…"}), el("span",{text:""})]);
+  $("#board").append(busy); const info = busy.lastChild;
+  try{
+    await needH2C(); bdFlush();
+    const has = (t, pg)=>{ try{ return (JSON.parse(localStorage.getItem(LS+"-ink-"+t.n+"-"+pg)||"[]")||[]).length>0; }catch(e){ return false; } };
+    const todo = []; temas.forEach(t=>{ if (t.esquema) todo.push([t,"esq"]); if (temas.length===1 || has(t,"pz") || bgList(t.n).length) todo.push([t,"pz"]); });
+    let i = 0;
+    for (const [t, pg] of todo){ i++;
+      BD.t = t; BD.page = pg; $("#bdSub").textContent = "Tema "+t.n+" · "+t.titulo;
+      await bdPageRender(); await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))); bdSize();
+      await bdCapture(pages, ()=>{ info.textContent = "Tema "+t.n+" · "+(pg==="esq"?"esquema":"pizarra")+" · "+(i)+" de "+todo.length+" · página "+(pages.length+1); });
+    }
+  }catch(e){
+    console.error("export", e); busy.remove(); BD.t = keep.t; BD.page = keep.page; bdPageRender();
+    bdHint(e && e.message==="load" ? "Para exportar hace falta conexión la primera vez." : "No se pudo crear el PDF."); return;
+  }
+  busy.remove(); BD.t = keep.t; BD.page = keep.page; $("#bdSub").textContent = "Tema "+keep.t.n+" · "+keep.t.titulo; await bdPageRender(); $("#bdScroll").scrollTop = keep.scroll;
+  const name = (temas.length===1 ? "Tema "+temas[0].n+" - "+temas[0].titulo.replace(/[\\/:*?"<>|]/g,"").slice(0,60) : "Entrenador ATC - esquemas y pizarras")+".pdf";
+  const blob = pdfBuild(pages), file = new File([blob], name, {type:"application/pdf"});
+  openSheet("PDF listo", pages.length+(pages.length===1?" página":" páginas")+". Toca «Compartir» y elige GoodNotes (o «Guardar en Archivos»).", (sh, close)=>{
+    const share = el("button",{class:"btn primary big",onclick:async()=>{
+      if (navigator.canShare && navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file], title:name}); close(); return; }catch(e){ if (e && e.name==="AbortError") return; } }
+      const a = el("a",{href:URL.createObjectURL(blob), download:name}); document.body.append(a); a.click(); setTimeout(()=>a.remove(), 1000); close();
+    }},[tbIcon("share"), "Compartir"]);
+    sh.append(el("div",{class:"row"},[share]));
+  });
+}
+/* --- importar PDF o imagen a la pizarra --- */
+let PDFJS = null;
+function needPdfJs(){ return PDFJS || (PDFJS = loadJs("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js").then(()=>{ window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; }).catch(e=>{ PDFJS = null; throw e; })); }
+function bdImportPick(){
+  const inp = el("input",{type:"file",accept:"application/pdf,image/*",style:"display:none"});
+  inp.addEventListener("change", ()=>{ const f = inp.files && inp.files[0]; inp.remove(); if (f) bdImport(f); });
+  document.body.append(inp); inp.click();
+}
+function cvJpeg(cv){ return new Promise(r=>cv.toBlob(r, "image/jpeg", .85)); }
+async function bdImport(f){
+  const n = BD.t.n, busy = el("div",{class:"bd-busy"},[el("div",{class:"spin"}), el("b",{text:"Importando…"}), el("span",{text:f.name})]);
+  $("#board").append(busy);
+  const add = [];
+  try{
+    if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)){
+      await needPdfJs();
+      const doc = await window.pdfjsLib.getDocument({data: new Uint8Array(await f.arrayBuffer())}).promise, N = Math.min(doc.numPages, 60);
+      for (let i=1;i<=N;i++){ busy.lastChild.textContent = "Página "+i+" de "+N;
+        const pg = await doc.getPage(i), v0 = pg.getViewport({scale:1}), vp = pg.getViewport({scale: 1500/v0.width});
+        const cv = document.createElement("canvas"); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height);
+        await pg.render({canvasContext:ctx, viewport:vp}).promise;
+        add.push({b: await cvJpeg(cv), w:cv.width, h:cv.height}); cv.width = cv.height = 0; }
+      if (doc.numPages>60) bdHint("Solo se importan las 60 primeras páginas.");
+    } else {
+      const im = await createImageBitmap(f), sc = Math.min(1, 1600/im.width);
+      const cv = document.createElement("canvas"); cv.width = Math.round(im.width*sc); cv.height = Math.round(im.height*sc);
+      const ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,cv.width,cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
+      add.push({b: await cvJpeg(cv), w:cv.width, h:cv.height});
+    }
+    const list = bgList(n);
+    for (const a of add){ const id = "bg"+n+"-"+now().toString(36)+Math.random().toString(36).slice(2,6); await IDB.put(id, a.b); list.push({id, w:a.w, h:a.h}); }
+    localStorage.setItem(bgKey(n), JSON.stringify(list));
+  }catch(e){ busy.remove(); bdHint(e && e.message==="load" ? "Para importar un PDF hace falta conexión la primera vez." : "No se pudo importar ese archivo."); return; }
+  busy.remove(); bdFlush(); BD.page = "pz"; await bdPageRender();
+  bdHint(add.length===1 ? "Importado al principio de la pizarra" : add.length+" páginas importadas al principio de la pizarra");
+}
+function bdImportClear(){
+  const n = BD.t.n, list = bgList(n);
+  openSheet("Quitar lo importado", "Se quitan las "+list.length+" páginas importadas de la pizarra del tema "+n+". Lo que hayas escrito se queda donde está.", (sh, close)=>{
+    sh.append(el("div",{class:"row"},[el("button",{class:"btn primary",style:"background:var(--bad);border-color:var(--bad)",onclick:async()=>{ close(); for (const it of list){ try{ await IDB.del(it.id); }catch(e){} } localStorage.removeItem(bgKey(n)); if (BD.page==="pz") bdPageRender(); }},["Quitar"]), el("button",{class:"btn",onclick:()=>close()},["Cancelar"])]));
   });
 }
 (function bdInput(){
   const svg = $("#bdInk");
   const can = e => e.pointerType==="pen" || e.pointerType==="mouse" || (e.pointerType==="touch" && BD.finger);
-  let erasing = false, pid = null;
+  let erasing = false, pid = null, pre = null, ex = 0, ey = 0, moved = false;
   // iPad: con el Pencil no se desplaza la página; con el dedo sí (salvo que actives «dedo»)
   svg.addEventListener("touchstart", e=>{ const t = e.touches[0]; if (e.touches.length===1 && (t.touchType==="stylus" || BD.finger)) e.preventDefault(); }, {passive:false});
   svg.addEventListener("touchmove", e=>{ const t = e.touches[0]; if (e.touches.length===1 && (t.touchType==="stylus" || BD.finger) && (BD.cur || erasing)) e.preventDefault(); }, {passive:false});
+  // tocar con dos dedos = deshacer (como en GoodNotes)
+  const sc = $("#bdScroll"); let tap2 = null;
+  sc.addEventListener("touchstart", e=>{ if (e.touches.length===2){ const a = e.touches[0], b = e.touches[1]; tap2 = {t:now(), x:(a.clientX+b.clientX)/2, y:(a.clientY+b.clientY)/2, top:sc.scrollTop}; if (BD.cur){ BD.cur = null; if (BD.curEl) BD.curEl.remove(); pid = null; } } else if (e.touches.length>2) tap2 = null; }, {passive:true});
+  sc.addEventListener("touchmove", e=>{ if (tap2 && e.touches.length===2){ const a = e.touches[0], b = e.touches[1]; if (Math.hypot((a.clientX+b.clientX)/2-tap2.x, (a.clientY+b.clientY)/2-tap2.y) > 12) tap2 = null; } }, {passive:true});
+  sc.addEventListener("touchend", e=>{ if (tap2 && e.touches.length===0){ const ok = now()-tap2.t < 320 && Math.abs(sc.scrollTop-tap2.top) < 4; tap2 = null; if (ok && BD.hist.length){ bdUndo(); bdHint("Deshecho"); } } }, {passive:true});
   svg.addEventListener("pointerdown", e=>{
     if (!can(e) || (e.pointerType==="mouse" && e.button!==0) || pid!==null) return;
     e.preventDefault(); pid = e.pointerId;
+    if (BD.opts){ BD.opts = false; bdOpts(); }
     try{ svg.setPointerCapture(e.pointerId); }catch(_){}
     const [x,y] = bdPt(e);
     const eraser = BD.tool==="eraser" || e.button===5 || (e.buttons & 32);
-    if (eraser){ erasing = true; const k = bdHit(x,y); if (k>=0){ BD.redo = []; BD.strokes.splice(k,1); bdDraw(); bdSave(); bdTools(); } return; }
+    if (eraser){ erasing = true; pre = BD.strokes; ex = x; ey = y; moved = bdErase(x,y,x,y); bdCursor(x,y); return; }
     const hl = BD.tool==="hl";
-    BD.cur = {c: hl ? BD.hl : BD.col, w: +((hl ? 15 : 2.4)/BD.k).toFixed(2), h: hl ? 1 : 0, p:[x,y]};
+    BD.cur = {c: hl ? BD.hl : BD.col, w: +((hl ? 15 : PEN_W[BD.pw])/BD.k).toFixed(2), h: hl ? 1 : 0, p:[x,y]};
     BD.curEl = bdPathEl(BD.cur); svg.append(BD.curEl);
   });
   svg.addEventListener("pointermove", e=>{
     if (e.pointerId!==pid) return;
     const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
-    if (erasing){ for (const ev of evs.length?evs:[e]){ const [x,y] = bdPt(ev), k = bdHit(x,y); if (k>=0){ BD.redo = []; BD.strokes.splice(k,1); bdDraw(); bdSave(); bdTools(); } } return; }
+    if (erasing){ for (const ev of evs.length?evs:[e]){ const [x,y] = bdPt(ev); if (bdErase(ex,ey,x,y)) moved = true; ex = x; ey = y; } bdCursor(ex,ey); return; }
     if (!BD.cur) return;
     const p = BD.cur.p;
     for (const ev of evs.length?evs:[e]){ const [x,y] = bdPt(ev); const dx = x-p[p.length-2], dy = y-p[p.length-1]; if (dx*dx+dy*dy >= 0.8) p.push(x,y); }
     if (BD.cur.h && p.length >= 4){ // el subrayador se endereza si vas casi en horizontal
-      const dy = Math.abs(p[p.length-1]-p[1]), dx = Math.abs(p[p.length-2]-p[0]); if (dx > 40 && dy < dx*.08){ BD.cur.flat = p[1]; }
+      const dy = Math.abs(p[p.length-1]-p[1]), dx = Math.abs(p[p.length-2]-p[0]); if (dx > 40 && dy < dx*.08){ BD.cur.flat = p[1]; } else BD.cur.flat = null;
     }
     BD.curEl.setAttribute("d", bdPathD(BD.cur.flat!=null ? [p[0], BD.cur.flat, p[p.length-2], BD.cur.flat] : p));
   });
   function up(e){
     if (e.pointerId!==pid) return; pid = null;
-    if (erasing){ erasing = false; return; }
+    if (erasing){ erasing = false; bdCursor(null); if (moved){ bdPush(pre); bdSave(); bdTools(); } pre = null; moved = false; return; }
     if (!BD.cur) return;
     const s = BD.cur; BD.cur = null;
-    if (s.flat!=null){ s.p = [s.p[0], s.flat, s.p[s.p.length-2], s.flat]; delete s.flat; }
-    BD.strokes.push(s); BD.redo = []; bdSave(); bdTools();
+    if (s.flat!=null){ s.p = [s.p[0], s.flat, s.p[s.p.length-2], s.flat]; } delete s.flat;
+    bdPush(BD.strokes); BD.strokes = BD.strokes.concat([s]); bdSave(); bdTools();
     if (BD.page==="pz"){ const maxY = Math.max(...s.p.filter((_,j)=>j%2)); if (maxY*BD.k > $("#bdPage").scrollHeight - innerHeight*.6) bdSize(); }
   }
   svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
@@ -1611,8 +1866,9 @@ function bdClear(){
   addEventListener("resize", ()=>{ if (!$("#board").hidden) bdSize(); });
   addEventListener("keydown", e=>{
     if ($("#board").hidden || document.querySelector(".sheet-ov")) return;
-    if (e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); bdClose(); }
+    if (e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); if (BD.opts){ BD.opts = false; bdOpts(); } else bdClose(); }
     else if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="z"){ e.preventDefault(); e.stopPropagation(); e.shiftKey ? bdRedo() : bdUndo(); }
+    else if (!e.metaKey && !e.ctrlKey && !e.altKey){ const k = e.key.toLowerCase(); if (k==="e") bdSetTool(BD.tool==="eraser" ? BD.prev : "eraser"); else if (k==="p") bdSetTool("pen"); else if (k==="h") bdSetTool("hl"); }
   }, true);
   window.addEventListener("pagehide", bdFlush);
 })();
