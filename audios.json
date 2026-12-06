@@ -196,15 +196,17 @@
   {
    "parte": 1,
    "titulo": "ENAIRE, su estrategia, el Cielo Único y la formación",
-   "src": "audios/tema07/Tema07_Parte1.mp3?v=86d9e139",
-   "seg": 771
+   "src": "audios/tema07/Tema07_Parte1.mp3?v=ad03c600",
+   "seg": 771,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema07/Tema07_Repaso.mp3?v=1540b0ab",
-   "seg": 361
+   "src": "audios/tema07/Tema07_Repaso.mp3?v=6462444d",
+   "seg": 361,
+   "esq": true
   }
  ],
  "8": [
