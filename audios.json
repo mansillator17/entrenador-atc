@@ -117,21 +117,24 @@
   {
    "parte": 1,
    "titulo": "La Tierra, la navegación básica y las proyecciones",
-   "src": "audios/tema04/Tema04_Parte1.mp3?v=4bfdaa36",
-   "seg": 702
+   "src": "audios/tema04/Tema04_Parte1.mp3?v=8156d3c4",
+   "seg": 702,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Las cartas aeronáuticas",
-   "src": "audios/tema04/Tema04_Parte2.mp3?v=8236a73d",
-   "seg": 715
+   "src": "audios/tema04/Tema04_Parte2.mp3?v=034df89a",
+   "seg": 715,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema04/Tema04_Repaso.mp3?v=f7667570",
-   "seg": 406
+   "src": "audios/tema04/Tema04_Repaso.mp3?v=050a3aaf",
+   "seg": 406,
+   "esq": true
   }
  ],
  "5": [
