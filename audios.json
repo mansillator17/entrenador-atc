@@ -79,33 +79,38 @@
   {
    "parte": 1,
    "titulo": "El servicio meteorológico y las propiedades del aire",
-   "src": "audios/tema03/Tema03_Parte1.mp3?v=1b962f60",
-   "seg": 595
+   "src": "audios/tema03/Tema03_Parte1.mp3?v=f591557a",
+   "seg": 595,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Capas, estabilidad, atmósfera estándar y altimetría",
-   "src": "audios/tema03/Tema03_Parte2.mp3?v=6c11ff11",
-   "seg": 496
+   "src": "audios/tema03/Tema03_Parte2.mp3?v=3dd745b2",
+   "seg": 496,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Vientos, presiones, frentes, nubes y visibilidad",
-   "src": "audios/tema03/Tema03_Parte3.mp3?v=82f7564f",
-   "seg": 641
+   "src": "audios/tema03/Tema03_Parte3.mp3?v=4946aa7b",
+   "seg": 641,
+   "esq": true
   },
   {
    "parte": 4,
    "titulo": "Fenómenos peligrosos para el vuelo y test",
-   "src": "audios/tema03/Tema03_Parte4.mp3?v=28a05f1b",
-   "seg": 813
+   "src": "audios/tema03/Tema03_Parte4.mp3?v=eb997af4",
+   "seg": 813,
+   "esq": true
   },
   {
    "parte": 5,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema03/Tema03_Repaso.mp3?v=e745c7e7",
-   "seg": 459
+   "src": "audios/tema03/Tema03_Repaso.mp3?v=6432164f",
+   "seg": 459,
+   "esq": true
   }
  ],
  "4": [
