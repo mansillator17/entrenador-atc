@@ -172,21 +172,24 @@
   {
    "parte": 1,
    "titulo": "El plan de vuelo y sus mensajes",
-   "src": "audios/tema06/Tema06_Parte1.mp3?v=fc5267c7",
-   "seg": 539
+   "src": "audios/tema06/Tema06_Parte1.mp3?v=1631c551",
+   "seg": 539,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Gestión de capacidad y afluencia, y uso flexible del espacio aéreo",
-   "src": "audios/tema06/Tema06_Parte2.mp3?v=b0056021",
-   "seg": 834
+   "src": "audios/tema06/Tema06_Parte2.mp3?v=69b4064d",
+   "seg": 834,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema06/Tema06_Repaso.mp3?v=36320f51",
-   "seg": 394
+   "src": "audios/tema06/Tema06_Repaso.mp3?v=451de2cb",
+   "seg": 394,
+   "esq": true
   }
  ],
  "7": [
