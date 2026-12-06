@@ -347,7 +347,7 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 #board .bd-busy span{color:var(--muted);font-size:.85rem}
 #board .bd-busy .spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:bdspin .8s linear infinite}
 @keyframes bdspin{to{transform:rotate(360deg)}}
-.paper-seg{display:flex;width:100%}.paper-seg button{flex:1}
+.pen-line{margin:2px 0 0;font-size:.95rem}.paper-seg{display:flex;width:100%}.paper-seg button{flex:1}
 .sheet .btn.big svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:8px;vertical-align:-4px}
 @media (max-width:420px){#board .tb.col-green{display:none}}
 #board .bd-tools{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:4px;padding:6px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px rgba(16,24,40,.18);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
@@ -909,15 +909,16 @@ body.trip-open{overflow:hidden}
     <div id="simMenu" style="display:flex;flex-direction:column;gap:16px">
       <div class="panel">
         <h2>Simulacro de la Fase 1</h2>
-        <p class="muted">Tres bloques seguidos, cada uno con su tiempo, como el examen. Sin corrección hasta el final del bloque. Puedes dejar preguntas en blanco: los errores restan 1/3.</p>
+        <p class="muted">Tres bloques seguidos, cada uno con su tiempo, como el examen. Sin corrección hasta el final del bloque. Puedes dejar preguntas en blanco: cada error resta 0,33.</p>
         <table class="hist">
           <tr><th>Bloque</th><th style="text-align:right">Preguntas</th><th style="text-align:right">Tiempo</th></tr>
           <tr><td>1. Conocimientos (5 de cada tema)</td><td class="n">50</td><td class="n">60 min</td></tr>
-          <tr><td>2. Inglés (C1 general y aeronáutico)</td><td class="n">20</td><td class="n">20 min</td></tr>
-          <tr><td>3. Aptitudes (cálculo, orientación, memoria)</td><td class="n">24</td><td class="n">12 min</td></tr>
+          <tr><td>2. Inglés (C1 general y aeronáutico)</td><td class="n">20</td><td class="n">30 min</td></tr>
+          <tr><td>3. Aptitudes (figuras, memoria, cálculo, orientación…)</td><td class="n">120</td><td class="n">75 min</td></tr>
+          <tr><td class="muted">4. Personalidad (no se entrena aquí)</td><td class="n muted">—</td><td class="n muted">60 min</td></tr>
         </table>
-        <div class="row"><button class="btn primary big" id="simStart">Empezar simulacro (≈ 95 min)</button><span class="muted" id="simMsg"></span></div>
-        <p class="note">Tiempos y reparto orientativos: ENAIRE no publica la duración de cada prueba hasta la citación. Cuando salga, lo ajusto. El test de personalidad no se entrena. Recomendado: los domingos, a la misma hora que será el examen.</p>
+        <div class="row"><button class="btn primary big" id="simStart">Empezar simulacro (≈ 2 h 45 min)</button><span class="muted" id="simMsg"></span></div>
+        <p class="note">Tiempos de la convocatoria de 2026: conocimientos 60 min, inglés 30, aptitudes 75 y personalidad 60. El reparto de preguntas es orientativo. Cada error resta 0,33. Recomendado: los domingos, a la misma hora que será el examen.</p>
       </div>
       <div class="panel"><h2>Tu evolución</h2><div id="simHist" style="display:flex;flex-direction:column;gap:12px"></div></div>
     </div>
@@ -966,9 +967,10 @@ body.trip-open{overflow:hidden}
   <section class="view" id="v-psico" hidden>
     <div class="panel" id="psicoMenu">
       <h2>Psicotécnicos</h2>
-      <p class="muted">Ejercicios generados al azar, sin fin. Práctica en bloques de 10 con tiempo por ítem; simulacro de 24 ítems mezclados en 12 minutos.</p>
+      <p class="muted">Ejercicios generados al azar, sin fin. Práctica en bloques de 10 con tiempo por ítem; simulacro corto de 24 ítems en 12 minutos y simulacro de aptitudes de 75 minutos como el examen.</p>
       <div class="grid" id="psicoKinds"></div>
-      <div class="row"><button class="btn primary" id="startSim">Simulacro mixto (12 min)</button></div>
+      <div class="row"><button class="btn primary" id="startSim">Simulacro mixto (12 min)</button><button class="btn" id="startApt75">Simulacro de aptitudes (75 min)</button></div>
+      <p class="note">El de 75 min es como la prueba de aptitudes de 2026: 120 ítems de todos los tipos mezclados con un único reloj, sin corrección hasta el final, y cada error resta 0,33. Puedes dejar en blanco.</p>
       <p class="note">Cálculo y orientación aplicados al control. Para multitarea, atención, memoria de trabajo y razonamiento (lo que mide la fase 2 tipo FEAST), ve a la pestaña <b>Fase 2</b>.</p>
     </div>
     <div id="psicoRun"></div>
@@ -2342,7 +2344,8 @@ function runBlock(host, menu, opts){
     const extra = opts.onDone ? opts.onDone(score, opts.count, aborted, {wrong, blank}) : "";
     const p = el("div",{class:"panel"},[
       el("h2",{text:opts.title+": "+score+" / "+total+" ("+pct+" %)"}),
-      el("p",{class:"muted",text:"Tiempo: "+Math.round((now()-t0)/1000)+" s."+(opts.totalTime?" Los ítems sin responder cuentan como fallo.":"")})
+      el("p",{class:"muted",text:"Tiempo: "+Math.round((now()-t0)/1000)+" s."+(opts.totalTime?" Los ítems sin responder cuentan como fallo.":"")}),
+      total ? el("p",{class:"pen-line"},[el("b",{text:"Nota con penalización: "+Math.max(0, score - wrong/3).toFixed(2).replace(".",",")+" / "+total}), el("span",{class:"muted",text:"  ·  "+score+" aciertos, "+wrong+(wrong===1?" error":" errores")+" (−0,33 cada uno), "+(total-score-wrong)+" en blanco. "+Math.round(100*Math.max(0, score - wrong/3)/total)+" % neto."})]) : null
     ]);
     if (extra) p.append(el("div",{class:"feedback "+(extra.ok?"ok":"bad"),text:extra.text}));
     if (misses.length){
@@ -2558,6 +2561,10 @@ PSICO_KINDS.forEach(([k,name,sub,secs])=>{
   const gen = k==="memmix" ? (i=>{ const kk = MEM_K[i % MEM_K.length]; return Object.assign({kind:kk},G[kk]()); }) : (()=>Object.assign({kind:k},G[k]()));
   $("#psicoKinds").append(el("button",{class:"btn",style:"text-align:left",onclick:()=>runBlock($("#psicoRun"),$("#psicoMenu"),{kind:k,title:name,count:k==="memmix"?12:10,perItem:secs,gen})},
     [el("div",{style:"font-weight:600",text:name}), el("div",{class:"muted",style:"font-weight:400;font-size:.82rem",text:sub+" · "+secs+" s/ítem"})]));
+});
+$("#startApt75").addEventListener("click", ()=>{
+  const kinds = Object.keys(G), plan = Array.from({length:120},(_,i)=>kinds[i % kinds.length]); shuffle(plan);
+  runBlock($("#psicoRun"),$("#psicoMenu"),{kind:"apt75",title:"Simulacro de aptitudes · 75 min",count:120,totalTime:75*60,exam:true,allowSkip:true,showMisses:40,gen:i=>Object.assign({kind:plan[i]},G[plan[i]]())});
 });
 $("#startSim").addEventListener("click", ()=>{
   const kinds = Object.keys(G); const plan = shuffle(kinds.concat(kinds).concat(kinds)).slice(0,24);
@@ -4222,7 +4229,7 @@ function renderDebiles(){
 }
 
 /* --- psicotécnicos: evolución semana a semana --- */
-const PSICO_K = ["sim","matriz","seriefig","distinta","memmix","memgrid","memcs","meminst","memserie","memfig","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
+const PSICO_K = ["apt75","sim","matriz","seriefig","distinta","memmix","memgrid","memcs","meminst","memserie","memfig","velocidad","ascenso","rumbo","reloj","convergencia","aritmetica","comparar","memoria"];
 function weekStart(t){ const d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate()-((d.getDay()+6)%7)); return +d; }
 function renderPsicoWeek(){
   let box = $("#psicoWeek");
@@ -4422,8 +4429,8 @@ function startMixto(host, menu, onBack, n){
 }
 
 /* --- simulacro completo de la Fase 1 --- */
-const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:20*60}, ap:{n:24, secs:12*60}};
-Object.assign(KIND_NAMES, {memmix:"Memoria · test mixto", memgrid:"Memoria de posiciones", memcs:"Memoria de indicativos", meminst:"Memoria de autorizaciones", memserie:"Memoria de secuencias", memfig:"Memoria de figuras", enc1_mix:"Inglés C1 · tipo examen", enc1_gram:"Inglés C1 · gramática y errores", enc1_voc:"Inglés C1 · vocabulario", enc1_txt:"Inglés C1 · textos", engap:"Gramática con huecos", matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
+const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:30*60}, ap:{n:120, secs:75*60}};
+Object.assign(KIND_NAMES, {memmix:"Memoria · test mixto", memgrid:"Memoria de posiciones", memcs:"Memoria de indicativos", meminst:"Memoria de autorizaciones", memserie:"Memoria de secuencias", memfig:"Memoria de figuras", enc1_mix:"Inglés C1 · tipo examen", enc1_gram:"Inglés C1 · gramática y errores", enc1_voc:"Inglés C1 · vocabulario", enc1_txt:"Inglés C1 · textos", engap:"Gramática con huecos", matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin", apt75:"Simulacro de aptitudes 75 min"});
 function net(p){ return p ? Math.max(0, p.s - p.w/3) : 0; }
 function simItemsTemario(){
   // 5 preguntas de cada uno de los 10 temas, como un examen que cubre todo el temario
@@ -4458,8 +4465,8 @@ function startSimF1(){
     host.textContent = ""; menu.hidden = false; renderSim(true);
   };
   const b3 = ()=>blk("ap","f1_aptitudes","Bloque 3 · Aptitudes", Array.from({length:SIMF1.ap.n},()=>{ const k = pick(Object.keys(G)); return Object.assign({kind:k}, G[k]()); }), SIMF1.ap.secs, "Ver resultado del simulacro", finish);
-  const b2 = ()=>blk("en","f1_ingles","Bloque 2 · Inglés", simItemsIngles(), SIMF1.en.secs, "Empezar bloque 3: Aptitudes (12 min)", b3);
-  blk("t","f1_temario","Bloque 1 · Conocimientos", simItemsTemario(), SIMF1.t.secs, "Empezar bloque 2: Inglés (20 min)", b2);
+  const b2 = ()=>blk("en","f1_ingles","Bloque 2 · Inglés", simItemsIngles(), SIMF1.en.secs, "Empezar bloque 3: Aptitudes (75 min)", b3);
+  blk("t","f1_temario","Bloque 1 · Conocimientos", simItemsTemario(), SIMF1.t.secs, "Empezar bloque 2: Inglés (30 min)", b2);
 }
 function pctOf(p){ return p && p.n ? Math.round(100*net(p)/p.n) : null; }
 function renderSim(justDone){
