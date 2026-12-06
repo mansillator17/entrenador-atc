@@ -141,27 +141,31 @@
   {
    "parte": 1,
    "titulo": "Conceptos, técnicas de navegación y PBN",
-   "src": "audios/tema05/Tema05_Parte1.mp3?v=8f12ce16",
-   "seg": 520
+   "src": "audios/tema05/Tema05_Parte1.mp3?v=afc9366f",
+   "seg": 520,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Radioayudas y ayudas visuales",
-   "src": "audios/tema05/Tema05_Parte2.mp3?v=2c65e224",
-   "seg": 596
+   "src": "audios/tema05/Tema05_Parte2.mp3?v=340862a9",
+   "seg": 596,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Satélites, sistemas autónomos y vigilancia",
-   "src": "audios/tema05/Tema05_Parte3.mp3?v=6023c954",
-   "seg": 820
+   "src": "audios/tema05/Tema05_Parte3.mp3?v=e089597e",
+   "seg": 820,
+   "esq": true
   },
   {
    "parte": 4,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema05/Tema05_Repaso.mp3?v=27fd7c58",
-   "seg": 422
+   "src": "audios/tema05/Tema05_Repaso.mp3?v=85414718",
+   "seg": 422,
+   "esq": true
   }
  ],
  "6": [
