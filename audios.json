@@ -244,21 +244,24 @@
   {
    "parte": 1,
    "titulo": "Principios, velocidades, fuerzas y pérdida",
-   "src": "audios/tema09/Tema09_Parte1.mp3?v=f4411673",
-   "seg": 504
+   "src": "audios/tema09/Tema09_Parte1.mp3?v=4d99b77e",
+   "seg": 504,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "El ala, ejes, mandos y actuaciones en despegue y aterrizaje",
-   "src": "audios/tema09/Tema09_Parte2.mp3?v=d8b00dad",
-   "seg": 710
+   "src": "audios/tema09/Tema09_Parte2.mp3?v=82cefc1d",
+   "seg": 710,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema09/Tema09_Repaso.mp3?v=b5df0346",
-   "seg": 370
+   "src": "audios/tema09/Tema09_Repaso.mp3?v=9fa76af1",
+   "seg": 370,
+   "esq": true
   }
  ],
  "10": [
