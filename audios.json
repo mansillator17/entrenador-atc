@@ -268,21 +268,24 @@
   {
    "parte": 1,
    "titulo": "Normativa, el sistema UAS y las categorías de operación",
-   "src": "audios/tema10/Tema10_Parte1.mp3?v=824f9f75",
-   "seg": 497
+   "src": "audios/tema10/Tema10_Parte1.mp3?v=e995d4e0",
+   "seg": 497,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Zonas geográficas, U-space y movilidad aérea",
-   "src": "audios/tema10/Tema10_Parte2.mp3?v=ef8f35c4",
-   "seg": 780
+   "src": "audios/tema10/Tema10_Parte2.mp3?v=7436261a",
+   "seg": 780,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema10/Tema10_Repaso.mp3?v=a211e6c6",
-   "seg": 404
+   "src": "audios/tema10/Tema10_Repaso.mp3?v=a4a15d40",
+   "seg": 404,
+   "esq": true
   }
  ],
  "en": [
