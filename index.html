@@ -483,7 +483,7 @@ body.trip-open{overflow:hidden}
 #trip .trip-act button:disabled{opacity:1;cursor:default}
 #trip .trip-act button.opt:disabled:not(.ok):not(.bad){opacity:.5}
 #trip .strip .q{font-size:1.15rem}
-#v-ingles:has(#enRun .panel) #enAudio,#v-ingles:has(#enRun .panel) #enC1,#v-ingles:has(#enRun .panel) #enLoop{display:none}
+#v-ingles:has(#enRun .panel) #enAudio,#v-ingles:has(#enRun .panel) #enC1,#v-ingles:has(#enRun .panel) #enGap,#v-ingles:has(#enRun .panel) #enLoop{display:none}
 @media (max-width:520px){.grades{grid-template-columns:repeat(2,1fr)}.fps{font-size:.85rem}.hero h2{font-size:1.25rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
@@ -972,6 +972,7 @@ body.trip-open{overflow:hidden}
 
   <!-- INGLÉS -->
   <section class="view" id="v-ingles" hidden>
+    <div class="panel" id="enGap"></div>
     <div class="panel" id="enC1"></div>
     <div class="panel" id="enLoop"></div>
     <div class="panel" id="enMenu">
@@ -3590,11 +3591,11 @@ const QINDEX = {};                 // id -> {label, q:{q,o,e}, n}
 function indexQuestions(){
   TEMAS.forEach(t=>(t.preguntas||[]).forEach(q=>{ QINDEX["q"+t.n+"-"+hsh(q.q)] = {label:"Tema "+t.n+" · "+t.titulo, q, n:t.n}; }));
   const cnt = {}; ENQ.forEach(q=>{ cnt[q.q] = (cnt[q.q]||0)+1; });
-  ENQ.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); QINDEX[q.id] = {label:"Inglés · "+(q.t||"Gramática y vocabulario"), q, n:0}; });
+  ENQ.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); QINDEX[q.id] = {label:"Inglés · "+(q.g ? "Huecos · "+q.g : q.t||"Gramática y vocabulario"), q, n:0}; });
 }
 async function loadIngles(){
   try{ const r = await fetch("ingles.json"); ENQ = r.ok ? ((await r.json()).preguntas||[]) : []; }catch(e){ ENQ = []; }
-  indexQuestions(); renderTrayecto(); renderSim(); renderEnC1();
+  indexQuestions(); renderTrayecto(); renderSim(); renderEnC1(); renderEnGap();
 }
 function qItem(id){
   const x = QINDEX[id]; if (!x) return null;
@@ -3837,7 +3838,7 @@ function enMore(queue, k){
 /* --- Inglés C1 tipo ENAIRE: tests con el banco difícil, tiempo por pregunta según la longitud --- */
 const EN_GROUPS = [
   ["mix","Test C1 tipo examen","20 preguntas de todo, sobre todo de las difíciles",20,()=>true],
-  ["gram","Gramática C1 y detecta el error","inversiones, condicionales mixtos, subjuntivo, estilo indirecto",15,q=>["Gramática C1","Detecta el error","Frases"].includes(q.t)],
+  ["gram","Gramática C1 y detecta el error","inversiones, condicionales mixtos, subjuntivo, estilo indirecto",15,q=>["Gramática C1","Detecta el error","Frases","Gramática · huecos"].includes(q.t)],
   ["voc","Vocabulario C1 y falsos amigos","colocaciones, phrasal verbs, actually / currently…",15,q=>["Vocabulario C1","Falsos amigos"].includes(q.t) || (!q.t && /closest|means|word/i.test(q.q))],
   ["txt","Textos: huecos y comprensión","párrafos completos, con más tiempo",12,q=>["Texto con huecos","Comprensión"].includes(q.t)]
 ];
@@ -3868,6 +3869,38 @@ function enC1Sheet(){
     EN_GROUPS.forEach(g=>{ const n = ENQ.filter(g[4]).length;
       sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startEnC1(g); }},[
         el("span",{class:"tx"},[el("b",{text:g[1]+" · "+Math.min(g[3],n)}), el("span",{text:g[2]})]), el("span",{class:"chip",text:n+""})])); });
+  });
+}
+/* --- Gramática con huecos: sección propia, por bloques gramaticales (q.g) --- */
+const GAP_T = "Gramática · huecos";
+function gapQs(){ return ENQ.filter(q=>q.t===GAP_T); }
+function startEnGap(name, f, N){
+  const ids = shuffle(enC1Pick(q=>q.t===GAP_T && f(q), N));
+  if (!ids.length) return;
+  runBlock($("#enRun"), $("#enMenu"), {kind:"engap", title:"Huecos · "+name, count:ids.length, perItem:45, showMisses:25,
+    gen:i=>qItem(ids[i]), onBack:renderEnGap});
+  window.scrollTo(0,0);
+}
+function renderEnGap(){
+  const box = $("#enGap"); if (!box) return; box.textContent = "";
+  const all = gapQs(), ids = all.map(q=>q.id), pend = ids.filter(isTrap).length, seen = ids.filter(id=>SEEN[id]).length;
+  box.append(el("h2",{text:"Gramática con huecos"}),
+    el("p",{class:"muted",text:"Rellena los huecos de frases de nivel C1, muchas con dos huecos a la vez: tiempos verbales, condicionales, inversión, gerundio o infinitivo, preposiciones y phrasal verbs, estilo indirecto, pasiva, modales… Después de cada respuesta te explica la regla en español."}),
+    all.length ? el("div",{class:"row",style:"gap:6px;flex-wrap:wrap"},[el("span",{class:"chip",text:all.length+" preguntas"}), el("span",{class:"chip",text:seen+" vistas"}), el("span",{class:"chip",style:pend?"color:var(--bad);border-color:var(--bad)":"",text:pend+" fallos por dominar"})]) : el("p",{class:"muted",text:"Cargando preguntas…"}),
+    el("div",{class:"row"},[el("button",{class:"btn primary big",disabled:!all.length,onclick:()=>enGapSheet()},["Practicar gramática"])]));
+}
+function enGapSheet(){
+  const all = gapQs(), groups = [...new Set(all.map(q=>q.g))];
+  openSheet("Gramática con huecos", "45 s por pregunta. Salen antes las que fallaste y las que no has visto.", (sh, close)=>{
+    sh.append(el("h3",{class:"sh-lbl",text:"Todo mezclado · ¿cuántas preguntas?"}),
+      sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Tipo examen"],[40,"preguntas","A fondo"]], 20, k=>{ close(); startEnGap("todo mezclado", ()=>true, k); }));
+    const fl = all.filter(q=>isTrap(q.id));
+    if (fl.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startEnGap("mis fallos", q=>isTrap(q.id), 30); }},[
+      el("span",{class:"tx"},[el("b",{text:"Repasar mis fallos de gramática"}), el("span",{text:"Salen hasta que las aciertas dos veces seguidas."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:String(fl.length)})]));
+    sh.append(el("h3",{class:"sh-lbl",text:"Por tema gramatical · 15 preguntas"}));
+    groups.forEach(g=>{ const n = all.filter(q=>q.g===g).length;
+      sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startEnGap(g.toLowerCase(), q=>q.g===g, 15); }},[
+        el("span",{class:"tx"},[el("b",{text:g})]), el("span",{class:"chip",text:String(n)})])); });
   });
 }
 function renderEnLoop(){
@@ -4134,7 +4167,7 @@ function startMixto(host, menu, onBack, n){
 
 /* --- simulacro completo de la Fase 1 --- */
 const SIMF1 = {t:{n:50, secs:60*60}, en:{n:20, secs:20*60}, ap:{n:24, secs:12*60}};
-Object.assign(KIND_NAMES, {memmix:"Memoria · test mixto", memgrid:"Memoria de posiciones", memcs:"Memoria de indicativos", meminst:"Memoria de autorizaciones", memserie:"Memoria de secuencias", memfig:"Memoria de figuras", enc1_mix:"Inglés C1 · tipo examen", enc1_gram:"Inglés C1 · gramática y errores", enc1_voc:"Inglés C1 · vocabulario", enc1_txt:"Inglés C1 · textos", matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
+Object.assign(KIND_NAMES, {memmix:"Memoria · test mixto", memgrid:"Memoria de posiciones", memcs:"Memoria de indicativos", meminst:"Memoria de autorizaciones", memserie:"Memoria de secuencias", memfig:"Memoria de figuras", enc1_mix:"Inglés C1 · tipo examen", enc1_gram:"Inglés C1 · gramática y errores", enc1_voc:"Inglés C1 · vocabulario", enc1_txt:"Inglés C1 · textos", engap:"Gramática con huecos", matriz:"Matrices de figuras", seriefig:"Series de figuras", distinta:"La figura distinta", simf1:"Simulacro Fase 1", f1_temario:"Simulacro F1 · Temario", f1_ingles:"Simulacro F1 · Inglés", f1_aptitudes:"Simulacro F1 · Aptitudes", trayecto:"Trayecto", trampas:"Preguntas trampa", mixto:"Test mixto", ingles_sinfin:"Inglés sin fin"});
 function net(p){ return p ? Math.max(0, p.s - p.w/3) : 0; }
 function simItemsTemario(){
   // 5 preguntas de cada uno de los 10 temas, como un examen que cubre todo el temario
