@@ -48,27 +48,31 @@
   {
    "parte": 1,
    "titulo": "La red AFTN y los indicadores de lugar OACI",
-   "src": "audios/tema02/Tema02_Parte1.mp3?v=779e9c82",
-   "seg": 957
+   "src": "audios/tema02/Tema02_Parte1.mp3?v=a799a09f",
+   "seg": 957,
+   "esq": true
   },
   {
    "parte": 2,
    "titulo": "Compañías, matrículas, códigos IATA y la aeronave por fuera",
-   "src": "audios/tema02/Tema02_Parte2.mp3?v=ded7c8ff",
-   "seg": 855
+   "src": "audios/tema02/Tema02_Parte2.mp3?v=99fc1423",
+   "seg": 855,
+   "esq": true
   },
   {
    "parte": 3,
    "titulo": "Tipos de aeronave, estela turbulenta y test",
-   "src": "audios/tema02/Tema02_Parte3.mp3?v=e787ead7",
-   "seg": 814
+   "src": "audios/tema02/Tema02_Parte3.mp3?v=d62aec5e",
+   "seg": 814,
+   "esq": true
   },
   {
    "parte": 4,
    "titulo": "Repaso rápido: lo esencial",
    "repaso": true,
-   "src": "audios/tema02/Tema02_Repaso.mp3?v=8e7c1d25",
-   "seg": 410
+   "src": "audios/tema02/Tema02_Repaso.mp3?v=0a7ede46",
+   "seg": 410,
+   "esq": true
   }
  ],
  "3": [
