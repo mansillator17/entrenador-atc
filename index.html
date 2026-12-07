@@ -4450,7 +4450,7 @@ let EXR = [];
 function exrQid(ex, p){ return ex.tipo==="teoria" ? "q"+p.n+"-"+hsh(p.q) : (ENQ.find(q=>q.q===p.q && q.o[0]===p.o[p.r])||{}).id; }
 function exrMergeTemas(){
   EXR.filter(ex=>ex.tipo==="teoria").forEach(ex=>ex.preguntas.forEach(p=>{
-    const t = TEMAS.find(x=>x.n===p.n); if (!t) return;
+    const t = TEMAS.find(x=>x.n===p.n); if (!t || p.fuera) return;
     t.preguntas = t.preguntas || [];
     if (t.preguntas.some(q=>q.q===p.q)) return;
     t.preguntas.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, src:"examen", ex:ex.id});
@@ -4477,9 +4477,9 @@ function renderExr(){
     box.append(el("h3",{text:h, style:"margin-top:8px"}));
     const list = el("div",{class:"list"});
     EXR.filter(ex=>ex.tipo===tipo).forEach(ex=>{
-      const b = exrBest(ex);
+      const b = exrBest(ex), nav = ex.preguntas.filter(p=>p.aviso).length;
       list.append(el("button",{class:"item",onclick:()=>startExr(ex)},[el("span",{class:"ico"},[icon(tipo==="teoria"?"book":"globe")]),
-        el("span",{class:"tx"},[el("b",{text:(t=>t.charAt(0).toUpperCase()+t.slice(1))(ex.titulo.split(" · ").pop())}), el("span",{text:ex.conv+" · "+(b ? "mejor "+b.best+" % neto · "+b.n+(b.n===1?" intento":" intentos") : "sin hacer")})]),
+        el("span",{class:"tx"},[el("b",{text:(t=>t.charAt(0).toUpperCase()+t.slice(1))(ex.titulo.split(" · ").pop())}), el("span",{text:ex.conv+" · "+(b ? "mejor "+b.best+" % neto · "+b.n+(b.n===1?" intento":" intentos") : "sin hacer")+(nav ? " · ⚠ "+nav+(nav===1?" pregunta desfasada":" preguntas desfasadas") : "")})]),
         b ? el("span",{class:"chip",text:b.last+" %"}) : null]));
     });
     box.append(list);
@@ -4493,10 +4493,10 @@ function renderExr(){
   tb.append(el("tr",{},[el("th",{text:"Tema"}),el("th",{text:"Preguntas",style:"text-align:right"}),el("th",{text:"Por examen",style:"text-align:right"})]));
   Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]).forEach(n=>{ const t = TEMAS.find(x=>x.n===n);
     tb.append(el("tr",{},[el("td",{text:n+". "+(t?t.titulo:"")}), el("td",{class:"n",text:cnt[n]}), el("td",{class:"n",text:(cnt[n]/nEx).toFixed(1).replace(".",",")})])); });
-  st.append(el("div",{class:"scroll"},[tb]), el("p",{class:"note",text:"Las preguntas de estos exámenes también están en el banco de cada tema y en Inglés, así que salen en tus tests y, si las fallas, en tus preguntas trampa."}));
+  st.append(el("div",{class:"scroll"},[tb]), el("p",{class:"note",text:"Las preguntas de estos exámenes también están en el banco de cada tema y en Inglés, así que salen en tus tests y, si las fallas, en tus preguntas trampa. Las que no cuadran con el temario de 2026 llevan un aviso ⚠ con la respuesta según el temario actual, y las desfasadas no entran en los tests por tema."}));
 }
 function startExr(ex){
-  const items = ex.preguntas.map((p,i)=>({qid:exrQid(ex,p), label:p.res ? "Pregunta de reserva (no puntúa)" : ex.titulo, prompt:p.q, options:p.o.slice(), answer:p.r, explain:p.e, reserve:!!p.res}));
+  const items = ex.preguntas.map((p,i)=>({qid:exrQid(ex,p), label:p.res ? "Pregunta de reserva (no puntúa)" : ex.titulo, prompt:p.q, options:p.o.slice(), answer:p.r, explain:(p.aviso ? "⚠ "+p.aviso+"\n" : "")+p.e, reserve:!!p.res}));
   const scored = items.filter(q=>!q.reserve).length;
   runBlock($("#exrRun"), $("#exrMenu"), {kind:"exr_"+ex.id, title:ex.titulo, count:items.length, scored, totalTime:ex.min*60, exam:true, allowSkip:true, showMisses:items.length, gen:i=>items[i], onBack:renderExr,
     onDone:(s, n, aborted, x)=>{
