@@ -16,7 +16,7 @@
 (function(){
   var KEYK = "atc-movil-key", AUDIO = "atc-audio-v2", CR = null, KEY = null;
   var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
-  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema(\d+|en)\.json$|\/ingles\.json$|\.mp3$/).test(p.pathname); };
+  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema(\d+|en)\.json$|\/ingles\.json$|\/examenes\.json$|\.mp3$/).test(p.pathname); };
   var meta = fetch("crypt.json").then(function(r){ return r.json(); }).then(function(j){ CR = j; return j; });
   async function getKey(){
     if (KEY) return KEY;
@@ -827,6 +827,7 @@ body.trip-open{overflow:hidden}
     <div class="tiles">
       <button class="tile featured" data-go="trayecto" data-icon="train"><b>Trayecto</b><span>Sesiones de 5–15 min a una mano y tus preguntas trampa.</span></button>
       <button class="tile" data-go="debiles" data-icon="alert"><b>Puntos débiles</b><span>Lo que más fallas, por tema y por tipo de ejercicio.</span></button>
+      <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, con explicación.</span></button>
       <button class="tile" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1</b><span>Temario, inglés y aptitudes con tiempo real.</span></button>
       <button class="tile" data-go="psico" data-icon="calc"><b>Psicotécnicos</b><span>Cálculo, rumbos, memoria y conflictos.</span></button>
       <button class="tile" data-go="fase2" data-icon="target"><b>Fase 2</b><span>Multitarea, atención y razonamiento tipo FEAST.</span></button>
@@ -923,6 +924,18 @@ body.trip-open{overflow:hidden}
       <div class="panel"><h2>Tu evolución</h2><div id="simHist" style="display:flex;flex-direction:column;gap:12px"></div></div>
     </div>
     <div id="simRun"></div>
+  </section>
+
+  <section class="view" id="v-examenes" hidden>
+    <div id="exrMenu" style="display:flex;flex-direction:column;gap:16px">
+      <div class="panel">
+        <h2>Exámenes reales de la Fase 1</h2>
+        <p class="muted">Los exámenes de 2024, 2025 y 2026 y el inglés de 2018, tal cual: mismo orden y mismas opciones A-D, con su tiempo y −0,33 por error. Sin corrección hasta el final; luego ves cada fallo con su explicación. Las preguntas 51 y 52 son de reserva y no puntúan.</p>
+        <div id="exrList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+      <div class="panel" id="exrStats"></div>
+    </div>
+    <div id="exrRun"></div>
   </section>
 
   <!-- TEMAS -->
@@ -1403,6 +1416,7 @@ function show(v){
   if (v==="debiles") renderDebiles();
   if (v==="psico") renderPsicoWeek();
   if (v==="simulacro" && !$("#simRun").childElementCount) renderSim();
+  if (v==="examenes" && !$("#exrRun").childElementCount) renderExr();
   if (v!=="fase2" && F2.live){ f2Stop(); f2Menu(true); }
   if (v==="fase2" && !F2.live && !$("#f2Run").childElementCount) renderF2Prog();
   navUpdate(v);
@@ -1439,12 +1453,12 @@ function icon(name){ const s = document.createElementNS("http://www.w3.org/2000/
 const NAV = [
   ["Inicio", [["hoy","Hoy","home"],["trayecto","Trayecto","train"]]],
   ["Estudiar", [["temas","Temas","book"],["repaso","Repaso","cards"],["mazo","Mazo","layers"]]],
-  ["Practicar", [["debiles","Puntos débiles","alert"],["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
+  ["Practicar", [["debiles","Puntos débiles","alert"],["examenes","Exámenes reales","check"],["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
   ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes","gear"]]]
 ];
-const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
-const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
-const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
+const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
+const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", examenes:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
+const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", examenes:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
 const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Ajustes","gear"]];
 (function buildNav(){
   const side = $("#tabs");
@@ -1875,7 +1889,7 @@ function bdImportClear(){
   window.addEventListener("pagehide", bdFlush);
 })();
 /* volver atrás: botón ‹ de arriba y deslizar desde el borde izquierdo (como en iOS) */
-const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"]};
+const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"]};
 function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
 function backTarget(){
   if ($("#esqv") && !$("#esqv").hidden) return esqClose;
@@ -1981,6 +1995,7 @@ function kindIcon(k){
   if (/^tema|^mixto/.test(k)) return "book";
   if (k==="repaso") return "cards";
   if (/^simf1|^f1_/.test(k)) return "clock";
+  if (/^exr_/.test(k)) return "check";
   if (/^f2_/.test(k)) return "target";
   if (/^(frase|colacion|vocab)$/.test(k)) return "globe";
   if (k==="trayecto") return "train";
@@ -2306,7 +2321,7 @@ function runBlock(host, menu, opts){
       let done = false;
       function answer(k){
         if (done) return; done = true; body.answerable = null;
-        const ok = k===q.answer; if (ok) score++; else { misses.push(q); if (k<0) blank++; else wrong++; }
+        const ok = k===q.answer; if (q.reserve){ if (!ok) misses.push(q); } else if (ok) score++; else { misses.push(q); if (k<0) blank++; else wrong++; }
         if (q.qid) trapRecord(q.qid, ok);
         if (skipB) skipB.hidden = true;
         if (opts.exam){
@@ -2336,8 +2351,8 @@ function runBlock(host, menu, opts){
   function end(aborted){
     if (finished) return; finished = true; clearInterval(tick);
     const answered = Math.min(i + (body.answerable?0:1), opts.count);
-    const total = opts.totalTime ? opts.count : (aborted ? answered : opts.count);
-    if (opts.totalTime && !aborted) blank += Math.max(0, opts.count - score - wrong - blank);
+    const total = opts.totalTime ? (opts.scored || opts.count) : (aborted ? answered : opts.count);
+    if (opts.totalTime && !aborted) blank += Math.max(0, (opts.scored || opts.count) - score - wrong - blank);
     if (!aborted || answered>=3) saveResult({kind:opts.kind, score, total: Math.max(total, score), wrong, blank, ms: now()-t0, at: now()});
     host.textContent = "";
     const pct = total ? Math.round(100*score/total) : 0;
@@ -2730,8 +2745,9 @@ function temaCards(){
   return out;
 }
 async function loadTemas(){
-  const res = await Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null)));
+  const [res, exr] = await Promise.all([Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null))), fetch("examenes.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
+  EXR = (exr && exr.examenes) || []; exrMergeTemas();
   TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; KIND_NAMES["tema"+t.n+"x"] = "Modo difícil T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
@@ -3858,6 +3874,7 @@ function indexQuestions(){
 }
 async function loadIngles(){
   try{ const r = await fetch("ingles.json"); ENQ = r.ok ? ((await r.json()).preguntas||[]) : []; }catch(e){ ENQ = []; }
+  exrMergeIngles();
   indexQuestions(); renderTrayecto(); renderSim(); renderEnC1(); renderEnGap();
 }
 function qItem(id){
@@ -4426,6 +4443,67 @@ $("#syMerge").addEventListener("click", ()=>{
 function startMixto(host, menu, onBack, n){
   const ids = shuffle(openTemaIds()).slice(0, n || 20);
   runBlock(host, menu, {kind:"mixto", title:"Test mixto", count:ids.length, perItem:TEST_SECS, showMisses:20, gen:i=>qItem(ids[i]), onBack});
+}
+
+/* --- exámenes reales de la Fase 1 (examenes.json) --- */
+let EXR = [];
+function exrQid(ex, p){ return ex.tipo==="teoria" ? "q"+p.n+"-"+hsh(p.q) : (ENQ.find(q=>q.q===p.q && q.o[0]===p.o[p.r])||{}).id; }
+function exrMergeTemas(){
+  EXR.filter(ex=>ex.tipo==="teoria").forEach(ex=>ex.preguntas.forEach(p=>{
+    const t = TEMAS.find(x=>x.n===p.n); if (!t) return;
+    t.preguntas = t.preguntas || [];
+    if (t.preguntas.some(q=>q.q===p.q)) return;
+    t.preguntas.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, src:"examen", ex:ex.id});
+  }));
+  EXR.forEach(ex=>{ KIND_NAMES["exr_"+ex.id] = "Examen real · "+ex.titulo; });
+}
+function exrMergeIngles(){
+  EXR.filter(ex=>ex.tipo==="ingles").forEach(ex=>ex.preguntas.forEach(p=>{
+    if (ENQ.some(q=>q.q===p.q && q.o[0]===p.o[p.r])) return;
+    ENQ.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, t:"Examen real", src:"examen"});
+  }));
+}
+function exrBest(ex){
+  const rs = RESULTS.filter(r=>r.kind==="exr_"+ex.id && r.total);
+  if (!rs.length) return null;
+  const nets = rs.map(r=>Math.round(100*Math.max(0, r.score - (r.wrong||0)/3)/r.total));
+  return {n:rs.length, best:Math.max(...nets), last:nets[nets.length-1]};
+}
+function renderExr(){
+  const box = $("#exrList"); if (!box) return;
+  box.textContent = "";
+  if (!EXR.length){ box.append(el("p",{class:"note",text:"Cargando los exámenes…"})); return; }
+  [["teoria","Conocimientos (50 + 2 de reserva · 60 min)"],["ingles","Inglés (2025-2026: 20 preguntas · 30 min; 2018: 50 + 3 de reserva)"]].forEach(([tipo, h])=>{
+    box.append(el("h3",{text:h, style:"margin-top:8px"}));
+    const list = el("div",{class:"list"});
+    EXR.filter(ex=>ex.tipo===tipo).forEach(ex=>{
+      const b = exrBest(ex);
+      list.append(el("button",{class:"item",onclick:()=>startExr(ex)},[el("span",{class:"ico"},[icon(tipo==="teoria"?"book":"globe")]),
+        el("span",{class:"tx"},[el("b",{text:(t=>t.charAt(0).toUpperCase()+t.slice(1))(ex.titulo.split(" · ").pop())}), el("span",{text:ex.conv+" · "+(b ? "mejor "+b.best+" % neto · "+b.n+(b.n===1?" intento":" intentos") : "sin hacer")})]),
+        b ? el("span",{class:"chip",text:b.last+" %"}) : null]));
+    });
+    box.append(list);
+  });
+  const st = $("#exrStats"); st.textContent = "";
+  const cnt = {}, tot = {n:0};
+  EXR.filter(ex=>ex.tipo==="teoria").forEach(ex=>ex.preguntas.forEach(p=>{ if (p.res) return; cnt[p.n] = (cnt[p.n]||0)+1; tot.n++; }));
+  const nEx = EXR.filter(ex=>ex.tipo==="teoria").length;
+  st.append(el("h2",{text:"Lo que más cae"}), el("p",{class:"muted",text:"Preguntas por tema en los "+nEx+" exámenes de conocimientos (sin las de reserva). El reparto es casi fijo: 5-7 por tema. El tema 10 (drones) es nuevo en 2026 y aún no ha caído."}));
+  const tb = el("table",{class:"hist"});
+  tb.append(el("tr",{},[el("th",{text:"Tema"}),el("th",{text:"Preguntas",style:"text-align:right"}),el("th",{text:"Por examen",style:"text-align:right"})]));
+  Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]).forEach(n=>{ const t = TEMAS.find(x=>x.n===n);
+    tb.append(el("tr",{},[el("td",{text:n+". "+(t?t.titulo:"")}), el("td",{class:"n",text:cnt[n]}), el("td",{class:"n",text:(cnt[n]/nEx).toFixed(1).replace(".",",")})])); });
+  st.append(el("div",{class:"scroll"},[tb]), el("p",{class:"note",text:"Las preguntas de estos exámenes también están en el banco de cada tema y en Inglés, así que salen en tus tests y, si las fallas, en tus preguntas trampa."}));
+}
+function startExr(ex){
+  const items = ex.preguntas.map((p,i)=>({qid:exrQid(ex,p), label:p.res ? "Pregunta de reserva (no puntúa)" : ex.titulo, prompt:p.q, options:p.o.slice(), answer:p.r, explain:p.e, reserve:!!p.res}));
+  const scored = items.filter(q=>!q.reserve).length;
+  runBlock($("#exrRun"), $("#exrMenu"), {kind:"exr_"+ex.id, title:ex.titulo, count:items.length, scored, totalTime:ex.min*60, exam:true, allowSkip:true, showMisses:items.length, gen:i=>items[i], onBack:renderExr,
+    onDone:(s, n, aborted, x)=>{
+      if (aborted) return {ok:false, text:"Examen abandonado. El resultado se guarda, pero mejor hacerlo entero y con tiempo."};
+      const neto = Math.max(0, s - x.wrong/3), pct = Math.round(100*neto/scored);
+      return {ok:pct>=50, text:"Nota neta "+neto.toFixed(2).replace(".",",")+" sobre "+scored+" ("+pct+" %). "+(ex.nota||"")+" Fuente: "+ex.fuente+"."};
+    }});
 }
 
 /* --- simulacro completo de la Fase 1 --- */
