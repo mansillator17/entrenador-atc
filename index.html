@@ -357,6 +357,10 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 #board .bd-ttl small{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board .bd-ttl b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board .seg button{min-height:34px;padding:6px 12px}
+#board .bd-scroll.zoomed{overflow-x:auto}
+#board .bd-page{transform-origin:0 0}
+#board .bd-zoomr{position:absolute;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:5;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:650 .82rem var(--f-body);padding:8px 12px;border-radius:99px;box-shadow:0 6px 18px rgba(16,24,40,.16);cursor:pointer}
+#board .bd-zoomr[hidden]{display:none}
 #board .bd-scroll{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 #board .bd-page{position:relative;max-width:900px;margin:0 auto;padding:22px max(18px,env(safe-area-inset-right,0px)) 140px max(18px,env(safe-area-inset-left,0px))}
 #board .bd-ink{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;z-index:2;overflow:visible}
@@ -1306,6 +1310,7 @@ body.trip-open{overflow:hidden}
   <div class="bd-scroll" id="bdScroll"><div class="bd-page" id="bdPage"><div id="bdContent"></div><svg class="bd-ink" id="bdInk" xmlns="http://www.w3.org/2000/svg"></svg><div class="bd-cur" id="bdCur" hidden></div></div></div>
   <div class="bd-hint" id="bdHint"></div>
   <button class="bd-swap" id="bdSwap" type="button" hidden></button>
+  <button class="bd-zoomr" id="bdZoomR" type="button" hidden title="Volver al 100 %">100 %</button>
   <div class="bd-tools" id="bdTools" role="toolbar" aria-label="Herramientas de dibujo"></div>
 </div>
 
@@ -1726,13 +1731,13 @@ function mdRender(md){
 const INK_COL = {ink:"var(--ink)", red:"#E5484D", blue:"#3E63DD", green:"#1F9D55", hly:"#FFD60A", hlg:"#4ADE80", hlp:"#F472B6"};
 const INK_HEX = Object.assign({}, INK_COL, {ink:"#1A1D24"});
 const PEN_W = {f:1.5, m:2.4, g:3.8}, ER_R = {f:6, g:16};
-const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", pw:"m", er:"f", erMode:"area", paper:"dots", finger:false, swap:"l", dtap:true, strokes:[], hist:[], redo:[], cur:null, k:1, opts:false, prev:"pen"};
-try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger","pw","er","erMode","paper","swap","dtap","prev"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
+const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", pw:"m", er:"f", erMode:"area", paper:"dots", finger:false, swap:"l", dtap:true, hlLine:false, strokes:[], hist:[], redo:[], cur:null, k:1, opts:false, prev:"pen"};
+try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger","pw","er","erMode","paper","swap","dtap","prev","hlLine"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
 function bdKey(){ return LS+"-ink-"+BD.t.n+"-"+BD.page; }
 function bdLoad(){ try{ BD.strokes = JSON.parse(localStorage.getItem(bdKey())||"[]") || []; }catch(e){ BD.strokes = []; } BD.redo = []; BD.hist = []; }
 let bdSaveT = null;
 function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
-function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper, swap:BD.swap, dtap:BD.dtap, prev:BD.prev})); }catch(e){} }
+function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper, swap:BD.swap, dtap:BD.dtap, prev:BD.prev, hlLine:BD.hlLine})); }catch(e){} }
 let bdHintT = null;
 function bdHint(t){ const h = $("#bdHint"); h.textContent = t; h.classList.add("on"); clearTimeout(bdHintT); bdHintT = setTimeout(()=>h.classList.remove("on"), 2200); }
 const IC = {
@@ -1781,7 +1786,8 @@ function bdOpts(){
   if (BD.tool==="pen"){
     o.append(el("span",{class:"ol",text:"Grosor"}), ...[["f","Fino"],["m","Medio"],["g","Grueso"]].map(([k,n])=>ch(n, BD.pw===k, ()=>{ BD.pw = k; }, [el("i",{class:"wl",style:"height:"+(PEN_W[k]*1.4)+"px;background:"+INK_COL[BD.col]}), n])));
   } else if (BD.tool==="hl"){
-    o.append(el("span",{class:"ol",text:"Color"}), ...[["hly","Amarillo"],["hlg","Verde"],["hlp","Rosa"]].map(([k,n])=>ch(n, BD.hl===k, ()=>{ BD.hl = k; }, [el("i",{class:"hlb",style:"background:"+INK_COL[k]}), n])));
+    o.append(el("span",{class:"ol",text:"Color"}), ...[["hly","Amarillo"],["hlg","Verde"],["hlp","Rosa"]].map(([k,n])=>ch(n, BD.hl===k, ()=>{ BD.hl = k; }, [el("i",{class:"hlb",style:"background:"+INK_COL[k]}), n])),
+      el("span",{class:"ol",text:"Trazo"}), ch("A mano", !BD.hlLine, ()=>{ BD.hlLine = false; }), ch("Recto", BD.hlLine, ()=>{ BD.hlLine = true; }));
   } else {
     o.append(el("span",{class:"ol",text:"Goma"}), ch("Precisa fina", BD.erMode==="area" && BD.er==="f", ()=>{ BD.erMode = "area"; BD.er = "f"; }),
       ch("Precisa gruesa", BD.erMode==="area" && BD.er==="g", ()=>{ BD.erMode = "area"; BD.er = "g"; }),
@@ -1813,7 +1819,18 @@ function bgRender(box, n){
     return IDB.get(it.id).then(b=>{ if (!b) return; im.src = URL.createObjectURL(b); return im.decode ? im.decode().catch(()=>{}) : null; }).catch(()=>{}); }));
 }
 const BD_PG = {esq:"Esquema", rd:"Esquema para leer", pz:"Pizarra"};
+/* zoom con dos dedos (pellizco); el lápiz sigue escribiendo en su sitio */
+const ZM = {z:1, pinch:null};
+function bdZoom(z, mx, my, p){
+  const sc = $("#bdScroll"), pg = $("#bdPage"), R = sc.getBoundingClientRect();
+  ZM.z = z = Math.max(1, Math.min(4, z));
+  pg.style.transform = z > 1.001 ? "scale("+z.toFixed(3)+")" : "";
+  sc.classList.toggle("zoomed", z > 1.001); $("#bdZoomR").hidden = !(z > 1.001); $("#bdZoomR").textContent = Math.round(z*100)+" %";
+  if (p){ sc.scrollLeft = pg.offsetLeft + p[0]*z - (mx - R.left); sc.scrollTop = pg.offsetTop + p[1]*z - (my - R.top); }
+}
+function bdZoomReset(){ if (ZM.z === 1) return; const sc = $("#bdScroll"), pg = $("#bdPage"), y = (sc.scrollTop - pg.offsetTop)/ZM.z; bdZoom(1); sc.scrollLeft = 0; sc.scrollTop = Math.max(0, y + pg.offsetTop); }
 function bdPageRender(){
+  if (ZM.z !== 1){ ZM.z = 1; $("#bdPage").style.transform = ""; $("#bdScroll").classList.remove("zoomed"); $("#bdZoomR").hidden = true; }
   const t = BD.t, pg = BD.page, esq = pg==="esq", rd = pg==="rd";
   [["#bdPgEsq","esq"],["#bdPgRd","rd"],["#bdPgPz","pz"]].forEach(([id,k])=>$(id).setAttribute("aria-pressed", pg===k?"true":"false"));
   $("#bdPgEsq").disabled = !t.esquema; $("#bdPgEsq").hidden = !t.esquema && t.n==="en"; $("#bdPgRd").hidden = !esqHas(t.n);
@@ -1886,7 +1903,7 @@ function bdPathEl(s){
   return e;
 }
 function bdDraw(){ const svg = $("#bdInk"); svg.textContent = ""; BD.strokes.forEach(s=>svg.append(bdPathEl(s))); }
-function bdPt(e){ const r = $("#bdInk").getBoundingClientRect(); return [+((e.clientX - r.left)/BD.k).toFixed(1), +((e.clientY - r.top)/BD.k).toFixed(1)]; }
+function bdPt(e){ const r = $("#bdInk").getBoundingClientRect(), k = (r.width/1000) || BD.k; return [+((e.clientX - r.left)/k).toFixed(1), +((e.clientY - r.top)/k).toFixed(1)]; }
 /* goma: «precisa» corta los trazos solo por donde pasa; «trazo entero» quita el trazo tocado */
 const BBOX = new WeakMap();
 function bdBox(s){ let b = BBOX.get(s); if (!b){ b = [1e9,1e9,-1e9,-1e9]; for (let j=0;j<s.p.length;j+=2){ const x = s.p[j], y = s.p[j+1]; if (x<b[0]) b[0]=x; if (y<b[1]) b[1]=y; if (x>b[2]) b[2]=x; if (y>b[3]) b[3]=y; } BBOX.set(s, b); } return b; }
@@ -2013,6 +2030,7 @@ async function bdCapture(out, prog){ // la página visible del board → página
   }
 }
 async function bdExport(temas){
+  bdZoomReset();
   const keep = {t:BD.t, page:BD.page, scroll:$("#bdScroll").scrollTop}, pages = [];
   const busy = el("div",{class:"bd-busy"},[el("div",{class:"spin"}), el("b",{text:"Preparando el PDF…"}), el("span",{text:""})]);
   $("#board").append(busy); const info = busy.lastChild;
@@ -2099,6 +2117,22 @@ function bdImportClear(){
   sc.addEventListener("touchmove", e=>{ if ((penOn || hasPen(e)) && e.cancelable) e.preventDefault(); }, {passive:false});
   sc.addEventListener("touchstart", e=>{ if (penOn || hasPen(e)) return; if (e.touches.length===2){ const a = e.touches[0], b = e.touches[1]; tap2 = {t:now(), x:(a.clientX+b.clientX)/2, y:(a.clientY+b.clientY)/2, top:sc.scrollTop}; if (BD.cur){ BD.cur = null; if (BD.curEl) BD.curEl.remove(); pid = null; } } else if (e.touches.length>2) tap2 = null; }, {passive:true});
   sc.addEventListener("touchmove", e=>{ if (tap2 && e.touches.length===2){ const a = e.touches[0], b = e.touches[1]; if (Math.hypot((a.clientX+b.clientX)/2-tap2.x, (a.clientY+b.clientY)/2-tap2.y) > 12) tap2 = null; } }, {passive:true});
+  sc.addEventListener("touchstart", e=>{
+    if (e.touches.length===2 && !penOn && !hasPen(e)){ const a = e.touches[0], b = e.touches[1], R = sc.getBoundingClientRect(), pg = $("#bdPage"), mx = (a.clientX+b.clientX)/2, my = (a.clientY+b.clientY)/2;
+      ZM.pinch = {d0: Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY) || 1, z0: ZM.z, p: [(mx - R.left + sc.scrollLeft - pg.offsetLeft)/ZM.z, (my - R.top + sc.scrollTop - pg.offsetTop)/ZM.z]}; }
+    else ZM.pinch = null;
+  }, {passive:true});
+  sc.addEventListener("touchmove", e=>{
+    if (!ZM.pinch || e.touches.length!==2) return; e.preventDefault();
+    const a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
+    let z = ZM.pinch.z0 * d / ZM.pinch.d0; if (Math.abs(z-1) < .06) z = 1;
+    bdZoom(z, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2, ZM.pinch.p);
+  }, {passive:false});
+  sc.addEventListener("touchend", e=>{ if (e.touches.length < 2) ZM.pinch = null; }, {passive:true});
+  document.addEventListener("gesturestart", e=>{ if (!$("#board").hidden) e.preventDefault(); });
+  // ordenador: Ctrl + rueda (o pellizco del trackpad) también hace zoom
+  sc.addEventListener("wheel", e=>{ if (!e.ctrlKey) return; e.preventDefault(); const R = sc.getBoundingClientRect(), pg = $("#bdPage"), p = [(e.clientX - R.left + sc.scrollLeft - pg.offsetLeft)/ZM.z, (e.clientY - R.top + sc.scrollTop - pg.offsetTop)/ZM.z]; bdZoom(ZM.z * Math.exp(-e.deltaY/300), e.clientX, e.clientY, p); }, {passive:false});
+  $("#bdZoomR").addEventListener("click", bdZoomReset);
   sc.addEventListener("touchend", e=>{ if (tap2 && e.touches.length===0){ const ok = now()-tap2.t < 320 && Math.abs(sc.scrollTop-tap2.top) < 4; tap2 = null; if (ok && BD.hist.length){ bdUndo(); bdHint("Deshecho"); } } }, {passive:true});
   svg.addEventListener("pointerdown", e=>{
     if (!can(e) || (e.pointerType==="mouse" && e.button!==0) || pid!==null) return;
@@ -2121,7 +2155,7 @@ function bdImportClear(){
     if (!BD.cur) return;
     const p = BD.cur.p;
     for (const ev of evs.length?evs:[e]){ const [x,y] = bdPt(ev); const dx = x-p[p.length-2], dy = y-p[p.length-1]; if (dx*dx+dy*dy >= 0.8) p.push(x,y); }
-    if (BD.cur.h && p.length >= 4){ // el subrayador se endereza si vas casi en horizontal
+    if (BD.cur.h && BD.hlLine && p.length >= 4){ // modo «Recto»: el subrayador se endereza si vas casi en horizontal
       const dy = Math.abs(p[p.length-1]-p[1]), dx = Math.abs(p[p.length-2]-p[0]); if (dx > 40 && dy < dx*.08){ BD.cur.flat = p[1]; } else BD.cur.flat = null;
     }
     BD.curEl.setAttribute("d", bdPathD(BD.cur.flat!=null ? [p[0], BD.cur.flat, p[p.length-2], BD.cur.flat] : p));
