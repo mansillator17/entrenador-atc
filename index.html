@@ -1301,6 +1301,10 @@ function el(tag, attrs, kids){
 const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
 const pick = a => a[Math.floor(Math.random()*a.length)];
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+/* opciones de una pregunta del banco: si trae "fix" (orden fijo, p. ej. «A y B son correctas») se respeta */
+const COMBO_RE = /^(todas|ninguna)\b|\b[a-d]\)?\s*(,\s*[a-d]\)?\s*)*y\s+[a-d]\)?\s+son\b|^(las|los)\s+(dos|tres)\s+(anteriores|primeras)/i;
+const NEG_RE = /\bNO\b|INCORRECT|FALS[AO]/;
+function qOpts(q){ return Array.isArray(q.fix) && q.fix.length ? q.fix.slice() : shuffle(q.o.slice()); }
 const norm = x => { const r=((x%360)+360)%360; return r===0?360:r; };
 const hdg = x => String(norm(x)).padStart(3,"0");
 const DAY = 86400000;
@@ -3459,9 +3463,9 @@ function startTemaDificil(t){
   const items = [];
   for (let i=0; i<N; i++){
     const q0 = base[i % Math.max(1,base.length)] || pick(pool), r = Math.random();
-    const others = shuffle(near(q0).filter(x=>x!==q0)).slice(0,3);
-    if (others.length<3 || r<.3){ // pregunta normal, con menos tiempo
-      const opts = shuffle(q0.o.slice());
+    const others = shuffle(near(q0).filter(x=>x!==q0 && !x.fix && !NEG_RE.test(x.q))).slice(0,3);
+    if (others.length<3 || r<.3 || q0.fix || NEG_RE.test(q0.q)){ // pregunta normal, con menos tiempo
+      const opts = qOpts(q0);
       items.push({qid:"q"+t.n+"-"+hsh(q0.q), prompt:q0.q, options:opts, answer:opts.indexOf(q0.o[0]), explain:q0.e||""});
     } else if (r<.7){ // ¿cuál es INCORRECTA?
       const qs = shuffle([q0].concat(others)), bad = qs.indexOf(q0), wrong = pick(q0.o.slice(1));
@@ -3533,7 +3537,7 @@ function startTemaCustom(t, sel, n){
   const names = t.secciones.filter(s=>sel.has(s.id)).map(s=>s.id+" "+s.t);
   runBlock($("#temaRun"), $("#temaMenu"), {
     kind:"tema"+t.n+"p", title:"Test personalizado T"+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
-    gen:(i)=>{ const q = qs[i]; const opts = shuffle(q.o.slice()); const sc = t.secciones.find(s=>s.id===q.s); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+(sc?sc.id+" "+sc.t:t.titulo), prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
+    gen:(i)=>{ const q = qs[i]; const opts = qOpts(q); const sc = t.secciones.find(s=>s.id===q.s); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+(sc?sc.id+" "+sc.t:t.titulo), prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
     onDone:(score,total,aborted)=>{
       if (aborted) return {ok:false, text:"Test abandonado."};
       const pct = Math.round(100*score/total);
@@ -3559,7 +3563,7 @@ function startTemaTest(t, n){
   const qs = temaPick(t, n);
   runBlock($("#temaRun"), $("#temaMenu"), {
     kind:"tema"+t.n, title:"Test tema "+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
-    gen:(i)=>{ const q = qs[i]; const opts = shuffle(q.o.slice()); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+t.titulo, prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
+    gen:(i)=>{ const q = qs[i]; const opts = qOpts(q); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+t.titulo, prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
     onDone:(score,total,aborted)=>{
       if (aborted) return {ok:false, text:"Test abandonado: no cuenta para desbloquear el siguiente tema."};
       if (total < TEST_N){ const pct = Math.round(100*score/total); return {ok: pct>=PASS*100, text: pct+" % en un test corto de "+total+". Para desbloquear el siguiente tema cuenta un test de 20 o 30."}; }
@@ -4008,7 +4012,7 @@ async function loadIngles(){
 }
 function qItem(id){
   const x = QINDEX[id]; if (!x) return null;
-  const opts = shuffle(x.q.o.slice());
+  const opts = qOpts(x.q);
   return {qid:id, label:x.label, prompt:x.q.q, options:opts, answer:opts.indexOf(x.q.o[0]), explain:x.q.e||""};
 }
 function temaIds(n){ const t = TEMAS.find(x=>x.n===n); return t ? t.preguntas.map(q=>"q"+n+"-"+hsh(q.q)) : []; }
@@ -4582,7 +4586,8 @@ function exrMergeTemas(){
     const t = TEMAS.find(x=>x.n===p.n); if (!t || p.fuera) return;
     t.preguntas = t.preguntas || [];
     if (t.preguntas.some(q=>q.q===p.q)) return;
-    t.preguntas.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, src:"examen", ex:ex.id});
+    const o = [p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j));
+    t.preguntas.push({q:p.q, o, e:p.e, src:"examen", ex:ex.id, fix: p.o.some(x=>COMBO_RE.test(x.trim())) ? p.o.filter((x,j)=>p.o.indexOf(x)===j) : undefined});
   }));
   EXR.forEach(ex=>{ KIND_NAMES["exr_"+ex.id] = "Examen real · "+ex.titulo; });
 }
