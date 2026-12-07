@@ -810,11 +810,76 @@ body.trip-open{overflow:hidden}
 .dot-t,.dot-a{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px;vertical-align:1px}
 .dot-a{background:var(--aud)}
 #esqv .ev-safe{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+/* minijuegos v0.7 */
+.mg-filt{display:flex;gap:8px;flex-wrap:wrap}
+.mg-filt .chip{cursor:pointer;font-size:.8rem;padding:6px 12px}
+.mg-filt .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mg-card{display:flex;flex-direction:column;gap:6px;text-align:left;padding:16px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);color:inherit;font:inherit;cursor:pointer;transition:transform .12s}
+.mg-card:hover{transform:translateY(-2px)}
+.mg-card b{font-size:1.05rem}
+.mg-card .muted{font-size:.86rem;line-height:1.35}
+.mg-cat{font:700 .68rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.mg-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.mg-go{color:var(--accent);font-weight:700}
+.mg-intro{max-width:620px;margin:0 auto;width:100%}
+.mg-tips{display:grid;gap:10px}
+.mg-tips>div{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:10px}
+.mg-tips .mg-num{font:700 .8rem var(--f-mono);color:var(--accent);grid-row:span 2}
+.mg-tips b{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.mg-tips p{margin:2px 0 0;font-size:.92rem;color:var(--ink-2)}
+.mg-set{display:flex;flex-direction:column;gap:6px}
+.mg-lab{font:700 .7rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mg-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}
+.mg-seg button{padding:10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 .9rem var(--f-body);cursor:pointer}
+.mg-seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mg-start{width:100%;min-height:52px;font-size:1.05rem}
+#mgRun{display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto;width:100%}
+.mg-hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mg-hud>div{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px;display:flex;flex-direction:column;min-width:0}
+.mg-hud span{font:700 .62rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.mg-hud b{font:700 1.15rem var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.mg-bar i{display:block;height:100%;width:100%;background:var(--accent);transition:width .1s linear}
+.mg-bar i.low{background:var(--bad)}
+.mg-body{display:flex;flex-direction:column;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.mg-prompt{font-weight:600;font-size:1.02rem}
+.mg-mono{font-size:1.02rem;display:flex;flex-direction:column;gap:4px;background:var(--panel-2);padding:10px 12px;border-radius:var(--r-sm);white-space:pre-wrap}
+.mg-serie{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;justify-items:center;align-items:center}
+.mg-serie svg{width:100%;max-width:92px;height:auto}
+.mg-q{width:100%;max-width:92px;aspect-ratio:1;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;font:700 1.6rem var(--f-mono);color:var(--accent)}
+.mg-center{display:flex;justify-content:center}
+.mg-center svg{max-width:100%;height:auto}
+.mg-fat{display:flex;flex-direction:column;gap:10px;align-items:center}
+.mg-model{display:flex;align-items:center;gap:12px;justify-content:center;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 16px;align-self:center}
+.mg-grid{display:grid;gap:6px;width:100%;max-width:460px;margin:0 auto}
+.mg-cell{position:relative;display:grid;place-items:center;aspect-ratio:1;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:2px;color:var(--ink);font:inherit}
+.mg-cell small{position:absolute;top:2px;left:5px;font:600 .6rem var(--f-mono);color:var(--muted)}
+.mg-cell svg{width:80%;height:auto}
+.mg-grid.tap .mg-cell{cursor:pointer;aspect-ratio:auto;min-height:56px}
+.mg-grid.tap .mg-cell .mono{font-size:clamp(.82rem,3.6vw,1.05rem)}
+.mg-grid.tap .mg-cell svg{width:min(80%,64px)}
+.mg-cell.on{border:2px solid var(--accent);background:var(--accent-soft)}
+.mg-cell.ok{border:2px solid var(--ok);background:var(--ok-bg)}
+.mg-cell.bad{border:2px solid var(--bad);background:var(--bad-bg)}
+.mg-cell.miss{border:2px dashed var(--bad)}
+.mg-symtab{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px}
+.mg-symtab div{display:flex;justify-content:space-between;align-items:center;padding:4px 8px;background:var(--panel);border-radius:8px;font-size:1.1rem}
+.mg-symtab b{font-family:var(--f-mono)}
+.mg-nb{font-size:clamp(2rem,9vw,3rem);font-weight:700;text-align:center;padding:26px 0;letter-spacing:.06em}
+.mg-nb.pop{animation:mgpop .25s ease}
+@keyframes mgpop{from{transform:scale(.9);opacity:.3}to{transform:none;opacity:1}}
+.mg-nbfb{min-height:1.4em;text-align:center;font-weight:700}
+.mg-nbfb.ok{color:var(--ok)} .mg-nbfb.bad{color:var(--bad)}
+.mg-in{font-size:1.5rem;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--panel-2);color:var(--ink);text-transform:uppercase;letter-spacing:.08em;width:100%;box-sizing:border-box}
+@media (max-width:520px){ .mg-hud b{font-size:1rem} .mg-body{padding:14px} .mg-symtab{grid-template-columns:repeat(2,1fr)} }
+.mg-symrow{display:inline-flex;gap:6px;flex-wrap:wrap}
+.mg-symtab svg.mg-sym{flex:none}
 </style>
 
 <div class="shell">
 <aside class="side">
-  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.6 · ENAIRE 2026</small></span></div>
+  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.7 · ENAIRE 2026</small></span></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
   <button class="sync" id="sync" type="button">Cargando progreso…</button>
 </aside>
@@ -869,6 +934,7 @@ body.trip-open{overflow:hidden}
       <button class="tile" data-go="debiles" data-icon="alert"><b>Puntos débiles</b><span>Lo que más fallas, por tema y por tipo de ejercicio.</span></button>
       <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, con explicación.</span></button>
       <button class="tile" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1</b><span>Temario, inglés y aptitudes con tiempo real.</span></button>
+      <button class="tile" data-go="juegos" data-icon="zap"><b>Minijuegos</b><span>Psicotécnicos en partidas cortas: abstracta, espacial, atención y memoria.</span></button>
       <button class="tile" data-go="psico" data-icon="calc"><b>Psicotécnicos</b><span>Cálculo, rumbos, memoria y conflictos.</span></button>
       <button class="tile" data-go="fase2" data-icon="target"><b>Fase 2</b><span>Multitarea, atención y razonamiento tipo FEAST.</span></button>
       <button class="tile" data-go="ingles" data-icon="globe"><b>Inglés</b><span>Colaciones, fraseología, vocabulario y audios.</span></button>
@@ -1022,11 +1088,25 @@ body.trip-open{overflow:hidden}
       <h2>Psicotécnicos</h2>
       <p class="muted">Ejercicios generados al azar, sin fin. Práctica en bloques de 10 con tiempo por ítem; simulacro corto de 24 ítems en 12 minutos y simulacro de aptitudes de 75 minutos como el examen.</p>
       <div class="grid" id="psicoKinds"></div>
-      <div class="row"><button class="btn primary" id="startSim">Simulacro mixto (12 min)</button><button class="btn" id="startApt75">Simulacro de aptitudes (75 min)</button></div>
+      <div class="row"><button class="btn primary" id="startSim">Simulacro mixto (12 min)</button><button class="btn" id="startApt75">Simulacro de aptitudes (75 min)</button><button class="btn" id="startApt3">Aptitudes en 3 bloques (3 × 20 min)</button></div>
+      <p class="note">El de 3 bloques separa atención, espacial y abstracto, 76 ítems en total, cada bloque con su reloj y sin poder volver al anterior (formato de 2024 y de los simulacros abiertos).</p>
       <p class="note">El de 75 min es como la prueba de aptitudes de 2026: 120 ítems de todos los tipos mezclados con un único reloj, sin corrección hasta el final, y cada error resta 0,33. Puedes dejar en blanco.</p>
       <p class="note">Cálculo y orientación aplicados al control. Para multitarea, atención, memoria de trabajo y razonamiento (lo que mide la fase 2 tipo FEAST), ve a la pestaña <b>Fase 2</b>.</p>
     </div>
     <div id="psicoRun"></div>
+  </section>
+
+  <!-- MINIJUEGOS -->
+  <section class="view" id="v-juegos" hidden>
+    <div id="mgMenu" style="display:flex;flex-direction:column;gap:14px">
+      <div class="panel">
+        <h2>Minijuegos</h2>
+        <p class="muted">Partidas cortas para entrenar las aptitudes de la Fase 1 y la memoria de trabajo: tres vidas, combo y nivel que sube cada 5 aciertos. Todo se genera al azar, así que nunca se repiten.</p>
+        <div class="mg-filt" id="mgFilt"></div>
+      </div>
+      <div class="mg-list" id="mgList"></div>
+    </div>
+    <div id="mgRun"></div>
   </section>
 
   <!-- FASE 2 -->
@@ -1461,6 +1541,8 @@ function show(v){
   if (v==="trayecto") renderTrayecto();
   if (v==="debiles") renderDebiles();
   if (v==="psico") renderPsicoWeek();
+  if (v!=="juegos" && typeof mgStop==="function") mgStop();
+  if (v==="juegos") setTimeout(()=>{ if (!$("#mgRun").childElementCount) mgMenu(true); }, 0);
   if (v==="simulacro" && !$("#simRun").childElementCount) renderSim();
   if (v==="examenes" && !$("#exrRun").childElementCount) renderExr();
   if (v!=="fase2" && F2.live){ f2Stop(); f2Menu(true); }
@@ -1499,12 +1581,12 @@ function icon(name){ const s = document.createElementNS("http://www.w3.org/2000/
 const NAV = [
   ["Inicio", [["hoy","Hoy","home"],["trayecto","Trayecto","train"]]],
   ["Estudiar", [["temas","Temas","book"],["repaso","Repaso","cards"],["mazo","Mazo","layers"]]],
-  ["Practicar", [["debiles","Puntos débiles","alert"],["examenes","Exámenes reales","check"],["simulacro","Simulacro Fase 1","clock"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
+  ["Practicar", [["debiles","Puntos débiles","alert"],["examenes","Exámenes reales","check"],["simulacro","Simulacro Fase 1","clock"],["juegos","Minijuegos","zap"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
   ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes","gear"]]]
 ];
-const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", psico:"Psicotécnicos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
-const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", examenes:"practicar", psico:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
-const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", examenes:"Practicar", psico:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
+const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", psico:"Psicotécnicos", juegos:"Minijuegos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
+const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", examenes:"practicar", psico:"practicar", juegos:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
+const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", examenes:"Practicar", psico:"Practicar", juegos:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
 const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Ajustes","gear"]];
 (function buildNav(){
   const side = $("#tabs");
@@ -1998,7 +2080,7 @@ function bdImportClear(){
   window.addEventListener("pagehide", bdFlush);
 })();
 /* volver atrás: botón ‹ de arriba y deslizar desde el borde izquierdo (como en iOS) */
-const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"]};
+const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], juegos:["#mgRun","#mgMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"]};
 function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
 function backTarget(){
   if ($("#esqv") && !$("#esqv").hidden) return esqClose;
@@ -4741,6 +4823,590 @@ function webTTS(){
     }catch(e){ res(); }
   })};
 }
+
+/* ---------- MINIJUEGOS (v0.7): psicotécnicos en formato juego + simulacro de aptitudes 3 × 20 min ----------
+   Todo generado al azar con código propio. Resultado en RESULTS con kind "mg_<id>": score = aciertos, total = respondidos, pts, lvl. */
+const MG = {live:null, opt:{}};
+const MG_COLORS = ["#FFFFFF","#22C3E6","#F79009","#A78BFA"];
+const MG_CNAMES = ["blanca","azul","naranja","morada"];
+
+/* ===== 1. GIROS: bolas en los vértices de un octógono ===== */
+function girosPos(b, t){ return (((b.p0 + b.s*t + (b.a ? b.a*t*(t-1)/2 : 0)) % 8) + 8) % 8; }
+function girosSvg(pos, size){
+  const g = sv("svg",{viewBox:"0 0 100 100",width:size,height:size,role:"img"});
+  const V = k => { const a = -Math.PI/2 + k*Math.PI/4; return [50+36*Math.cos(a), 50+36*Math.sin(a)]; };
+  const pts = []; for (let k=0;k<8;k++) pts.push(V(k).map(x=>x.toFixed(1)).join(","));
+  g.append(sv("polygon",{points:pts.join(" "),fill:"none",stroke:"var(--muted)","stroke-width":1.6}));
+  for (let k=0;k<8;k++){ const [x,y] = V(k); g.append(sv("circle",{cx:x,cy:y,r:2.2,fill:"var(--muted)"})); }
+  pos.forEach((p,i)=>{ const [x,y] = V(p); g.append(sv("circle",{cx:x,cy:y,r:9,fill:MG_COLORS[i],stroke:"var(--ink)","stroke-width":i===0?2.2:0.8})); });
+  return g;
+}
+function genGiros(lvl){
+  lvl = lvl||1;
+  const nb = lvl<=1 ? 2 : lvl<=3 ? 3 : 4, accel = lvl>=3;
+  let balls, frames;
+  for (let guard=0; guard<500; guard++){
+    balls = Array.from({length:nb},(_,i)=>({p0:rnd(0,7), s:pick([1,2,3,-1,-2,-3]), a: accel && i===nb-1 ? pick([1,-1]) : 0}));
+    frames = [0,1,2,3].map(t=>balls.map(b=>girosPos(b,t)));
+    if (frames.every(f=>new Set(f).size===f.length)) break;
+  }
+  const ans = frames[3], key = p => p.join(",");
+  const cands = [];
+  balls.forEach((b,i)=>{
+    [1,-1,2].forEach(d=>{ const p = ans.slice(); p[i] = (p[i]+d+8)%8; cands.push(p); });
+    if (b.a){ const p = ans.slice(); p[i] = (((b.p0+b.s*3)%8)+8)%8; cands.push(p); }
+    const p = ans.slice(); p[i] = (((b.p0 - b.s*3)%8)+8)%8; cands.push(p);
+  });
+  for (let i=0;i<nb;i++) for (let j=i+1;j<nb;j++){ const p = ans.slice(); [p[i],p[j]] = [p[j],p[i]]; cands.push(p); }
+  const seen = new Set([key(ans)]), opts = [ans];
+  shuffle(cands).forEach(p=>{ if (opts.length<4 && new Set(p).size===p.length && !seen.has(key(p))){ seen.add(key(p)); opts.push(p); } });
+  while (opts.length<4){ const p = ans.map(x=>(x+rnd(1,7))%8); if (new Set(p).size===p.length && !seen.has(key(p))){ seen.add(key(p)); opts.push(p); } }
+  const order = shuffle([0,1,2,3]);
+  const rule = b => { const d = Math.abs(b.s), dir = b.s>0 ? "en el sentido del reloj" : "al revés del reloj"; return d+(d===1?" vértice ":" vértices ")+dir+(b.a ? (b.a>0?" y acelera (+1 por paso)":" y frena (−1 por paso)") : ""); };
+  return {kind:"mg_giros", prompt:"¿Cómo queda la figura siguiente?",
+    node:()=>el("div",{class:"mg-serie"},[...frames.slice(0,3).map(f=>girosSvg(f,92)), el("div",{class:"mg-q",text:"?"})]),
+    optionNodes: order.map(k=>girosSvg(opts[k],86)), options: order.map((_,k)=>"Opción "+"ABCD"[k]), answer: order.indexOf(0), optMin:110,
+    explain: balls.map((b,i)=>"La "+MG_CNAMES[i]+" avanza "+rule(b)+".").join(" ")};
+}
+
+/* ===== 2. CASILLAS: puntos negros, grises y blancos que se mueven por una cuadrícula 3 × 3 ===== */
+const CAS_FILL = ["var(--ink)","#98A2B3","#FFFFFF"], CAS_N = ["negro","gris","blanco"];
+const CAS_RING = [0,1,2,5,8,7,6,3]; // borde en el sentido del reloj; la casilla 4 es el centro
+function casPos(b,t){ if (b.mode==="ring") return CAS_RING[(((CAS_RING.indexOf(b.p0)+b.s*t)%8)+8)%8]; return (((b.p0+b.s*t)%9)+9)%9; }
+function casSvg(pos, size){
+  const g = sv("svg",{viewBox:"0 0 90 90",width:size,height:size,role:"img"});
+  for (let c=0;c<9;c++) g.append(sv("rect",{x:3+(c%3)*28,y:3+Math.floor(c/3)*28,width:28,height:28,fill:"var(--panel-2)",stroke:"var(--ink-2)","stroke-width":1.4}));
+  pos.forEach((p,i)=>g.append(sv("circle",{cx:17+(p%3)*28,cy:17+Math.floor(p/3)*28,r:8.5,fill:CAS_FILL[i],stroke:"var(--ink)","stroke-width":1.6})));
+  return g;
+}
+function genCasillas(lvl){
+  lvl = lvl||1;
+  const nb = lvl<=1 ? 2 : 3;
+  let balls, frames;
+  for (let guard=0; guard<500; guard++){
+    balls = Array.from({length:nb},()=>{ const ring = Math.random()<.5; return ring ? {mode:"ring", p0:pick(CAS_RING), s:pick([1,2,-1,-2,3])} : {mode:"lin", p0:rnd(0,8), s:pick([1,2,3,4,-1,-2])}; });
+    frames = [0,1,2,3].map(t=>balls.map(b=>casPos(b,t)));
+    if (frames.every(f=>new Set(f).size===f.length)) break;
+  }
+  const ans = frames[3], key = p=>p.join(",");
+  const seen = new Set([key(ans)]), opts = [ans];
+  const cands = [];
+  balls.forEach((b,i)=>{ [1,-1,3,-3].forEach(d=>{ const p = ans.slice(); p[i] = ((p[i]+d)%9+9)%9; cands.push(p); }); const q = ans.slice(); q[i] = frames[2][i]; cands.push(q); });
+  for (let i=0;i<nb;i++) for (let j=i+1;j<nb;j++){ const p = ans.slice(); [p[i],p[j]]=[p[j],p[i]]; cands.push(p); }
+  shuffle(cands).forEach(p=>{ if (opts.length<4 && new Set(p).size===p.length && !seen.has(key(p))){ seen.add(key(p)); opts.push(p); } });
+  while (opts.length<4){ const p = shuffle([0,1,2,3,4,5,6,7,8]).slice(0,nb); if (!seen.has(key(p))){ seen.add(key(p)); opts.push(p); } }
+  const order = shuffle([0,1,2,3]);
+  const rule = b => b.mode==="ring" ? "recorre el borde "+Math.abs(b.s)+(Math.abs(b.s)===1?" casilla":" casillas")+(b.s>0?" en el sentido del reloj":" al revés del reloj")
+                                    : "avanza "+Math.abs(b.s)+(Math.abs(b.s)===1?" casilla":" casillas")+(b.s>0?" en orden de lectura":" hacia atrás en orden de lectura")+" (al acabar la fila salta a la siguiente)";
+  return {kind:"mg_casillas", prompt:"¿Qué cuadro sigue la serie?",
+    node:()=>el("div",{class:"mg-serie"},[...frames.slice(0,3).map(f=>casSvg(f,88)), el("div",{class:"mg-q",text:"?"})]),
+    optionNodes: order.map(k=>casSvg(opts[k],82)), options: order.map((_,k)=>"Opción "+"ABCD"[k]), answer: order.indexOf(0), optMin:110,
+    explain: balls.map((b,i)=>"El "+CAS_N[i]+" "+rule(b)+".").join(" ")};
+}
+
+/* ===== 3. LA PIEZA QUE SOBRA: figura de casillas y cuatro piezas; tres la forman ===== */
+const pcNorm = cells => { const mx = Math.min(...cells.map(c=>c[0])), my = Math.min(...cells.map(c=>c[1])); return cells.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]); };
+const pcKey = cells => pcNorm(cells).map(c=>c.join(".")).join(";");
+const pcRot = cells => pcNorm(cells.map(([x,y])=>[-y,x]));
+function pcRots(cells){ const out = [], keys = new Set(); let c = pcNorm(cells); for (let k=0;k<4;k++){ const kk = pcKey(c); if (!keys.has(kk)){ keys.add(kk); out.push(c); } c = pcRot(c); } return out; }
+function pcMir(cells){ return pcNorm(cells.map(([x,y])=>[-x,y])); }
+function pcTiles(shape, pieces){
+  const target = new Set(shape.map(c=>c.join("."))); const need = pieces.reduce((a,p)=>a+p.length,0);
+  if (need!==target.size) return false;
+  const rots = pieces.map(pcRots), used = pieces.map(()=>false), filled = new Set();
+  const order = shape.map(c=>c.join(".")).sort((a,b)=>{ const [ax,ay]=a.split(".").map(Number), [bx,by]=b.split(".").map(Number); return ay-by||ax-bx; });
+  function rec(){
+    const first = order.find(k=>!filled.has(k)); if (!first) return true;
+    const [fx,fy] = first.split(".").map(Number);
+    for (let i=0;i<pieces.length;i++){ if (used[i]) continue;
+      for (const r of rots[i]){ const ox = fx - r[0][0], oy = fy - r[0][1];
+        const cells = r.map(([x,y])=>(x+ox)+"."+(y+oy));
+        if (cells.every(k=>target.has(k) && !filled.has(k))){ used[i] = true; cells.forEach(k=>filled.add(k)); if (rec()) return true; used[i] = false; cells.forEach(k=>filled.delete(k)); }
+      } }
+    return false;
+  }
+  return rec();
+}
+function pcGrow(n, W){
+  const cells = [[rnd(1,W-2), rnd(1,W-2)]], has = new Set([cells[0].join(".")]);
+  while (cells.length<n){ const [x,y] = pick(cells), d = pick([[1,0],[-1,0],[0,1],[0,-1]]), nx = x+d[0], ny = y+d[1];
+    if (nx<0||ny<0||nx>=W||ny>=W||has.has(nx+"."+ny)) continue; has.add(nx+"."+ny); cells.push([nx,ny]); }
+  return cells;
+}
+function pcDraw(cells, size, unit, colors){
+  const n = pcNorm(cells); const w = Math.max(...n.map(c=>c[0]))+1, h = Math.max(...n.map(c=>c[1]))+1;
+  const u = unit || Math.min(26, Math.floor((size-6)/Math.max(w,h)));
+  const g = sv("svg",{viewBox:"0 0 "+(w*u+6)+" "+(h*u+6),width:w*u+6,height:h*u+6,role:"img"});
+  const set = new Set(n.map(c=>c.join(".")));
+  n.forEach(([x,y],k)=>g.append(sv("rect",{x:3+x*u,y:3+y*u,width:u,height:u,fill:colors ? colors[k] : "var(--accent-soft)",stroke:colors?"var(--panel)":"none","stroke-width":colors?1.5:0})));
+  // contorno: solo los lados exteriores
+  n.forEach(([x,y])=>{
+    const X = 3+x*u, Y = 3+y*u, L = (x1,y1,x2,y2)=>g.append(sv("line",{x1,y1,x2,y2,stroke:"var(--ink)","stroke-width":2.4,"stroke-linecap":"round"}));
+    if (!set.has(x+"."+(y-1))) L(X,Y,X+u,Y); if (!set.has(x+"."+(y+1))) L(X,Y+u,X+u,Y+u);
+    if (!set.has((x-1)+"."+y)) L(X,Y,X,Y+u); if (!set.has((x+1)+"."+y)) L(X+u,Y,X+u,Y+u);
+  });
+  return g;
+}
+function genPieza(lvl){
+  lvl = lvl||1;
+  const total = lvl<=1 ? rnd(9,10) : lvl<=2 ? rnd(11,12) : lvl<=3 ? rnd(12,14) : rnd(14,16);
+  for (let guard=0; guard<300; guard++){
+    const shape = pcGrow(total, 6), keyS = new Set(shape.map(c=>c.join(".")));
+    // reparte en 3 piezas conexas creciendo desde 3 semillas
+    const seeds = shuffle(shape).slice(0,3), owner = {}; seeds.forEach((c,i)=>owner[c.join(".")] = i);
+    let left = total-3, stuck = 0;
+    while (left>0 && stuck<500){ const i = rnd(0,2); const mine = shape.filter(c=>owner[c.join(".")]===i); const [x,y] = pick(mine); const d = pick([[1,0],[-1,0],[0,1],[0,-1]]); const k = (x+d[0])+"."+(y+d[1]);
+      if (keyS.has(k) && owner[k]==null){ owner[k] = i; left--; stuck = 0; } else stuck++; }
+    if (left>0) continue;
+    const pieces = [0,1,2].map(i=>shape.filter(c=>owner[c.join(".")]===i));
+    if (pieces.some(p=>p.length<2) || new Set(pieces.map(p=>pcRots(p).map(pcKey).sort()[0])).size<3) continue;
+    // pieza señuelo: mismo tamaño que una de las buenas, pero distinta (a veces su espejo, que no vale porque no se pueden voltear)
+    const ref = pick(pieces); let decoy = null;
+    const canon = p => pcRots(p).map(pcKey).sort()[0];
+    const goodK = new Set(pieces.map(canon));
+    for (let t=0;t<60 && !decoy;t++){
+      const cand = (t<15 && ref.length>=4) ? pcMir(ref) : pcGrow(ref.length, 5);
+      if (goodK.has(canon(cand))) continue;
+      const alt = [[0,1],[0,2],[1,2]].some(([a,b])=>pcTiles(shape,[pieces[a],pieces[b],cand]));
+      if (!alt) decoy = cand;
+    }
+    if (!decoy) continue;
+    const show = [...pieces, decoy].map(p=>pick(pcRots(p)));
+    const order = shuffle([0,1,2,3]);
+    const PCOL = ["#F79009","#22C3E6","#A78BFA"];
+    const solution = ()=>pcDraw(shape, 220, 26, pcNorm(shape).map(c=>{ const mx = Math.min(...shape.map(s=>s[0])), my = Math.min(...shape.map(s=>s[1])); return PCOL[owner[(c[0]+mx)+"."+(c[1]+my)]]; }));
+    return {kind:"mg_pieza", prompt:"Tres de estas piezas forman la figura (se pueden girar, no voltear). ¿Cuál sobra?",
+      node:()=>el("div",{class:"mg-center"},[pcDraw(shape, 230, 26)]),
+      optionNodes: order.map(k=>pcDraw(show[k], 100, 18)), options: order.map((_,k)=>"Opción "+"ABCD"[k]), answer: order.indexOf(3), optMin:120,
+      solution, explain:"Sobra la "+"ABCD"[order.indexOf(3)]+". Las otras tres encajan como ves en colores. Truco: cuenta casillas primero (las tres buenas suman "+total+") y coloca antes la pieza más rara."};
+  }
+  return genPieza(Math.max(1,lvl-1));
+}
+
+/* ===== 4. FATIGA VISUAL: avioncitos y señaleros casi iguales ===== */
+function planeSvg(v, size){
+  // v: {mir, eng (0-2 motores visibles), tail (raya en cola), win (marca en ala)}
+  const g = sv("svg",{viewBox:"0 0 60 60",width:size,height:size,role:"img"});
+  const gr = sv("g",{transform:v.mir?"translate(60 0) scale(-1 1)":""});
+  gr.append(sv("path",{d:"M30 5 C33 5 33 9 33 12 L33 24 L54 33 L54 37 L33 32 L32 46 L39 51 L39 54 L30 52 L21 54 L21 51 L28 46 L27 32 L6 37 L6 33 L27 24 L27 12 C27 9 27 5 30 5 Z",fill:"var(--ink-2)"}));
+  if (v.eng>=1) gr.append(sv("rect",{x:14,y:30,width:4,height:7,rx:1.5,fill:"var(--ink)"}));
+  if (v.eng>=2) gr.append(sv("rect",{x:42,y:30,width:4,height:7,rx:1.5,fill:"var(--ink)"}));
+  if (v.tail) gr.append(sv("rect",{x:28.5,y:46,width:3,height:6,fill:"#F79009"}));
+  if (v.win) gr.append(sv("circle",{cx:45,cy:34.2,r:1.8,fill:"#22C3E6"}));
+  g.append(gr); return g;
+}
+function marshSvg(v, size){
+  // v: {la, ra (ángulos de brazos), badge (0 izq,1 der,-1 sin), wand (0/1 color)}
+  const g = sv("svg",{viewBox:"0 0 60 60",width:size,height:size,role:"img"});
+  const ink = "var(--ink-2)";
+  g.append(sv("circle",{cx:30,cy:11,r:5,fill:ink}));
+  g.append(sv("rect",{x:24,y:18,width:12,height:18,rx:3,fill:ink}));
+  g.append(sv("line",{x1:27,y1:36,x2:24,y2:55,stroke:ink,"stroke-width":4,"stroke-linecap":"round"}));
+  g.append(sv("line",{x1:33,y1:36,x2:36,y2:55,stroke:ink,"stroke-width":4,"stroke-linecap":"round"}));
+  const arm = (sx, ang, wc)=>{ const a = ang*Math.PI/180, ex = sx+13*Math.sin(a)*(sx<30?-1:1), ey = 21-13*Math.cos(a), wx = ex+7*Math.sin(a)*(sx<30?-1:1), wy = ey-7*Math.cos(a);
+    g.append(sv("line",{x1:sx,y1:21,x2:ex,y2:ey,stroke:ink,"stroke-width":3.6,"stroke-linecap":"round"}));
+    g.append(sv("line",{x1:ex,y1:ey,x2:wx,y2:wy,stroke:wc,"stroke-width":3,"stroke-linecap":"round"})); };
+  arm(25, v.la, v.wand ? "#22C3E6" : "#F79009"); arm(35, v.ra, "#F79009");
+  if (v.badge>=0) g.append(sv("rect",{x:v.badge?31.5:25.5,y:21,width:3,height:3,fill:"var(--panel)"}));
+  return g;
+}
+function fatSet(skin){
+  if (skin==="plane"){
+    const model = {mir:false, eng:2, tail:Math.random()<.5, win:true};
+    const variants = [Object.assign({},model,{mir:true}), Object.assign({},model,{eng:1}), Object.assign({},model,{tail:!model.tail}), Object.assign({},model,{win:false})];
+    return {model, variants, draw:planeSvg, what:["está en espejo (la marca azul cambia de ala)","le falta un motor","cambia la raya de la cola","le falta la marca azul del ala"]};
+  }
+  const A = [0,45,90,135,180];
+  const model = {la:pick(A), ra:pick(A), badge:rnd(0,1), wand:0};
+  const turn = a => a===180 ? 135 : a===0 ? 45 : a + pick([45,-45]);
+  const variants = [Object.assign({},model,{la:turn(model.la)}), Object.assign({},model,{ra:turn(model.ra)}), Object.assign({},model,{badge:1-model.badge}), Object.assign({},model,{wand:1})];
+  return {model, variants, draw:marshSvg, what:["cambia el brazo izquierdo","cambia el brazo derecho","la placa del pecho está al otro lado","la paleta izquierda es de otro color"]};
+}
+function genFatigaGrid(lvl){
+  lvl = lvl||1;
+  const skin = Math.random()<.5 ? "plane" : "marsh", S = fatSet(skin);
+  const n = lvl<=1 ? 12 : lvl<=2 ? 16 : 20, nd = rnd(lvl<=1?1:2, lvl<=2?3:4);
+  const idx = shuffle([...Array(n).keys()]).slice(0,nd), cells = Array.from({length:n},()=>({v:S.model, odd:false, why:""}));
+  idx.forEach(i=>{ const k = rnd(0,S.variants.length-1); cells[i] = {v:S.variants[k], odd:true, why:S.what[k]}; });
+  return {skin, S, cells, n, nd};
+}
+function genFatiga(lvl){
+  const F = genFatigaGrid(lvl);
+  const opts = mc(F.nd, [F.nd+1, F.nd-1, F.nd+2, F.nd-2].filter(x=>x>=0));
+  const odd = F.cells.map((c,i)=>c.odd ? (i+1)+" ("+c.why+")" : null).filter(Boolean);
+  return Object.assign({kind:"mg_fatiga", prompt:"¿Cuántas figuras son distintas del modelo?",
+    node:()=>el("div",{class:"mg-fat"},[el("div",{class:"mg-model"},[el("span",{class:"muted",text:"Modelo"}), F.S.draw(F.S.model,52)]),
+      el("div",{class:"mg-grid",style:"grid-template-columns:repeat("+(F.n>16?5:4)+",1fr)"}, F.cells.map((c,i)=>el("div",{class:"mg-cell"},[F.S.draw(c.v,44), el("small",{text:String(i+1)})])))]),
+    explain:"Distintas: "+odd.join("; ")+"."}, opts);
+}
+
+/* ===== 5. SÍMBOLOS: traduce un código con su tabla (símbolos gemelos, dibujados en SVG) ===== */
+const SYM_D = [
+  ['<circle cx="10" cy="10" r="7" fill="none"/><path d="M10 3a7 7 0 0 0 0 14z" stroke="none"/>', 0],
+  ['<path d="M10 3 17 16H3z" fill="none"/><circle cx="10" cy="12" r="1.8" stroke="none"/>', 1],
+  ['<path d="M6 3v14" fill="none"/><path d="M6 3l9 4-9 4z" stroke="none"/>', 0],
+  ['<rect x="3" y="3" width="14" height="14" fill="none"/><path d="M3 3h7v7H3z" stroke="none"/>', 0],
+  ['<path d="M5 3v14h10" fill="none"/><circle cx="12" cy="7" r="2" stroke="none"/>', 0],
+  ['<path d="M3 13a7 7 0 0 1 14 0" fill="none"/><path d="M10 13v4" fill="none"/>', 1],
+  ['<path d="M5 3v14M5 3h10M5 10h7" fill="none"/>', 0],
+  ['<path d="M3 10h11M10 5l5 5-5 5" fill="none"/><circle cx="5" cy="5" r="1.8" stroke="none"/>', 0]
+];
+// cada símbolo base tiene su gemelo en espejo (eje vertical, o horizontal si el segundo campo es 1)
+function symSvg(id, size){
+  const base = SYM_D[id>>1], twin = id & 1;
+  const g = sv("svg",{viewBox:"0 0 20 20",width:size,height:size,role:"img",class:"mg-sym"});
+  const gr = sv("g",{fill:"var(--ink)",stroke:"var(--ink)","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round",transform: twin ? (base[1] ? "translate(0 20) scale(1 -1)" : "translate(20 0) scale(-1 1)") : ""});
+  gr.innerHTML = base[0]; g.append(gr); return g;
+}
+function genSimbolos(lvl){
+  lvl = lvl||1;
+  const bases = shuffle([...SYM_D.keys()]).slice(0,4), syms = shuffle(bases.flatMap(k=>[2*k, 2*k+1]));
+  const letters = shuffle("ABCDEFGHKLMNPRST".split("")).slice(0,8), map = {}; letters.forEach((l,i)=>map[l] = syms[i]);
+  const len = lvl<=1 ? 4 : lvl<=2 ? 5 : lvl<=3 ? 6 : 7;
+  const word = Array.from({length:len},()=>pick(letters)).join("");
+  const ans = word.split("").map(c=>map[c]), key = a=>a.join(",");
+  const seen = new Set([key(ans)]), opts = [ans];
+  for (let t=0; t<80 && opts.length<4; t++){
+    const a = ans.slice(), r = t<40 ? rnd(0,2) : 2;
+    if (r===0){ const i = rnd(0,a.length-1); a[i] = a[i]^1; }
+    else if (r===1){ const i = rnd(0,a.length-2); [a[i],a[i+1]] = [a[i+1],a[i]]; }
+    else { const i = rnd(0,a.length-1); a[i] = pick(syms.filter(s=>s!==a[i])); }
+    if (!seen.has(key(a))){ seen.add(key(a)); opts.push(a); }
+  }
+  const order = shuffle(opts.map((_,i)=>i));
+  const row = (a, sz) => el("span",{class:"mg-symrow"}, a.map(x=>symSvg(x, sz)));
+  return {kind:"mg_simbolos", prompt:"Traduce el código «"+word+"» con la tabla.", optMin:200,
+    node:()=>el("div",{class:"mg-symtab"}, letters.map(l=>el("div",{},[el("b",{text:l}), symSvg(map[l], 26)]))),
+    optionNodes: order.map(k=>row(opts[k], 24)), options: order.map((_,k)=>"Opción "+"ABCD"[k]), answer: order.indexOf(0),
+    explain:"«"+word+"»: la buena es la "+"ABCD"[order.indexOf(0)]+". Las trampas cambian un símbolo por su gemelo en espejo, intercambian dos vecinos o meten el de otra letra."};
+}
+
+/* ===== 6. COMPROBAR INDICATIVOS (versión de examen) ===== */
+function csVariants(cs){
+  const pre = cs.slice(0,3), num = cs.slice(3).split(""), out = new Set();
+  for (let t=0;t<40 && out.size<14;t++){
+    const d = num.slice(), r = rnd(0,3);
+    if (r===0 && d.length>1){ const i = rnd(0,d.length-2); [d[i],d[i+1]] = [d[i+1],d[i]]; out.add(pre+d.join("")); }
+    else if (r===1){ const i = rnd(0,d.length-1); d[i] = String((+d[i]+pick([1,9,5]))%10); out.add(pre+d.join("")); }
+    else if (r===2){ out.add(pick(AIRLINES)[0]+d.join("")); }
+    else { const i = rnd(0,2), p = pre.split(""); p[i] = String.fromCharCode(65+((p[i].charCodeAt(0)-65+pick([1,25,2]))%26)); out.add(p.join("")+d.join("")); }
+  }
+  out.delete(cs); return [...out];
+}
+function genCallsign(lvl){
+  lvl = lvl||1;
+  const cs = pick(AIRLINES)[0]+rnd(lvl<=1?100:1000, lvl<=1?999:9899);
+  const n = lvl<=1 ? 8 : 10, k = rnd(1,3);
+  const list = shuffle([...Array(k).fill(cs), ...shuffle(csVariants(cs)).slice(0,n-k)]);
+  const o = mc(k, [k+1,k-1,k+2,0,4].filter(x=>x>=0));
+  return Object.assign({kind:"mg_callsign", prompt:"¿Cuántas veces aparece exactamente "+cs+" en la lista?", mono:[list.slice(0,n/2).join("   "), list.slice(n/2).join("   ")],
+    explain:cs+" aparecía "+k+(k===1?" vez":" veces")+". Las trampas: cifras cambiadas de sitio, una cifra distinta o el mismo número con otra compañía."}, o);
+}
+
+/* ===== MOTOR DE MINIJUEGOS DE RESPUESTA (vidas, combo, niveles) ===== */
+const MG_INFO = [
+  {id:"giros", cat:"abstracto", name:"Giros", sub:"Bolas que giran por un octógono, cada una con su regla.", gen:genGiros, secs:[30,26,24,22,20],
+    tips:[["Cómo se juega","Mira las tres figuras y elige la cuarta. Cada bola tiene su propia regla."],["Sube la dificultad","Cada 5 aciertos, nivel nuevo: más bolas y después una que acelera."],["El truco","Sigue las bolas de una en una. Ver la figura entera de golpe es lo que hace fallar."]]},
+  {id:"casillas", cat:"abstracto", name:"Casillas con puntos", sub:"Puntos negro, gris y blanco que avanzan por una cuadrícula.", gen:genCasillas, secs:[30,26,24,22,20],
+    tips:[["Cómo se juega","Cada punto se mueve con una regla: por el borde o en orden de lectura. Elige el cuadro siguiente."],["Por qué","En la Fase 1 de 2026 cayeron cuadrados con puntos de colores siguiendo patrones."],["El truco","Cuenta cuántas casillas salta cada punto entre el 1 y el 2, y comprueba con el 3."]]},
+  {id:"pieza", cat:"espacial", name:"La pieza que sobra", sub:"Una figura y cuatro piezas: tres la forman.", gen:genPieza, secs:[75,70,65,60,55],
+    tips:[["Cómo se juega","Tres piezas forman la figura (girándolas, sin voltear). Marca la que sobra."],["Por qué","Montar figuras 2D con una pieza de más ha salido en 2024, 2025 y 2026."],["El truco","Cuenta casillas, coloca primero la pieza más rara y busca dónde encajan las esquinas."]]},
+  {id:"fatiga", cat:"atencion", name:"Fatiga visual", sub:"Avioncitos y señaleros casi iguales: encuentra los distintos.", custom:"fatiga",
+    tips:[["Cómo se juega","Toca todas las figuras distintas del modelo y pulsa «Listo»."],["Por qué","Es la prueba más estable de la Fase 1: 2024, 2025 y 2026."],["El truco","Barre por filas con un orden fijo y mira un solo detalle cada vez: alas, motores, cola."]]},
+  {id:"simbolos", cat:"atencion", name:"Símbolos", sub:"Traduce un código con una tabla de símbolos gemelos.", gen:genSimbolos, secs:[25,22,20,18,16],
+    tips:[["Cómo se juega","Cada letra tiene su símbolo. Elige la traducción exacta del código."],["Hay trampas","Símbolos gemelos (◐/◑, ▲/▼), dos vecinos cambiados de sitio o uno de otra letra."],["El truco","Traduce letra a letra y compara solo la opción candidata, no las cuatro a la vez."]]},
+  {id:"callsign", cat:"atencion", name:"Comprobar indicativos", sub:"Marca solo los que coinciden exactamente.", custom:"callsign",
+    tips:[["Cómo se juega","Arriba sale un indicativo. Toca todos los de la cuadrícula que sean idénticos y pulsa «Listo»."],["Dos formas de fallar","No marcar uno que sí es (grave: en frecuencia es un avión sin atender) o marcar uno parecido."],["El truco","Lee el indicativo en bloques: compañía + números, y compara primero los números."]]},
+  {id:"nback", cat:"memoria", name:"N-back de indicativos", sub:"¿Coincide con el de 1, 2 o 3 atrás?", custom:"nback",
+    tips:[["Cómo se juega","Van saliendo indicativos. Pulsa «Coincide» (o espacio) si es igual al de N posiciones atrás."],["Hay trampas","A veces repite el de una posición antes o después. Parece que coincide y no."],["Por qué","En frecuencia, el último avión que oyes desplaza al anterior. Esto entrena no perder el hilo."]]},
+  {id:"alreves", cat:"memoria", name:"Al revés", sub:"Ves un indicativo un instante y lo escribes del revés.", custom:"alreves",
+    tips:[["Cómo se juega","Un indicativo aparece un momento. Escríbelo entero al revés: IBE3421 → 1243EBI."],["Sube la dificultad","Cada nivel, más caracteres y menos tiempo a la vista."],["El truco","Divídelo en dos bloques y dale la vuelta a cada uno empezando por el final."]]}
+];
+const MG_CAT = {abstracto:"Abstracto", espacial:"Espacial", atencion:"Atención", memoria:"Memoria"};
+Object.assign(KIND_NAMES, {apt3:"Simulacro aptitudes 3 × 20", apt3_1:"Aptitudes · bloque 1 (atención)", apt3_2:"Aptitudes · bloque 2 (espacial)", apt3_3:"Aptitudes · bloque 3 (abstracto)"});
+
+function mgBest(id){ const rs = RESULTS.filter(r=>r.kind==="mg_"+id && r.pts!=null); return rs.length ? Math.max(...rs.map(r=>r.pts)) : null; }
+function mgStop(){ if (MG && MG.live){ try{ MG.live.stop(); }catch(e){} MG.live = null; } }
+function mgMenu(showIt){ mgStop(); $("#mgMenu").hidden = !showIt; if (showIt){ $("#mgRun").textContent = ""; renderJuegos(); } setTimeout(updateBack,0); }
+let MG_FILTER = "todos";
+function renderJuegos(){
+  const box = $("#mgList"); if (!box) return; box.textContent = "";
+  const fb = $("#mgFilt"); fb.textContent = "";
+  [["todos","Todos"],...Object.entries(MG_CAT)].forEach(([k,t])=>fb.append(el("button",{class:"chip"+(MG_FILTER===k?" on":""),text:t,onclick:()=>{ MG_FILTER = k; renderJuegos(); }})));
+  MG_INFO.filter(g=>MG_FILTER==="todos" || g.cat===MG_FILTER).forEach(g=>{
+    const best = mgBest(g.id), n = RESULTS.filter(r=>r.kind==="mg_"+g.id).length;
+    box.append(el("button",{class:"mg-card",onclick:()=>mgIntro(g)},[
+      el("span",{class:"mg-cat",text:MG_CAT[g.cat]}), el("b",{text:g.name}), el("span",{class:"muted",text:g.sub}),
+      el("span",{class:"mg-foot"},[el("span",{text:n ? "Récord "+best+" · "+n+(n===1?" partida":" partidas") : "Sin jugar"}), el("span",{class:"mg-go",text:"Jugar →"})])
+    ]));
+  });
+}
+function mgChoice(label, key, vals, def){
+  if (MG.opt[key]==null) MG.opt[key] = def;
+  const row = el("div",{class:"mg-seg"});
+  const draw = ()=>{ row.textContent = ""; vals.forEach(([v,t])=>row.append(el("button",{class:MG.opt[key]===v?"on":"",text:t,onclick:()=>{ MG.opt[key] = v; draw(); }}))); };
+  draw();
+  return el("div",{class:"mg-set"},[el("span",{class:"mg-lab",text:label}), row]);
+}
+function mgIntro(g){
+  mgStop(); $("#mgMenu").hidden = true; const host = $("#mgRun"); host.textContent = ""; setTimeout(updateBack,0);
+  const sets = [];
+  if (g.custom==="nback"){ sets.push(mgChoice("Nivel","nb_n",[[1,"1 atrás"],[2,"2 atrás"],[3,"3 atrás"]],2), mgChoice("Duración","nb_len",[[20,"20"],[30,"30"],[45,"45"]],30)); }
+  else sets.push(mgChoice("Ritmo","pace",[[1.4,"Tranquilo"],[1,"Normal"],[0.7,"Rápido"]],1));
+  const best = mgBest(g.id);
+  host.append(el("div",{class:"panel mg-intro"},[
+    el("div",{class:"row",style:"justify-content:space-between"},[el("span",{class:"mg-cat",text:MG_CAT[g.cat]}), el("button",{class:"btn",text:"Volver",onclick:()=>mgMenu(true)})]),
+    el("h2",{text:g.name}), el("p",{class:"muted",text:g.sub}),
+    el("div",{class:"mg-tips"}, g.tips.map((t,i)=>el("div",{},[el("span",{class:"mg-num",text:"0"+(i+1)}), el("b",{text:t[0]}), el("p",{text:t[1]})]))),
+    ...sets,
+    el("button",{class:"btn primary mg-start",text:"Empezar",onclick:()=>mgStart(g)}),
+    best!=null ? el("p",{class:"muted",style:"text-align:center",text:"Tu récord: "+best+" puntos"}) : null,
+    el("p",{class:"note",text:"En el ordenador: teclas 1-4 o A-D para responder, espacio o intro para seguir."})
+  ].filter(Boolean)));
+}
+function mgStart(g){
+  $("#mgMenu").hidden = true;
+  if (g.custom==="nback") return mgNback(g);
+  if (g.custom==="alreves") return mgAlReves(g);
+  if (g.custom==="fatiga" || g.custom==="callsign") return mgTap(g);
+  mgQuiz(g);
+}
+function mgHud(host, g){
+  const cells = {};
+  const hud = el("div",{class:"mg-hud"}, [["pts","Puntos","0"],["combo","Combo","×1"],["lvl","Nivel","1"],["lives","Vidas","●●●"]].map(([k,t,v])=>{ cells[k] = el("b",{text:v}); return el("div",{},[el("span",{text:t}), cells[k]]); }));
+  const bar = el("div",{class:"mg-bar"},[el("i")]);
+  const quit = el("button",{class:"btn",text:"Salir",onclick:()=>mgMenu(true)});
+  host.append(el("div",{class:"row",style:"justify-content:space-between"},[el("b",{text:g.name}), quit]), hud, bar);
+  return {set(k,v){ cells[k].textContent = v; }, bar:bar.firstChild};
+}
+function mgState(){ return {pts:0, combo:1, lvl:1, lives:3, ok:0, n:0, streak:0, t0:now()}; }
+function mgScoreOk(S, bonus){ S.ok++; S.n++; S.streak++; S.pts += Math.round((10 + (bonus||0)) * S.lvl * S.combo); S.combo = Math.min(5, S.combo+1); if (S.streak%5===0) S.lvl++; }
+function mgScoreBad(S){ S.n++; S.lives--; S.combo = 1; S.streak = 0; }
+function mgPaint(H, S){ H.set("pts", String(S.pts)); H.set("combo","×"+S.combo); H.set("lvl", String(S.lvl)); H.set("lives", "●".repeat(Math.max(0,S.lives))+"○".repeat(Math.max(0,3-S.lives))); }
+function mgEnd(g, S, extra){
+  mgStop();
+  const prevBest = mgBest(g.id);
+  saveResult({kind:"mg_"+g.id, score:S.ok, total:Math.max(S.n,1), pts:S.pts, lvl:S.lvl, ms:now()-S.t0, at:now()});
+  const host = $("#mgRun"); host.textContent = "";
+  const hist = RESULTS.filter(r=>r.kind==="mg_"+g.id && r.pts!=null).slice(-6).map(r=>r.pts);
+  const record = prevBest==null || S.pts>prevBest;
+  host.append(el("div",{class:"panel mg-intro"},[
+    el("span",{class:"mg-cat",text:MG_CAT[g.cat]}),
+    el("h2",{text:g.name+": "+S.pts+" puntos"}),
+    record && S.pts>0 ? el("div",{class:"feedback ok",text:"¡Récord nuevo!"}) : prevBest!=null ? el("p",{class:"muted",text:"Tu récord: "+prevBest+" puntos."}) : null,
+    el("div",{class:"mg-hud"}, [["Aciertos",S.ok+" / "+S.n],["Nivel",String(S.lvl)],["Tiempo",Math.round((now()-S.t0)/1000)+" s"],["% acierto",(S.n?Math.round(100*S.ok/S.n):0)+" %"]].map(([t,v])=>el("div",{},[el("span",{text:t}), el("b",{text:v})]))),
+    ...(extra||[]).map(t=>el("p",{text:t})),
+    hist.length>1 ? el("p",{class:"muted",text:"Tus últimas partidas: "+hist.join(" → ")}) : null,
+    el("div",{class:"row"},[el("button",{class:"btn primary",text:"Jugar otra vez",onclick:()=>mgStart(g)}), el("button",{class:"btn",text:"Cambiar ajustes",onclick:()=>mgIntro(g)}), el("button",{class:"btn",text:"Volver",onclick:()=>mgMenu(true)})])
+  ].filter(Boolean)));
+}
+
+function mgQuiz(g){
+  mgStop(); const host = $("#mgRun"); host.textContent = "";
+  const S = mgState(), H = mgHud(host, g), body = el("div",{class:"mg-body"}); host.append(body);
+  const pace = MG.opt.pace||1;
+  let tick = null, live = true, ctl;
+  function next(){
+    if (!live) return;
+    mgPaint(H, S);
+    if (S.lives<=0) return mgEnd(g, S);
+    const q = g.gen(S.lvl), lim = (g.secs[Math.min(S.lvl,g.secs.length)-1]) * pace * 1000, t0 = now();
+    body.textContent = "";
+    body.append(el("div",{class:"mg-prompt",text:q.prompt}));
+    if (q.mono) body.append(el("div",{class:"mono mg-mono"}, q.mono.map(l=>el("div",{text:l}))));
+    if (q.node) body.append(q.node());
+    const ob = el("div",{class:"opts"}); if (q.optionNodes) ob.style.gridTemplateColumns = "repeat(auto-fit,minmax("+(q.optMin||110)+"px,1fr))";
+    const btns = q.options.map((o,k)=>el("button",{"aria-label":o,onclick:()=>answer(k)},[el("span",{class:"kbd",text:"ABCD"[k]}), q.optionNodes ? q.optionNodes[k] : o]));
+    if (q.optionNodes) btns.forEach(b=>{ b.style.display="flex"; b.style.alignItems="center"; b.style.justifyContent="center"; });
+    btns.forEach(b=>ob.append(b)); body.append(ob);
+    let done = false;
+    clearInterval(tick);
+    tick = setInterval(()=>{ const f = Math.max(0, 1-(now()-t0)/lim); H.bar.style.width = (f*100)+"%"; H.bar.classList.toggle("low", f<.25); if (!f && !done) answer(-1); }, 100);
+    function answer(k){
+      if (done) return; done = true; clearInterval(tick);
+      const ok = k===q.answer;
+      btns.forEach((b,j)=>{ b.disabled = true; if (j===q.answer) b.classList.add("ok"); else if (j===k) b.classList.add("bad"); });
+      if (ok){ mgScoreOk(S, Math.round(10*Math.max(0, 1-(now()-t0)/lim))); mgPaint(H,S); setTimeout(next, 450); ctl.go = null; return; }
+      mgScoreBad(S); mgPaint(H,S);
+      const fb = el("div",{class:"feedback bad",text:(k===-1?"Tiempo agotado. ":"Incorrecto. ")+(q.explain||"")});
+      body.append(fb);
+      if (q.solution) body.append(el("div",{class:"mg-center"},[q.solution()]));
+      const go = el("button",{class:"btn primary",text:S.lives>0?"Seguir":"Ver resultado",onclick:()=>{ ctl.go = null; next(); }});
+      body.append(el("div",{class:"row"},[go])); ctl.go = ()=>go.click();
+      setTimeout(()=>go.scrollIntoView({block:"nearest",behavior:"smooth"}), 50);
+    }
+    ctl.choose = k => { if (!done && k<btns.length) answer(k); };
+  }
+  ctl = {choose:()=>{}, go:null, key(e){ const k = e.key.toLowerCase(); const i = "1234".indexOf(k)>=0 ? "1234".indexOf(k) : "abcd".indexOf(k); if (i>=0){ ctl.choose(i); return true; } if ((e.key==="Enter"||e.code==="Space") && ctl.go){ ctl.go(); return true; } return false; }, stop(){ live = false; clearInterval(tick); }};
+  MG.live = ctl; next();
+}
+
+/* Juegos de tocar casillas: fatiga visual y comprobar indicativos */
+function mgTap(g){
+  mgStop(); const host = $("#mgRun"); host.textContent = "";
+  const S = mgState(), H = mgHud(host, g), body = el("div",{class:"mg-body"}); host.append(body);
+  const pace = MG.opt.pace||1;
+  let tick = null, live = true, ctl, misses = 0, fas = 0;
+  function round(){
+    if (!live) return;
+    mgPaint(H,S); if (S.lives<=0) return mgEnd(g, S, ["Indicativos o figuras sin marcar: "+misses+". Marcados de más: "+fas+"."]);
+    body.textContent = "";
+    let items, model, cols, lim;
+    if (g.custom==="fatiga"){
+      const F = genFatigaGrid(Math.min(S.lvl,3)); cols = F.n>16 ? 5 : 4; lim = (14 + F.n*0.9) * pace * Math.pow(0.93, S.lvl-1) * 1000;
+      model = el("div",{class:"mg-model"},[el("span",{class:"muted",text:"Modelo"}), F.S.draw(F.S.model,56)]);
+      items = F.cells.map(c=>({node:F.S.draw(c.v,48), hit:c.odd, why:c.why}));
+      body.append(el("div",{class:"mg-prompt",text:"Toca las figuras distintas del modelo ("+(F.nd===1?"puede haber una o más":"hay varias")+")."}));
+    } else {
+      const cs = pick(AIRLINES)[0]+rnd(S.lvl<=1?100:1000, S.lvl<=1?999:9899), n = S.lvl<=1 ? 9 : 12, k = rnd(1,3);
+      cols = 3; lim = (8 + n*0.8) * pace * Math.pow(0.92, S.lvl-1) * 1000;
+      model = el("div",{class:"mg-model"},[el("span",{class:"muted",text:"Busca"}), el("b",{class:"mono",style:"font-size:1.5rem",text:cs})]);
+      items = shuffle([...Array(k).fill(cs), ...shuffle(csVariants(cs)).slice(0,n-k)]).map(x=>({node:el("span",{class:"mono",text:x}), hit:x===cs}));
+      body.append(el("div",{class:"mg-prompt",text:"Toca todos los que coinciden exactamente."}));
+    }
+    body.append(model);
+    const grid = el("div",{class:"mg-grid tap",style:"grid-template-columns:repeat("+cols+",1fr)"});
+    const marks = items.map(()=>false);
+    const cells = items.map((it,i)=>{ const b = el("button",{class:"mg-cell",onclick:()=>{ if (done) return; marks[i] = !marks[i]; b.classList.toggle("on", marks[i]); }},[it.node]); grid.append(b); return b; });
+    body.append(grid);
+    const ready = el("button",{class:"btn primary mg-start",text:"Listo",onclick:()=>finish()}); body.append(ready);
+    let done = false; const t0 = now();
+    clearInterval(tick);
+    tick = setInterval(()=>{ const f = Math.max(0, 1-(now()-t0)/lim); H.bar.style.width = (f*100)+"%"; H.bar.classList.toggle("low", f<.25); if (!f && !done) finish(); }, 100);
+    ctl.go = ()=>ready.click();
+    function finish(){
+      if (done) return; done = true; clearInterval(tick);
+      let m = 0, f = 0; const why = [];
+      items.forEach((it,i)=>{ const c = cells[i]; c.disabled = true;
+        if (it.hit && marks[i]) c.classList.add("ok"); else if (it.hit){ c.classList.add("miss"); m++; if (it.why) why.push((i+1)+": "+it.why); } else if (marks[i]){ c.classList.add("bad"); f++; } });
+      misses += m; fas += f;
+      if (!m && !f){ mgScoreOk(S, Math.round(10*Math.max(0, 1-(now()-t0)/lim))); mgPaint(H,S); ctl.go = null; setTimeout(round, 700); return; }
+      mgScoreBad(S); mgPaint(H,S);
+      ready.remove();
+      body.append(el("div",{class:"feedback bad",text:(m ? "Te dejaste "+m+(m===1?" sin marcar":" sin marcar")+" (en rojo con borde). " : "")+(f ? "Marcaste "+f+" de más. " : "")+(why.length ? "Eran distintas: "+why.join("; ")+"." : "")}));
+      const go = el("button",{class:"btn primary",text:S.lives>0?"Seguir":"Ver resultado",onclick:()=>{ ctl.go = null; round(); }});
+      body.append(el("div",{class:"row"},[go])); ctl.go = ()=>go.click();
+    }
+  }
+  ctl = {go:null, key(e){ if ((e.key==="Enter"||e.code==="Space") && ctl.go){ ctl.go(); return true; } return false; }, stop(){ live = false; clearInterval(tick); }};
+  MG.live = ctl; round();
+}
+
+/* N-back de indicativos con trampas */
+function mgNback(g){
+  mgStop(); const host = $("#mgRun"); host.textContent = "";
+  const N = MG.opt.nb_n||2, LEN = MG.opt.nb_len||30;
+  const S = mgState(); S.lvl = N;
+  const H = mgHud(host, g); H.set("lvl", N+" atrás"); H.set("lives","—"); H.set("combo","×1");
+  const pool = Array.from({length:7},()=>pick(AIRLINES)[0]+rnd(100,989));
+  const seq = [];
+  for (let i=0;i<LEN;i++){
+    const r = Math.random();
+    if (i>=N && r<.3){ seq.push(seq[i-N]); continue; }
+    if (i>=N && r<.47){ const c = [N>1 ? seq[i-N+1] : null, i-N-1>=0 ? seq[i-N-1] : null].filter(x=>x && x!==seq[i-N]); if (c.length){ seq.push(pick(c)); continue; } }
+    let x; do { x = pick(pool); } while (i>=N && x===seq[i-N]); seq.push(x);
+  }
+  const cur = el("div",{class:"mg-nb mono",text:"—"}), info = el("div",{class:"muted",style:"text-align:center",text:"Pulsa solo si es igual al de "+N+(N===1?" posición":" posiciones")+" atrás."});
+  const fb = el("div",{class:"mg-nbfb"});
+  const btn = el("button",{class:"btn primary mg-start",text:"Coincide (espacio)",onclick:()=>press()});
+  host.append(el("div",{class:"mg-body"},[cur, fb, btn, info]));
+  let fbTok = 0, i = -1, pressed = false, hits = 0, misses = 0, fa = 0, cr = 0, lureFa = 0, live = true;
+  const isT = k => k>=N && seq[k]===seq[k-N];
+  const isLure = k => !isT(k) && ((k>=N-1 && N>1 && seq[k]===seq[k-N+1]) || (k>=N+1 && seq[k]===seq[k-N-1]));
+  function press(){ if (i<0 || pressed || !live) return; pressed = true;
+    if (isT(i)){ hits++; S.pts += 10*S.combo; S.combo = Math.min(5,S.combo+1); fb.textContent = "✓"; fb.className = "mg-nbfb ok"; }
+    else { fa++; if (isLure(i)) lureFa++; S.combo = 1; S.pts = Math.max(0, S.pts-5); fb.textContent = isLure(i) ? "✗ trampa: era el de "+(seq[i]===seq[i-N-1]?N+1:N-1)+" atrás" : "✗ no coincidía"; fb.className = "mg-nbfb bad"; }
+    mgPaint2(); }
+  function mgPaint2(){ H.set("pts",String(S.pts)); H.set("combo","×"+S.combo); }
+  function step(){
+    if (!live) return;
+    if (i>=0){ if (!pressed){ if (isT(i)){ misses++; S.combo = 1; fb.textContent = "✗ se te pasó: coincidía"; fb.className = "mg-nbfb bad"; } else if (i>=N) cr++; } }
+    i++; pressed = false; mgPaint2();
+    H.bar.style.width = (100*(1-i/LEN))+"%";
+    if (i>=LEN) return finish();
+    cur.textContent = seq[i]; cur.classList.remove("pop"); void cur.offsetWidth; cur.classList.add("pop");
+    const tok = ++fbTok; setTimeout(()=>{ if (tok===fbTok && !pressed){ fb.textContent = ""; fb.className = "mg-nbfb"; } }, 1100);
+  }
+  const iv = setInterval(step, 2600); step();
+  function finish(){
+    clearInterval(iv); live = false;
+    S.ok = hits + cr; S.n = LEN - N;
+    mgEnd(g, S, ["Coincidencias detectadas: "+hits+" de "+(hits+misses)+". Falsas alarmas: "+fa+(lureFa ? " ("+lureFa+" en trampas de posición)" : "")+".", "Consejo: repite en voz baja los últimos "+N+" y suelta el más antiguo en cada paso."]);
+  }
+  MG.live = {key(e){ if (e.code==="Space"||e.key==="Enter"){ press(); return true; } return false; }, stop(){ clearInterval(iv); live = false; }};
+}
+
+/* Al revés: memoriza y escribe invertido */
+function mgAlReves(g){
+  mgStop(); const host = $("#mgRun"); host.textContent = "";
+  const S = mgState(), H = mgHud(host, g), body = el("div",{class:"mg-body"}); host.append(body);
+  const pace = MG.opt.pace||1; let live = true, ctl, timer = null;
+  function mk(){ const L = S.lvl; const pre = pick(AIRLINES)[0]; const digits = L<=1 ? 2 : L<=2 ? 3 : L<=4 ? 4 : 5; let s = pre + String(rnd(Math.pow(10,digits-1), Math.pow(10,digits)-1)); if (L>=4) s += pick("ABCDEFGHJKLMNPRSTUVWXYZ".split("")); return s; }
+  function round(){
+    if (!live) return; mgPaint(H,S); if (S.lives<=0) return mgEnd(g,S,["Truco: dale la vuelta por bloques. IBE3421 → «1243» + «EBI»."]);
+    const s = mk(), rev = s.split("").reverse().join(""), showMs = Math.max(700, (2200 - S.lvl*180) * pace);
+    body.textContent = "";
+    const big = el("div",{class:"mg-nb mono",text:s}); body.append(el("div",{class:"mg-prompt",text:"Memoriza"}), big);
+    H.bar.style.width = "100%"; const t0 = now();
+    timer = setInterval(()=>{ const f = Math.max(0,1-(now()-t0)/showMs); H.bar.style.width = (f*100)+"%"; if (!f){ clearInterval(timer); ask(); } }, 50);
+    function ask(){
+      body.textContent = "";
+      const inp = el("input",{class:"mg-in mono",autocomplete:"off",autocapitalize:"characters",spellcheck:"false",placeholder:"Escríbelo al revés"});
+      const ok = el("button",{class:"btn primary mg-start",text:"Comprobar",onclick:()=>check()});
+      body.append(el("div",{class:"mg-prompt",text:"Escríbelo al revés ("+s.length+" caracteres)"}), inp, ok);
+      setTimeout(()=>inp.focus(), 30);
+      inp.addEventListener("keydown", e=>{ if (e.key==="Enter"){ e.preventDefault(); check(); } });
+      let done = false;
+      function check(){
+        if (done) return; done = true;
+        const v = inp.value.toUpperCase().replace(/\s+/g,"");
+        if (v===rev){ mgScoreOk(S, 0); mgPaint(H,S); body.append(el("div",{class:"feedback ok",text:"✓ "+rev})); setTimeout(round, 600); return; }
+        mgScoreBad(S); mgPaint(H,S); inp.disabled = true; ok.remove();
+        body.append(el("div",{class:"feedback bad",text:"Era "+s+" → "+rev+". Escribiste "+(v||"(nada)")+"."}));
+        const go = el("button",{class:"btn primary",text:S.lives>0?"Seguir":"Ver resultado",onclick:()=>{ ctl.go = null; round(); }});
+        body.append(el("div",{class:"row"},[go])); ctl.go = ()=>go.click(); go.focus();
+      }
+    }
+  }
+  ctl = {go:null, key(e){ if (e.target && e.target.tagName==="INPUT") return false; if ((e.key==="Enter"||e.code==="Space") && ctl.go){ ctl.go(); return true; } return false; }, stop(){ live = false; clearInterval(timer); }};
+  MG.live = ctl; round();
+}
+document.addEventListener("keydown", e=>{
+  if (current!=="juegos" || !MG.live || e.repeat) return;
+  if (MG.live.key(e)){ e.preventDefault(); e.stopImmediatePropagation(); if (document.activeElement && document.activeElement.tagName==="BUTTON") document.activeElement.blur(); }
+}, true);
+
+/* ===== SIMULACRO DE APTITUDES: 3 bloques × 20 min (atención, espacial, abstracto) ===== */
+Object.assign(G, {mg_giros:()=>genGiros(rnd(2,4)), mg_casillas:()=>genCasillas(rnd(1,3)), mg_pieza:()=>genPieza(rnd(2,3)), mg_fatiga:()=>genFatiga(rnd(2,3)), mg_simbolos:()=>genSimbolos(rnd(2,4)), mg_callsign:()=>genCallsign(2)});
+Object.assign(KIND_NAMES, {mg_giros:"Giros", mg_casillas:"Casillas con puntos", mg_pieza:"La pieza que sobra", mg_fatiga:"Fatiga visual", mg_simbolos:"Símbolos", mg_callsign:"Comprobar indicativos"});
+const APT3 = [
+  {kind:"apt3_1", title:"Bloque 1 · Atención y percepción", n:26, mix:["mg_fatiga","mg_fatiga","mg_simbolos","mg_callsign","comparar"]},
+  {kind:"apt3_2", title:"Bloque 2 · Razonamiento espacial", n:25, mix:["mg_pieza","mg_pieza","rot"]},
+  {kind:"apt3_3", title:"Bloque 3 · Razonamiento abstracto", n:25, mix:["mg_giros","mg_casillas","matriz","seriefig","distinta"]}
+];
+G.rot = G.rot || genRot;
+function startApt3(){
+  const acc = {score:0, wrong:0, blank:0, total:0, parts:[], t0:now()};
+  function block(b){
+    const B = APT3[b], plan = shuffle(Array.from({length:B.n},(_,i)=>B.mix[i % B.mix.length]));
+    runBlock($("#psicoRun"), $("#psicoMenu"), {kind:B.kind, title:B.title+" · 20 min", count:B.n, totalTime:20*60, exam:true, allowSkip:true, showMisses:30,
+      gen:i=>Object.assign({kind:plan[i]}, G[plan[i]]()),
+      onDone:(score,count,aborted,x)=>{
+        acc.score += score; acc.wrong += x.wrong; acc.blank += x.blank; acc.total += count; acc.parts.push({k:B.kind, score, wrong:x.wrong, total:count});
+        if (b===2 || aborted){
+          if (!aborted) saveResult({kind:"apt3", score:acc.score, total:acc.total, wrong:acc.wrong, blank:acc.blank, parts:acc.parts, ms:now()-acc.t0, at:now()});
+          const net = Math.max(0, acc.score - acc.wrong/3), base50 = acc.total ? net*50/acc.total : 0;
+          return {ok: base50>=25, text: (aborted ? "Simulacro interrumpido. " : "") + "Total de los bloques hechos: "+acc.score+" aciertos y "+acc.wrong+" errores sobre "+acc.total+" → "+net.toFixed(2).replace(".",",")+" netos, equivale a "+base50.toFixed(1).replace(".",",")+" / 50 (mínimo orientativo: 25). "+acc.parts.map(p=>KIND_NAMES[p.k].split("(")[1].replace(")","")+" "+p.score+"/"+p.total).join(" · ")+"."};
+        }
+        return {ok:true, text:"Bloque terminado. No se puede volver a él. El siguiente tiene su propio reloj de 20 minutos."};
+      },
+      after: b<2 ? (aborted=>aborted ? null : {label:"Empezar el bloque "+(b+2), fn:()=>block(b+1)}) : null
+    });
+  }
+  block(0);
+}
+
+$("#startApt3").addEventListener("click", startApt3);
 
 /* ---------- arranque ---------- */
 let startTab = STANDALONE ? "trayecto" : "hoy";
