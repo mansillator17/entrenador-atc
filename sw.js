@@ -1,5 +1,5 @@
 // Service worker del Entrenador ATC: app y temas siempre disponibles; audios guardados al escucharlos o descargarlos.
-const V = "atc-8a402dae21";
+const V = "atc-caca3d460a";
 const AUDIO = "atc-audio-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "audios.json", "icons/icon-180.png", "icons/icon-192.png", "ingles.json.enc", "crypt.json", "temas/tema1.json.enc", "temas/tema10.json.enc", "temas/tema2.json.enc", "temas/tema3.json.enc", "temas/tema4.json.enc", "temas/tema5.json.enc", "temas/tema6.json.enc", "temas/tema7.json.enc", "temas/tema8.json.enc", "temas/tema9.json.enc", "examenes.json.enc", "videos/tema1.json.enc", "videos/tema10.json.enc", "videos/tema2.json.enc", "videos/tema3.json.enc", "videos/tema4.json.enc", "videos/tema5.json.enc", "videos/tema6.json.enc", "videos/tema7.json.enc", "videos/tema8.json.enc", "videos/tema9.json.enc", "videos/temaen.json.enc"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
     let done = false;
     const fallback = () => caches.match(req, {ignoreSearch: true}).then(hit => { if (!done && hit) { done = true; resolve(hit); } return hit; });
     const t = setTimeout(fallback, 3500);
-    fetch(req).then(r => {
+    fetch(req.mode === "navigate" ? req.url : req, {cache: "no-cache"}).then(r => {
       clearTimeout(t);
       if (r.ok) { const cp = r.clone(); caches.open(V).then(c => c.put(req, cp)); }
       if (!done) { done = true; resolve(r); }
