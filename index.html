@@ -4606,7 +4606,7 @@ function renderExr(){
     box.append(el("h3",{text:h, style:"margin-top:8px"}));
     const list = el("div",{class:"list"});
     EXR.filter(ex=>ex.tipo===tipo).forEach(ex=>{
-      const b = exrBest(ex), nav = ex.preguntas.filter(p=>p.aviso).length;
+      const b = exrBest(ex), nav = ex.preguntas.filter(p=>p.aviso&&!p.errata).length;
       list.append(el("button",{class:"item",onclick:()=>startExr(ex)},[el("span",{class:"ico"},[icon(tipo==="teoria"?"book":"globe")]),
         el("span",{class:"tx"},[el("b",{text:(t=>t.charAt(0).toUpperCase()+t.slice(1))(ex.titulo.split(" · ").pop())}), el("span",{text:ex.conv+" · "+(b ? "mejor "+b.best+" % neto · "+b.n+(b.n===1?" intento":" intentos") : "sin hacer")+(nav ? " · ⚠ "+nav+(nav===1?" pregunta desfasada":" preguntas desfasadas") : "")})]),
         b ? el("span",{class:"chip",text:b.last+" %"}) : null]));
