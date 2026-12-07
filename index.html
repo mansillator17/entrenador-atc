@@ -2943,7 +2943,7 @@ async function loadTemas(){
   const [res, exr] = await Promise.all([Promise.all(TEMA_FILES.map(n=>fetch("temas/tema"+n+".json").then(r=>r.ok?r.json():null).catch(()=>null))), fetch("examenes.json").then(r=>r.ok?r.json():null).catch(()=>null)]);
   TEMAS = res.filter(Boolean).sort((a,b)=>a.n-b.n);
   EXR = (exr && exr.examenes) || []; exrMergeTemas();
-  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; KIND_NAMES["tema"+t.n+"x"] = "Modo difícil T"+t.n; });
+  TEMAS.forEach(t=>{ KIND_NAMES["tema"+t.n] = "Test tema "+t.n; KIND_NAMES["tema"+t.n+"p"] = "Test personalizado T"+t.n; KIND_NAMES["tema"+t.n+"f"] = "Fallos T"+t.n; KIND_NAMES["tema"+t.n+"d"] = "Dudosas T"+t.n; KIND_NAMES["tema"+t.n+"x"] = "Modo difícil T"+t.n; KIND_NAMES["tema"+t.n+"e"] = "Nivel examen T"+t.n; });
   $("#exTemas").textContent = ""; TEMAS.forEach(t=>$("#exTemas").append(el("option",{value:"Tema "+t.n+": "+t.titulo})));
   temasLoaded = true; indexQuestions(); refreshCards(); renderTemas(); renderHoyTema(); renderTrayecto();
 }
@@ -3491,10 +3491,15 @@ function sheetChoices(opts, def, onPick){
 function temaTestSheet(t){
   const c = temaCounts(t), N = t.preguntas.length;
   openSheet("Test del tema "+t.n, "Salen primero las que fallaste y las que aún no has visto ("+c.unseen+" sin ver"+(c.fail?", "+c.fail+(c.fail===1?" fallada":" falladas")+" por dominar":"")+").", (sh, close)=>{
-    sh.append(el("h3",{class:"sh-lbl",text:"Todo el tema · ¿cuántas preguntas?"}),
-      sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(N<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
+    const NE = t.preguntas.filter(q=>q.src==="estilo").length, NT = N - NE;
+    sh.append(el("h3",{class:"sh-lbl",text:"Entrenamiento · para estudiar el tema"}),
+      sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(NT<o[0]-9)), 20, k=>{ close(); startTemaTest(t, k); }));
+    if (NE) sh.append(el("h3",{class:"sh-lbl",text:"Nivel examen · opciones largas y combinadas"}),
+      sheetChoices([[10,"preguntas","Rápido"],[20,"preguntas","Lo normal"],[30,"preguntas","A fondo"]].map(o=>o.concat(NE<o[0]-9)), 0, k=>{ close(); startTemaTest(t, k, "examen"); }));
     sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaDificil(t); }},[
       el("span",{class:"tx"},[el("b",{text:"Modo difícil · 20 preguntas"}), el("span",{text:"Más cerca del examen: «¿cuál es incorrecta?», «¿cuántas son correctas?» y menos tiempo por pregunta."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:"🔥"})]));
+    sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); show("examenes"); }},[
+      el("span",{class:"tx"},[el("b",{text:"Examen real"}), el("span",{text:"Los exámenes de 2024 a 2026 no salen en los tests de tema: guárdalos para hacerlos enteros, como simulacro."})]), el("span",{"aria-hidden":"true",text:"›"})]));
     const fl = temaFallos(t);
     if (fl.length) sh.append(el("button",{class:"btn sh-row",onclick:()=>{ close(); startTemaFallos(t); }},[
       el("span",{class:"tx"},[el("b",{text:"Repasar mis fallos de este tema"}), el("span",{text:fl.length+(fl.length===1?" pregunta":" preguntas")+" por dominar"+(fl.length>30?" (salen las 30 que más fallas)":"")+". Salen cuando las aciertas dos veces seguidas."})]), el("span",{class:"chip",style:"color:var(--bad);border-color:var(--bad)",text:String(fl.length)})]));
@@ -3632,8 +3637,9 @@ function startTemaCustom(t, sel, n){
     onBack:()=>renderTemaCustom(t)
   });
 }
-function temaPick(t, n){
-  const all = t.preguntas.map(q=>({q, id:"q"+t.n+"-"+hsh(q.q)}));
+function temaPick(t, n, lvl){
+  const pool = lvl==="examen" ? t.preguntas.filter(q=>q.src==="estilo") : lvl==="base" ? t.preguntas.filter(q=>q.src!=="estilo") : t.preguntas;
+  const all = pool.map(q=>({q, id:"q"+t.n+"-"+hsh(q.q)}));
   const failed = shuffle(all.filter(x=>isTrap(x.id))).slice(0, Math.ceil(n/3));
   const used = new Set(failed.map(x=>x.id));
   const rest = shuffle(all.filter(x=>!used.has(x.id))).sort((a,b)=>(SEEN[a.id]||0)-(SEEN[b.id]||0));
@@ -3644,11 +3650,10 @@ function temaCounts(t){
   t.preguntas.forEach(q=>{ const id = "q"+t.n+"-"+hsh(q.q); if (!SEEN[id] && !TRAP[id]) unseen++; if (isTrap(id)) fail++; });
   return {unseen, fail};
 }
-function startTemaTest(t, n){
-  n = Math.min(n || TEST_N, t.preguntas.length);
-  const qs = temaPick(t, n);
+function startTemaTest(t, n, lvl){
+  const qs = temaPick(t, n || TEST_N, lvl==="examen" ? "examen" : "base");
   runBlock($("#temaRun"), $("#temaMenu"), {
-    kind:"tema"+t.n, title:"Test tema "+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
+    kind:"tema"+t.n+(lvl==="examen"?"e":""), title:(lvl==="examen"?"Nivel examen · tema ":"Test tema ")+t.n, count:qs.length, perItem:TEST_SECS, showMisses:20, missTema:"Fallos T"+t.n+" · "+t.titulo,
     gen:(i)=>{ const q = qs[i]; const opts = qOpts(q); return {qid:"q"+t.n+"-"+hsh(q.q), label:"Tema "+t.n+" · "+t.titulo, prompt:q.q, options:opts, answer:opts.indexOf(q.o[0]), explain:q.e||""}; },
     onDone:(score,total,aborted)=>{
       if (aborted) return {ok:false, text:"Test abandonado: no cuenta para desbloquear el siguiente tema."};
@@ -4088,7 +4093,9 @@ let ENQ = [];                      // banco de inglés C1 (ingles.json)
 const QINDEX = {};                 // id -> {label, q:{q,o,e}, n}
 function indexQuestions(){
   TEMAS.forEach(t=>(t.preguntas||[]).forEach(q=>{ QINDEX["q"+t.n+"-"+hsh(q.q)] = {label:"Tema "+t.n+" · "+t.titulo, q, n:t.n}; }));
-  const cnt = {}; ENQ.forEach(q=>{ cnt[q.q] = (cnt[q.q]||0)+1; });
+  TEMAS.forEach(t=>(t.examen||[]).forEach(q=>{ const id = "q"+t.n+"-"+hsh(q.q); if (!QINDEX[id]) QINDEX[id] = {label:"Examen real · Tema "+t.n, q, n:t.n}; }));
+  const cnt = {}; ENQ.concat(ENX).forEach(q=>{ cnt[q.q] = (cnt[q.q]||0)+1; });
+  ENX.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); if (!QINDEX[q.id]) QINDEX[q.id] = {label:"Examen real · Inglés", q, n:0}; });
   ENQ.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); QINDEX[q.id] = {label:"Inglés · "+(q.g ? "Huecos · "+q.g : q.t||"Gramática y vocabulario"), q, n:0}; });
 }
 async function loadIngles(){
@@ -4665,22 +4672,22 @@ function startMixto(host, menu, onBack, n){
 }
 
 /* --- exámenes reales de la Fase 1 (examenes.json) --- */
-let EXR = [];
-function exrQid(ex, p){ return ex.tipo==="teoria" ? "q"+p.n+"-"+hsh(p.q) : (ENQ.find(q=>q.q===p.q && q.o[0]===p.o[p.r])||{}).id; }
+let EXR = [], ENX = []; // ENX: inglés de exámenes reales, fuera de los tests de inglés
+function exrQid(ex, p){ return ex.tipo==="teoria" ? "q"+p.n+"-"+hsh(p.q) : (ENQ.concat(ENX).find(q=>q.q===p.q && q.o[0]===p.o[p.r])||{}).id; }
 function exrMergeTemas(){
   EXR.filter(ex=>ex.tipo==="teoria").forEach(ex=>ex.preguntas.forEach(p=>{
     const t = TEMAS.find(x=>x.n===p.n); if (!t || p.fuera) return;
-    t.preguntas = t.preguntas || [];
-    if (t.preguntas.some(q=>q.q===p.q)) return;
+    t.examen = t.examen || []; // aparte del banco: los exámenes reales se guardan para los simulacros
+    if (t.examen.some(q=>q.q===p.q)) return;
     const o = [p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j));
-    t.preguntas.push({q:p.q, o, e:p.e, src:"examen", ex:ex.id, fix: p.o.some(x=>COMBO_RE.test(x.trim())) ? p.o.filter((x,j)=>p.o.indexOf(x)===j) : undefined});
+    t.examen.push({q:p.q, o, e:p.e, src:"examen", ex:ex.id, fix: p.o.some(x=>COMBO_RE.test(x.trim())) ? p.o.filter((x,j)=>p.o.indexOf(x)===j) : undefined});
   }));
   EXR.forEach(ex=>{ KIND_NAMES["exr_"+ex.id] = "Examen real · "+ex.titulo; });
 }
 function exrMergeIngles(){
   EXR.filter(ex=>ex.tipo==="ingles").forEach(ex=>ex.preguntas.forEach(p=>{
-    if (ENQ.some(q=>q.q===p.q && q.o[0]===p.o[p.r])) return;
-    ENQ.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, t:"Examen real", src:"examen"});
+    if (ENX.some(q=>q.q===p.q && q.o[0]===p.o[p.r])) return;
+    ENX.push({q:p.q, o:[p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r && o!==p.o[p.r] && p.o.indexOf(o)===j)), e:p.e, t:"Examen real", src:"examen"});
   }));
 }
 function exrBest(ex){
