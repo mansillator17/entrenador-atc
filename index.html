@@ -814,6 +814,23 @@ body.trip-open{overflow:hidden}
 .mg-radctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .mg-radctl .btn{min-height:48px;min-width:110px}
 .opts button.mg-struck>span:last-child{text-decoration:line-through;opacity:.45}
+.mg-strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.mg-strips>div{background:var(--strip);color:var(--strip-ink);border-left:4px solid var(--strip-edge);border-radius:8px;padding:8px 10px;font-weight:700;text-align:center}
+.mg-pdea-wrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:12px;align-items:start}
+.mg-pdea{width:100%;height:auto;display:block;border-radius:14px;touch-action:manipulation}
+.mg-side{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mg-selbox{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;display:flex;flex-direction:column;gap:6px}
+.mg-selbox .row{flex-wrap:wrap;gap:6px}
+.mg-flsel{font:600 1rem var(--f-mono);padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.mg-stripl{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.mg-strip{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;background:var(--strip);color:var(--strip-ink);border:1px solid var(--line);border-left:4px solid var(--strip-edge);border-radius:8px;padding:6px 8px;font:500 .82rem var(--f-mono);cursor:pointer}
+.mg-strip.on{outline:2px solid var(--accent)}
+.mg-strip.xfer{border-left-color:var(--bad)}
+.mg-strip .btn{padding:4px 10px;min-height:32px;font-size:.78rem}
+.mg-radio{background:var(--panel-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;display:flex;flex-direction:column;gap:6px}
+.mg-radio .row{gap:6px;flex-wrap:wrap}
+.mg-errs{font-weight:700;text-align:center}
+@media (max-width:760px){ .mg-pdea-wrap{grid-template-columns:1fr} .mg-stripl{max-height:none} }
 /* minijuegos v0.7 */
 .mg-filt{display:flex;gap:8px;flex-wrap:wrap}
 .mg-filt .chip{cursor:pointer;font-size:.8rem;padding:6px 12px}
@@ -883,7 +900,7 @@ body.trip-open{overflow:hidden}
 
 <div class="shell">
 <aside class="side">
-  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.8 · ENAIRE 2026</small></span></div>
+  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.9 · ENAIRE 2026</small></span></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
   <button class="sync" id="sync" type="button">Cargando progreso…</button>
 </aside>
@@ -5702,6 +5719,323 @@ function mgRadar(g){
 
 const _mgStart0 = mgStart;
 mgStart = function(g){ if (g.custom==="rayo") return mgRayo(g); if (g.custom==="arriesgo") return mgArriesgo(g); if (g.custom==="radar") return mgRadar(g); return _mgStart0(g); };
+
+/* ---------- FASE 2 (v0.9): colaciones, radio, secuenciación y PDEA Ruta/Torre propios ---------- */
+const DIG_EN = ["zero","one","two","tree","four","fife","six","seven","eight","niner"];
+const sayNum = s => String(s).split("").map(c=>c==="."?"decimal":DIG_EN[+c]||c).join(" ");
+const TEL = {}; CIAS.forEach(c=>{ TEL[c[0]] = c[2]; });
+const sayCs = cs => (TEL[cs.slice(0,3)] || cs.slice(0,3).split("").map(ch=>ALFA[ch.charCodeAt(0)-65]).join(" "))+" "+sayNum(cs.slice(3));
+function speak(text){ try{ if (tts) return tts.speak(text,{language:"en",rate:1.05}).catch(()=>{}); }catch(e){} return Promise.resolve(); }
+const CSPOOL = ()=>pick(CIAS.filter(c=>TEL[c[0]]))[0]+rnd(100,989);
+
+/* 1. Colaciones: ¿la colación del piloto es correcta? */
+function genReadback(){
+  const cs = CSPOOL(), t = rnd(0,4);
+  let instr, ok, bad, sayOk, sayBad, what;
+  if (t===0){ const fl = rnd(24,39)*10, up = Math.random()<.5, alt = pick([fl+10, fl-10, +String(fl).split("").reverse().join("") || fl+20]);
+    instr = cs+", "+(up?"climb":"descend")+" flight level "+fl; sayOk = (up?"climb":"descend")+" flight level "+sayNum(fl); sayBad = (up?"climb":"descend")+" flight level "+sayNum(alt!==fl?alt:fl+20); what = "el nivel"; }
+  else if (t===1){ const h = rnd(1,36)*10, hs = String(h).padStart(3,"0"), right = Math.random()<.5, alt = String(norm(h+pick([10,-10,90]))).padStart(3,"0");
+    instr = cs+", turn "+(right?"right":"left")+" heading "+hs; sayOk = "turn "+(right?"right":"left")+" heading "+sayNum(hs); sayBad = Math.random()<.5 ? "turn "+(right?"left":"right")+" heading "+sayNum(hs) : "turn "+(right?"right":"left")+" heading "+sayNum(alt); what = "el viraje (sentido o rumbo)"; }
+  else if (t===2){ const f = (118+rnd(0,17))+"."+pick(["025","050","075","100","125","150","175","200","350","475","525","675","850"]), parts = f.split("."), alt = parts[0]+"."+parts[1].split("").reverse().join("");
+    instr = cs+", contact Madrid Control "+f; sayOk = "Madrid Control "+sayNum(f); sayBad = "Madrid Control "+sayNum(alt!==f?alt:parts[0]+".900"); what = "la frecuencia"; }
+  else if (t===3){ const sq = Array.from({length:4},()=>rnd(0,7)).join(""), alt = sq.slice(0,2)+sq[3]+sq[2];
+    instr = cs+", squawk "+sq; sayOk = "squawk "+sayNum(sq); sayBad = "squawk "+sayNum(alt!==sq?alt:sq.slice(0,3)+((+sq[3]+1)%8)); what = "el código transpondedor"; }
+  else { const q = rnd(995,1030), alt = q+pick([1,-1,10,-10]);
+    instr = cs+", descend altitude 5000 feet, QNH "+q; sayOk = "descend altitude five thousand feet, QNH "+sayNum(q); sayBad = Math.random()<.5 ? "descend altitude five thousand feet, QNH "+sayNum(alt) : "descend altitude five thousand feet"; what = "el QNH (falta o cambia)"; }
+  const csBad = Math.random()<.25, correct = Math.random()<.5;
+  let rb = correct ? sayOk : sayBad, rbCs = sayCs(cs);
+  if (!correct && csBad){ rb = sayOk; const d = cs.slice(3).split(""); [d[0],d[1]] = [d[1],d[0]]; rbCs = sayCs(cs.slice(0,3)+(d.join("")!==cs.slice(3)?d.join(""):"999")); what = "el indicativo"; }
+  const full = rb+", "+rbCs;
+  return {prompt:"Controlador: «"+instr+"».\nEscucha la colación del piloto. ¿Es correcta?"+(tts?"":"\n(Sin voz en este dispositivo) Piloto: «"+full+"»"),
+    audio: tts ? ()=>speak(full) : null, options:["Correcta","Incorrecta"], answer: correct?0:1,
+    explain:"El piloto dijo: «"+full+"». "+(correct ? "Todo coincide." : "Falla "+what+".")};
+}
+
+/* 2. Secuenciación de llegadas */
+function genSecuencia(){
+  const GS = [180,210,240,270,300], fm = t => { const sec = Math.round(t*60); return Math.floor(sec/60)+":"+String(sec%60).padStart(2,"0"); };
+  for (let guard=0; guard<3000; guard++){
+    const used = new Set(), ac = [];
+    while (ac.length<5){ const cs = pick(AIRLINES)[0]+rnd(10,99); if (used.has(cs)) continue; used.add(cs); const gs = pick(GS), d = rnd(8,45); ac.push({cs, gs, d, t:d/gs*60}); }
+    ac.sort((a,b)=>a.t-b.t);
+    const gaps = ac.slice(1).map((a,i)=>a.t-ac[i].t);
+    const S = pick([1,1.5,2]); const short = gaps.map((g,i)=>g<S?i:-1).filter(i=>i>=0);
+    const type = rnd(0,2);
+    if (type===0){
+      if (short.length!==1 || gaps.some((g,i)=>i!==short[0] && g<S+0.2) || gaps[short[0]]<0.1) continue;
+      const k = short[0], label = i=>ac[i].cs+" y "+ac[i+1].cs;
+      const pool = [0,1,2,3].filter(i=>i!==k).map(label);
+      const shown = shuffle(ac.slice());
+      return Object.assign({prompt:"Separación mínima entre llegadas: "+fm(S)+" min. ¿Qué dos aviones llegarían demasiado juntos?",
+        node:()=>el("div",{class:"mg-mono mono"}, shown.map(a=>el("div",{text:a.cs.padEnd(7)+String(a.d).padStart(3)+" NM  "+a.gs+" kt"}))),
+        explain:"Tiempos (distancia ÷ velocidad): "+ac.map(a=>a.cs+" "+fm(a.t)).join(", ")+". Entre "+label(k)+" solo hay "+fm(gaps[k])+"."}, mc(label(k), pool));
+    }
+    if (gaps.some(g=>g<0.25)) continue;
+    const shown = shuffle(ac.slice());
+    if (type===1) return Object.assign({prompt:"¿Qué avión aterriza primero?", node:()=>el("div",{class:"mg-mono mono"}, shown.map(a=>el("div",{text:a.cs.padEnd(7)+String(a.d).padStart(3)+" NM  "+a.gs+" kt"}))),
+      explain:"Orden: "+ac.map(a=>a.cs+" ("+fm(a.t)+")").join(" → ")+"."}, mc(ac[0].cs, ac.slice(1).map(a=>a.cs)));
+    const order = ac.map(a=>a.cs).join(" → "), wrong = [];
+    for (let t=0;t<10;t++){ const o = ac.slice(); const i = rnd(0,3); [o[i],o[i+1]] = [o[i+1],o[i]]; wrong.push(o.map(a=>a.cs).join(" → ")); }
+    return Object.assign({prompt:"Ordena las llegadas de primera a última:", node:()=>el("div",{class:"mg-mono mono"}, shown.map(a=>el("div",{text:a.cs.padEnd(7)+String(a.d).padStart(3)+" NM  "+a.gs+" kt"}))), optMin:300,
+      explain:"Tiempos: "+ac.map(a=>a.cs+" "+fm(a.t)).join(", ")+"."}, mc(order, wrong));
+  }
+}
+
+/* 3. Radio: ¿es para ti? (escucha) */
+const RADIO_MSG = [cs=>"climb flight level "+sayNum(rnd(30,38)*10), cs=>"turn left heading "+sayNum(String(rnd(1,36)*10).padStart(3,"0")), cs=>"contact Barcelona Control "+sayNum("127.450"), cs=>"squawk "+sayNum(Array.from({length:4},()=>rnd(0,7)).join("")), cs=>"proceed direct "+pick(["TOBEK","BELEN","NANDO","PRADO","SIRGA"]), cs=>"reduce speed two five zero knots"];
+function runRadio(){
+  f2Menu(false); f2Stop(); $("#f2Run").textContent = "";
+  const {timer} = f2Head("Radio: ¿es para ti?");
+  const mine = []; while (mine.length<4){ const c = CSPOOL(); if (!mine.includes(c)) mine.push(c); }
+  const lure = c => { const d = c.slice(3).split(""); const r = rnd(0,2); if (r===0){ [d[1],d[2]] = [d[2],d[1]]; } else if (r===1){ d[2] = String((+d[2]+rnd(1,8))%10); } else return pick(CIAS.filter(x=>x[0]!==c.slice(0,3)))[0]+c.slice(3); const s = c.slice(0,3)+d.join(""); return s!==c ? s : c.slice(0,3)+"999"; };
+  const N = 22, seq = Array.from({length:N},()=>{ const r = Math.random(); return r<.35 ? {cs:pick(mine), me:true} : r<.75 ? {cs:lure(pick(mine)), me:false} : {cs:CSPOOL(), me:false}; }).map(x=>Object.assign(x,{txt:pick(RADIO_MSG)(x.cs)}));
+  const strips = el("div",{class:"mg-strips"}, mine.map(c=>el("div",{class:"mono",text:c})));
+  const showTxt = !tts; const line = el("div",{class:"mg-nb mono",style:"font-size:1.2rem;padding:14px 0",text:showTxt?"…":"🔊"});
+  const fb = el("div",{class:"mg-nbfb"});
+  $("#f2Run").append(el("div",{class:"panel"},[el("h3",{text:"Tus aviones"}), strips, el("p",{class:"muted",text:"Pulsa «Es para mí» (o espacio) solo cuando llamen a uno de los tuyos. Cuidado con los parecidos."}), line, fb, bigBtn("Es para mí (espacio)", press)]));
+  let i = -1, pressed = false, hits = 0, miss = 0, fa = 0, live = true; const t0 = now();
+  function press(){ if (i<0 || pressed || !live) return; pressed = true; const x = seq[i]; if (x.me){ hits++; fb.className = "mg-nbfb ok"; fb.textContent = "✓ "+x.cs; } else { fa++; fb.className = "mg-nbfb bad"; fb.textContent = "✗ era "+x.cs+", no es tuyo"; } }
+  function step(){
+    if (!live) return;
+    if (i>=0 && !pressed && seq[i].me){ miss++; fb.className = "mg-nbfb bad"; fb.textContent = "✗ se te pasó "+seq[i].cs; }
+    else if (i>=0 && !pressed){ fb.textContent = ""; fb.className = "mg-nbfb"; }
+    i++; pressed = false;
+    timer.textContent = (N-i)+" llamadas";
+    if (i>=N) return finish();
+    const x = seq[i], full = sayCs(x.cs)+", "+x.txt;
+    line.textContent = showTxt ? x.cs+", "+x.txt : "🔊 llamada "+(i+1);
+    speak(full);
+  }
+  const iv = setInterval(step, 5200); step();
+  function finish(){ clearInterval(iv); live = false; const targets = hits+miss; const score = targets ? clamp(Math.round(100*(hits - fa*0.5)/targets), 0, 100) : 0;
+    f2Finish("f2_radio","Radio: ¿es para ti?",score,100,now()-t0,["Llamadas para ti detectadas: "+hits+" de "+targets+". Falsas alarmas: "+fa+".","Truco: fíjate primero en la compañía y luego en los números en bloque.", ...(!tts?["Este dispositivo no tiene voz en inglés: se ha mostrado el texto."]:[])]); }
+  F2.live = {key(e){ if (e.code==="Space"){ press(); return true; } return false; }, stop(){ clearInterval(iv); live = false; }};
+}
+
+/* ===== PDEA propio: tarea de radio lateral compartida ===== */
+function pdeaRadio(panel, getMine, onErr){
+  const box = el("div",{class:"mg-radio"}), txt = el("div",{class:"mono",text:"Radio en escucha…"}), yes = el("button",{class:"btn",text:"Es de mi sector"}), no = el("button",{class:"btn",text:"No es mío"});
+  box.append(el("b",{text:"Radio"}), txt, el("div",{class:"row"},[yes, no])); panel.append(box);
+  let cur = null, tmo = null, nextT = now()+8000;
+  function answer(isMine){ if (!cur) return; const ok = isMine===cur.me; txt.textContent = ok ? "✓ "+cur.cs : "✗ "+cur.cs+(cur.me?" sí era tuyo":" no era tuyo"); if (!ok) onErr("leve", "Radio: "+cur.cs); cur = null; clearTimeout(tmo); nextT = now()+rnd(7000,12000); }
+  yes.onclick = ()=>answer(true); no.onclick = ()=>answer(false);
+  return {tick(){ if (cur || now()<nextT) return; const mine = getMine(); if (!mine.length){ nextT = now()+3000; return; }
+      const me = Math.random()<.5, base = pick(mine); let cs = base;
+      if (!me){ const d = base.slice(3).split(""); [d[0],d[1]] = [d[1],d[0]]; cs = Math.random()<.5 && d.join("")!==base.slice(3) ? base.slice(0,3)+d.join("") : CSPOOL(); if (mine.includes(cs)) cs = CSPOOL(); }
+      cur = {cs, me: mine.includes(cs)}; txt.textContent = cs+" — "+pick(["request higher","request lower","request direct","with you"]); speak(sayCs(cs)+", "+pick(["request climb","with you","request direct"]));
+      tmo = setTimeout(()=>{ if (cur){ onErr("leve","Radio sin responder: "+cur.cs); txt.textContent = "✗ sin responder"; cur = null; nextT = now()+8000; } }, 7000); },
+    stop(){ clearTimeout(tmo); }};
+}
+function pdeaScore(E){ return Math.max(0, 100 - E.grave*10 - E.medio*5 - E.leve*2); }
+
+/* ===== PDEA RUTA: sector radar con puntos, niveles de salida, zona restringida y transferencias ===== */
+function runPdeaRuta(){
+  f2Menu(false); f2Stop(); $("#f2Run").textContent = "";
+  const DUR = 240, W = 600, H = 420;
+  const {timer} = f2Head("PDEA Ruta (propio)");
+  const GATE = {N:[300,12],NE:[588,30],E:[588,210],SE:[588,392],S:[300,408],SW:[12,392],W:[12,210],NW:[12,30]};
+  const PT = {A:[300,210],B:[170,120],C:[430,120],D:[170,300],E:[430,300]};
+  const ZONE = {c:pick([[235,165],[365,255],[235,255],[365,165]]), r:46, lo:300, hi:350};
+  const E = {grave:0, medio:0, leve:0, log:[]};
+  const svgEl = sv("svg",{viewBox:"0 0 "+W+" "+H,class:"mg-pdea"});
+  const base = sv("g"); svgEl.append(base);
+  base.append(sv("rect",{x:0,y:0,width:W,height:H,fill:"#07131F",rx:14}));
+  const lines = new Set();
+  Object.values(PT).forEach(p=>Object.values(GATE).forEach(g=>{ const k = p+"|"+g; if (!lines.has(k) && Math.hypot(p[0]-g[0],p[1]-g[1])<330){ lines.add(k); base.append(sv("line",{x1:p[0],y1:p[1],x2:g[0],y2:g[1],stroke:"#14303D","stroke-width":2})); } }));
+  base.append(sv("circle",{cx:ZONE.c[0],cy:ZONE.c[1],r:ZONE.r,fill:"rgba(249,112,102,.14)",stroke:"#F97066","stroke-dasharray":"5 4"}));
+  const zt = sv("text",{x:ZONE.c[0],y:ZONE.c[1]+4,"text-anchor":"middle",fill:"#F97066","font-size":11,"font-family":"monospace"}); zt.textContent = "FL300-350"; base.append(zt);
+  Object.entries(PT).forEach(([k,p])=>{ base.append(sv("circle",{cx:p[0],cy:p[1],r:6,fill:"none",stroke:"#5EB3D1","stroke-width":2})); const t = sv("text",{x:p[0]+9,y:p[1]-8,fill:"#5EB3D1","font-size":12,"font-family":"monospace"}); t.textContent = k; base.append(t); });
+  Object.entries(GATE).forEach(([k,g])=>{ const t = sv("text",{x:g[0]+(g[0]>500?-26:g[0]<100?4:-10),y:g[1]+(g[1]<40?14:g[1]>380?-6:4),fill:"#98A2B3","font-size":11,"font-family":"monospace"}); t.textContent = k; base.append(t); });
+  const layer = sv("g"); svgEl.append(layer);
+  const side = el("div",{class:"mg-side"});
+  const selBox = el("div",{class:"mg-selbox"});
+  const list = el("div",{class:"mg-stripl"});
+  const msg = el("div",{class:"mg-nbfb"});
+  side.append(selBox, list);
+  const radio = pdeaRadio(side, ()=>AC.map(a=>a.cs), err);
+  const errBox = el("div",{class:"mg-errs mono",text:"Graves 0 · Medios 0 · Leves 0"});
+  $("#f2Run").append(el("div",{class:"panel"},[el("p",{class:"muted",style:"margin:0",text:"Lleva cada avión a su nivel de salida (XFL) antes de su punto de salida, no lo metas en la zona restringida a FL300-350, mantén separación (mismo nivel, cerca) y transfiérelo al llegar a la salida."}), el("div",{class:"mg-pdea-wrap"},[svgEl, side]), errBox, msg]));
+  let AC = [], sel = null, live = true, raf = 0, last = now(), t0 = now(), spawnT = 1, n = 0;
+  const pairHit = new Set();
+  function err(kind, why){ E[kind]++; E.log.push(kind+": "+why); errBox.textContent = "Graves "+E.grave+" · Medios "+E.medio+" · Leves "+E.leve; msg.className = "mg-nbfb bad"; msg.textContent = (kind==="grave"?"Error grave: ":kind==="medio"?"Error medio: ":"Error leve: ")+why; }
+  function spawn(){
+    const gk = Object.keys(GATE), gin = pick(gk); let gout; do { gout = pick(gk); } while (gout===gin || Math.hypot(GATE[gin][0]-GATE[gout][0],GATE[gin][1]-GATE[gout][1])<250);
+    const via = Object.keys(PT).sort((a,b)=>{ const d = k=>Math.hypot(PT[k][0]-GATE[gin][0],PT[k][1]-GATE[gin][1]) + Math.hypot(PT[k][0]-GATE[gout][0],PT[k][1]-GATE[gout][1]); return d(a)-d(b); })[rnd(0,1)];
+    const fl = rnd(26,38)*10; const xfl = Math.random()<.7 ? rnd(26,38)*10 : fl;
+    AC.push({id:++n, cs:CSPOOL(), path:[GATE[gin], PT[via], GATE[gout]], seg:0, x:GATE[gin][0], y:GATE[gin][1], v:rnd(9,13), fl, tfl:fl, xfl, out:gout, via, inZone:false, xferd:false, near:false, lvlChecked:false});
+  }
+  function act(a, fl){ a.tfl = fl; }
+  function drawSel(){
+    selBox.textContent = "";
+    const a = AC.find(x=>x.id===sel);
+    if (!a){ selBox.append(el("p",{class:"muted",text:"Toca un avión del radar o de la lista."})); return; }
+    const s = el("select",{class:"mg-flsel"}, Array.from({length:16},(_,k)=>250+k*10).map(f=>el("option",{value:String(f),text:"FL"+f})));
+    s.value = String(a.tfl);
+    selBox.append(el("div",{class:"mono",style:"font-weight:700;font-size:1.05rem",text:a.cs+"  FL"+Math.round(a.fl)}), el("div",{class:"mono muted",text:"Ruta "+a.via+" → "+a.out+" · salida a FL"+a.xfl}),
+      el("div",{class:"row"},[s, el("button",{class:"btn primary",text:"Enviar",onclick:()=>{ act(a, +s.value); msg.className = "mg-nbfb"; msg.textContent = a.cs+" → FL"+s.value; }}), el("button",{class:"btn"+(a.near&&!a.xferd?" primary":""),text:"Transferir",onclick:()=>{ if (!a.near){ msg.className = "mg-nbfb bad"; msg.textContent = "Aún no está en su salida"; return; } a.xferd = true; msg.className = "mg-nbfb ok"; msg.textContent = "✓ "+a.cs+" transferido"; drawSel(); }})]));
+  }
+  function drawList(){
+    list.textContent = "";
+    AC.forEach(a=>list.append(el("button",{class:"mg-strip"+(a.id===sel?" on":"")+(a.near&&!a.xferd?" xfer":""),onclick:()=>{ sel = a.id; drawSel(); drawList(); }},[el("b",{text:a.cs}), el("span",{text:"FL"+Math.round(a.fl)+(a.tfl!==Math.round(a.fl)?(a.tfl>a.fl?"↑":"↓")+a.tfl:"")}), el("span",{text:"→"+a.out+" FL"+a.xfl})])));
+  }
+  let listT = 0;
+  function frame(){
+    if (!live) return;
+    const t = now(), dt = Math.min(.1,(t-last)/1000); last = t;
+    const left = Math.max(0, DUR-(t-t0)/1000); timer.textContent = Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0");
+    spawnT -= dt; if (spawnT<=0 && AC.length<7){ spawn(); spawnT = rnd(9,14); }
+    AC.forEach(a=>{
+      const tgt = a.path[a.seg+1], dx = tgt[0]-a.x, dy = tgt[1]-a.y, d = Math.hypot(dx,dy), st = a.v*dt;
+      if (d<=st){ a.x = tgt[0]; a.y = tgt[1]; a.seg++; } else { a.x += dx/d*st; a.y += dy/d*st; }
+      if (a.fl!==a.tfl){ const s = Math.sign(a.tfl-a.fl)*Math.min(Math.abs(a.tfl-a.fl), 10*dt/1.5); a.fl += s; if (Math.abs(a.fl-a.tfl)<0.01) a.fl = a.tfl; }
+      const inZ = Math.hypot(a.x-ZONE.c[0],a.y-ZONE.c[1])<ZONE.r && a.fl>=ZONE.lo && a.fl<=ZONE.hi;
+      if (inZ && !a.inZone){ a.inZone = true; err("grave", a.cs+" en la zona restringida a FL"+Math.round(a.fl)); }
+      const out = GATE[a.out], dOut = Math.hypot(out[0]-a.x,out[1]-a.y);
+      a.near = dOut < 55;
+      if (a.near && !a.lvlChecked && dOut<30){ a.lvlChecked = true; if (Math.round(a.fl)!==a.xfl) err("medio", a.cs+" sale a FL"+Math.round(a.fl)+" (debía FL"+a.xfl+")"); }
+    });
+    AC = AC.filter(a=>{ if (a.seg>=a.path.length-1){ if (!a.xferd) err("leve", a.cs+" sin transferir"); if (sel===a.id) sel = null; return false; } return true; });
+    for (let i=0;i<AC.length;i++) for (let j=i+1;j<AC.length;j++){ const p = AC[i], q = AC[j], k = p.id+"-"+q.id;
+      if (Math.abs(p.fl-q.fl)<10 && Math.hypot(p.x-q.x,p.y-q.y)<30){ if (!pairHit.has(k)){ pairHit.add(k); err("grave","pérdida de separación "+p.cs+" / "+q.cs); } } }
+    radio.tick();
+    draw(t);
+    listT -= dt; if (listT<=0){ drawList(); listT = .5; if (sel) { const a = AC.find(x=>x.id===sel); if (!a) drawSel(); else { const h = selBox.querySelector(".mono"); if (h) h.textContent = a.cs+"  FL"+Math.round(a.fl); } } }
+    if (!left) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function draw(t){
+    layer.textContent = "";
+    const K = svgEl.clientWidth && svgEl.clientWidth<500 ? 1.7 : 1;
+    AC.forEach(a=>{
+      const conflict = AC.some(o=>o!==a && Math.abs(o.fl-a.fl)<10 && Math.hypot(o.x-a.x,o.y-a.y)<60);
+      const col = a.id===sel ? "#FFFFFF" : conflict ? "#F97066" : a.near && !a.xferd ? "#FDB022" : "#47CD89";
+      const g = sv("g",{style:"cursor:pointer"});
+      g.append(sv("rect",{x:a.x-5,y:a.y-5,width:10,height:10,fill:"none",stroke:col,"stroke-width":2}));
+      const lab = sv("text",{x:a.x+9,y:a.y-5*K,fill:col,"font-size":12*K,"font-family":"monospace","font-weight":700}); lab.textContent = a.cs; g.append(lab);
+      const l2 = sv("text",{x:a.x+9,y:a.y+9*K,fill:col,"font-size":11*K,"font-family":"monospace"}); l2.textContent = "F"+Math.round(a.fl)+(a.tfl!==Math.round(a.fl)?(a.tfl>a.fl?"↑":"↓"):"")+" X"+a.xfl; g.append(l2);
+      g.append(sv("circle",{cx:a.x,cy:a.y,r:22,fill:"transparent"}));
+      g.addEventListener("pointerdown", e=>{ e.preventDefault(); sel = a.id; drawSel(); drawList(); });
+      layer.append(g);
+    });
+  }
+  function finish(){
+    live = false; cancelAnimationFrame(raf); radio.stop();
+    const score = pdeaScore(E);
+    f2Finish("f2_pdear","PDEA Ruta",score,100,now()-t0,["Errores: "+E.grave+" graves (−10), "+E.medio+" medios (−5), "+E.leve+" leves (−2).", ...E.log.slice(0,12), "Consejo: en cuanto entra un avión, cambia su nivel si tiene que salir a otro o si su ruta cruza la zona."]);
+  }
+  F2.live = {key(){ return false; }, stop(){ live = false; cancelAnimationFrame(raf); radio.stop(); }};
+  drawSel(); spawn(); raf = requestAnimationFrame(frame);
+}
+
+/* ===== PDEA TORRE: push-back, rodaje, despegues y aterrizajes en una pista ===== */
+function runPdeaTorre(){
+  f2Menu(false); f2Stop(); $("#f2Run").textContent = "";
+  const DUR = 240, W = 600, H = 360;
+  const {timer} = f2Head("PDEA Torre (propio)");
+  const E = {grave:0, medio:0, leve:0, log:[]};
+  const RWY = {x1:150, x2:520, y:300}, HP = [130, 262], STANDS = Array.from({length:6},(_,i)=>[90+i*60, 60]);
+  const svgEl = sv("svg",{viewBox:"0 0 "+W+" "+H,class:"mg-pdea"});
+  const base = sv("g"); svgEl.append(base);
+  base.append(sv("rect",{x:0,y:0,width:W,height:H,fill:"#E9F2E4",rx:14}));
+  base.append(sv("rect",{x:60,y:30,width:380,height:60,fill:"#CBD2DC",rx:6}));
+  STANDS.forEach((s,i)=>{ base.append(sv("rect",{x:s[0]-18,y:s[1]-20,width:36,height:40,fill:"none",stroke:"#98A2B3","stroke-dasharray":"3 3"})); const t = sv("text",{x:s[0]-3,y:s[1]+4,"font-size":10,fill:"#667085"}); t.textContent = String(i+1); base.append(t); });
+  base.append(sv("path",{d:"M 90 90 L 90 120 L 130 120 L 130 262",fill:"none",stroke:"#B9C0CB","stroke-width":14,"stroke-linejoin":"round"}));
+  base.append(sv("path",{d:"M 90 120 L 420 120",fill:"none",stroke:"#B9C0CB","stroke-width":14}));
+  base.append(sv("path",{d:"M 520 300 L 540 300 L 540 120 L 420 120",fill:"none",stroke:"#B9C0CB","stroke-width":10,"stroke-linejoin":"round"}));
+  base.append(sv("rect",{x:RWY.x1-20,y:RWY.y-10,width:RWY.x2-RWY.x1+40,height:20,fill:"#4A5160"}));
+  for (let x=RWY.x1;x<RWY.x2;x+=28) base.append(sv("line",{x1:x,y1:RWY.y,x2:x+14,y2:RWY.y,stroke:"#fff","stroke-width":2}));
+  base.append(sv("line",{x1:HP[0]-10,y1:HP[1],x2:HP[0]+10,y2:HP[1],stroke:"#F79009","stroke-width":3}));
+  const rt = sv("text",{x:RWY.x1-14,y:RWY.y+24,"font-size":11,fill:"#344054","font-family":"monospace"}); rt.textContent = "RWY 09"; base.append(rt);
+  const layer = sv("g"); svgEl.append(layer);
+  const side = el("div",{class:"mg-side"});
+  const depL = el("div",{class:"mg-stripl"}), arrL = el("div",{class:"mg-stripl"});
+  side.append(el("b",{text:"Salidas"}), depL, el("b",{text:"Llegadas"}), arrL);
+  const radio = pdeaRadio(side, ()=>DEP.concat(ARR).map(a=>a.cs), err);
+  const errBox = el("div",{class:"mg-errs mono",text:"Graves 0 · Medios 0 · Leves 0"});
+  const msg = el("div",{class:"mg-nbfb"});
+  $("#f2Run").append(el("div",{class:"panel"},[el("p",{class:"muted",style:"margin:0",text:"Salidas: PB (push-back) → RODAR → al punto de espera → DESPEGUE solo con la pista libre y ninguna llegada a menos de 3 NM. Llegadas: AUTORIZA el aterrizaje antes de 2 NM, con la pista libre en la toma."}), el("div",{class:"mg-pdea-wrap"},[svgEl, side]), errBox, msg]));
+  let DEP = [], ARR = [], live = true, raf = 0, last = now(), t0 = now(), dT = 2, aT = 6, n = 0, rwyBusy = null;
+  function err(kind, why){ E[kind]++; E.log.push(kind+": "+why); errBox.textContent = "Graves "+E.grave+" · Medios "+E.medio+" · Leves "+E.leve; msg.className = "mg-nbfb bad"; msg.textContent = (kind==="grave"?"Error grave: ":kind==="medio"?"Error medio: ":"Error leve: ")+why; }
+  function good(t){ msg.className = "mg-nbfb ok"; msg.textContent = t; }
+  function freeStand(){ const used = new Set(DEP.map(d=>d.stand)); const f = [0,1,2,3,4,5].filter(i=>!used.has(i)); return f.length ? pick(f) : -1; }
+  function path(points){ return {pts:points, i:0}; }
+  function move(o, sp, dt){ const p = o.route; if (!p || p.i>=p.pts.length-1) return true; const tg = p.pts[p.i+1], dx = tg[0]-o.x, dy = tg[1]-o.y, d = Math.hypot(dx,dy), st = sp*dt; if (d<=st){ o.x = tg[0]; o.y = tg[1]; p.i++; return p.i>=p.pts.length-1; } o.x += dx/d*st; o.y += dy/d*st; return false; }
+  function dAction(d, a){
+    if (a==="PB"){ if (d.st!=="stand") return; d.st = "push"; d.tSt = now(); good(d.cs+": push-back aprobado"); }
+    else if (a==="TAXI"){ if (d.st!=="ready") return; d.st = "taxi"; d.route = path([[d.x,d.y],[d.x,120],[90,120],[90,120],[130,120],[130,262]]); good(d.cs+": rueda al punto de espera"); }
+    else if (a==="TO"){ if (d.st!=="hold") return;
+      const nearArr = ARR.find(r=>!r.landed && r.dist<3);
+      if (rwyBusy) err("grave", d.cs+" autorizado a despegar con la pista ocupada por "+rwyBusy.cs);
+      else if (nearArr) err("grave", d.cs+" autorizado a despegar con "+nearArr.cs+" a "+nearArr.dist.toFixed(1)+" NM");
+      else good(d.cs+": autorizado a despegar");
+      d.st = "roll"; d.route = path([[130,262],[150,300],[530,300],[600,280]]); rwyBusy = d; }
+    drawLists();
+  }
+  function aAction(r){ if (r.clr || r.landed) return; r.clr = true; good(r.cs+": autorizado a aterrizar"); drawLists(); }
+  function spawnDep(){ const s = freeStand(); if (s<0) return; DEP.push({id:++n, cs:CSPOOL(), stand:s, x:STANDS[s][0], y:STANDS[s][1], st:"stand", tSt:now(), warned:false}); }
+  function spawnArr(){ ARR.push({id:++n, cs:CSPOOL(), dist:rnd(9,12), sp:1/2.3, clr:false, landed:false}); }
+  function drawLists(){
+    depL.textContent = ""; arrL.textContent = "";
+    const lab = {stand:"En puesto",push:"Push-back…",ready:"Listo para rodar",taxi:"Rodando",hold:"Punto de espera",roll:"Despegando"};
+    DEP.forEach(d=>{ const b = d.st==="stand" ? ["PB","PB"] : d.st==="ready" ? ["TAXI","RODAR"] : d.st==="hold" ? ["TO","DESPEGUE"] : null;
+      depL.append(el("div",{class:"mg-strip"+(d.st==="hold"?" xfer":"")},[el("b",{text:d.cs}), el("span",{text:lab[d.st]}), b ? el("button",{class:"btn primary",text:b[1],onclick:()=>dAction(d,b[0])}) : el("span")])); });
+    ARR.forEach(r=>arrL.append(el("div",{class:"mg-strip"+(r.clr?"":" xfer")},[el("b",{text:r.cs}), el("span",{text:r.landed?"Rodando a plataforma":r.dist.toFixed(1)+" NM"+(r.clr?" · autorizado":"")}), !r.clr && !r.landed ? el("button",{class:"btn primary",text:"AUTORIZA",onclick:()=>aAction(r)}) : el("span")])));
+  }
+  let listT = 0;
+  function frame(){
+    if (!live) return;
+    const t = now(), dt = Math.min(.1,(t-last)/1000); last = t;
+    const left = Math.max(0, DUR-(t-t0)/1000); timer.textContent = Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0");
+    dT -= dt; aT -= dt;
+    if (dT<=0){ if (DEP.length<5) spawnDep(); dT = rnd(11,16); }
+    if (aT<=0){ if (ARR.filter(r=>!r.landed).length<3) spawnArr(); aT = rnd(15,22); }
+    let changed = false;
+    DEP.forEach(d=>{
+      if (d.st==="stand" && !d.warned && t-d.tSt>30000){ d.warned = true; err("leve", d.cs+" esperando push-back"); }
+      if (d.st==="push"){ d.y = STANDS[d.stand][1] + Math.min(30, (t-d.tSt)/1000*10); if (t-d.tSt>3000){ d.st = "ready"; d.tSt = t; changed = true; } }
+      if (d.st==="ready" && !d.warned && t-d.tSt>30000){ d.warned = true; err("leve", d.cs+" esperando rodaje"); }
+      if (d.st==="taxi"){ if (move(d, 34, dt)){ d.st = "hold"; d.tSt = t; changed = true; } }
+      if (d.st==="hold" && !d.warnedH && t-d.tSt>25000){ d.warnedH = true; err("leve", d.cs+" demorado en el punto de espera"); }
+      if (d.st==="roll"){ if (move(d, 95, dt)){ d.gone = true; changed = true; } if (d.x>RWY.x2 && rwyBusy===d) rwyBusy = null; }
+    });
+    DEP = DEP.filter(d=>!d.gone);
+    ARR.forEach(r=>{
+      if (!r.landed){
+        r.dist -= r.sp*dt;
+        if (!r.clr && r.dist<2 && !r.ga){ r.ga = true; err("medio", r.cs+" sin autorización de aterrizaje: motor y al aire"); r.dist = 10; r.ga = false; changed = true; }
+        if (r.dist<=0){ if (rwyBusy){ err("grave", r.cs+" toma con la pista ocupada por "+rwyBusy.cs); } r.landed = true; r.x = RWY.x1; r.y = RWY.y; r.route = path([[RWY.x1,RWY.y],[520,300],[540,300],[540,120],[420,120]]); rwyBusy = r; changed = true; }
+      } else { if (move(r, 70, dt)){ r.gone = true; changed = true; } if (r.route.i>=2 && rwyBusy===r) rwyBusy = null; }
+    });
+    ARR = ARR.filter(r=>!r.gone);
+    radio.tick();
+    draw();
+    listT -= dt; if (changed || listT<=0){ drawLists(); listT = .5; }
+    if (!left) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function plane(x, y, col, label, rot){ const g = sv("g",{transform:"translate("+x+" "+y+") rotate("+(rot||0)+")"}); g.append(sv("path",{d:"M0 -9 L2 -3 L9 1 L9 3 L2 1 L1.5 6 L4 8 L4 9 L0 8 L-4 9 L-4 8 L-1.5 6 L-2 1 L-9 3 L-9 1 L-2 -3 Z",fill:col})); layer.append(g); const K = svgEl.clientWidth && svgEl.clientWidth<500 ? 1.7 : 1; const tx = sv("text",{x:x+11,y:y-6,"font-size":10*K,fill:"#101828","font-family":"monospace","font-weight":700}); tx.textContent = label; layer.append(tx); }
+  function draw(){
+    layer.textContent = "";
+    DEP.forEach(d=>plane(d.x, d.y, d.st==="hold"?"#F79009":"#3A57E8", d.cs, d.st==="roll"?90:d.st==="taxi"?180:0));
+    ARR.forEach(r=>{ if (r.landed) plane(r.x, r.y, "#067647", r.cs, 90); else { const x = RWY.x1 - 10 - r.dist*36; if (x>-10) plane(Math.max(8,x), RWY.y, r.clr?"#067647":"#B42318", r.cs+" "+r.dist.toFixed(1), 90); } });
+  }
+  function finish(){
+    live = false; cancelAnimationFrame(raf); radio.stop();
+    f2Finish("f2_pdeat","PDEA Torre",pdeaScore(E),100,now()-t0,["Errores: "+E.grave+" graves (−10), "+E.medio+" medios (−5), "+E.leve+" leves (−2).", ...E.log.slice(0,12), "Consejo: autoriza el aterrizaje en cuanto la llegada esté estable y lanza los despegues justo después de cada toma."]);
+  }
+  F2.live = {key(){ return false; }, stop(){ live = false; cancelAnimationFrame(raf); radio.stop(); }};
+  drawLists(); spawnDep(); spawnArr(); raf = requestAnimationFrame(frame);
+}
+
+function runReadback(){ f2Menu(false); f2Stop(); runBlock($("#f2Run"), $("#f2Menu"), {kind:"f2_rb", title:"Colaciones", count:14, perItem:20, gen:()=>genReadback(), onBack:()=>renderF2Prog()}); }
+function runSecuencia(){ f2Menu(false); f2Stop(); runBlock($("#f2Run"), $("#f2Menu"), {kind:"f2_seq", title:"Secuenciación de llegadas", count:12, perItem:60, gen:()=>genSecuencia(), onBack:()=>renderF2Prog()}); }
+Object.assign(F2_KINDS, {f2_pdear:"PDEA Ruta", f2_pdeat:"PDEA Torre", f2_radio:"Radio: ¿es para ti?", f2_rb:"Colaciones", f2_seq:"Secuenciación"});
+Object.assign(KIND_NAMES, F2_KINDS);
+Object.assign(F2_RUN, {f2_pdear:runPdeaRuta, f2_pdeat:runPdeaTorre, f2_radio:runRadio, f2_rb:runReadback, f2_seq:runSecuencia});
+[["f2_pdear","PDEA Ruta","sector radar · 4 min"],["f2_pdeat","PDEA Torre","pista, rodajes y tomas · 4 min"],["f2_radio","Radio: ¿es para ti?","escucha · 22 llamadas"],["f2_rb","Colaciones","¿colación correcta? · 14 ítems"],["f2_seq","Secuenciación","llegadas y separación · 12 ítems"]].forEach(x=>{
+  F2_INFO.push(x);
+  $("#f2Kinds").append(el("button",{class:"btn",style:"text-align:left",onclick:()=>F2_RUN[x[0]]()},[el("div",{style:"font-weight:600",text:x[1]}), el("div",{class:"muted",style:"font-weight:400;font-size:.82rem",text:x[2]})]));
+});
 
 /* ---------- arranque ---------- */
 let startTab = STANDALONE ? "trayecto" : "hoy";
