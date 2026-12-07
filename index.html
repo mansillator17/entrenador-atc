@@ -415,6 +415,11 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 html.standalone #board .bd-fsx{top:calc(10px + max(env(safe-area-inset-top,0px),20px))}
 #board.full .bd-top,#board.full .bd-parts{display:none!important}
 #board.full .bd-fsx{display:grid}
+#board .bd-fsz{display:none;position:absolute;z-index:7;top:calc(10px + env(safe-area-inset-top,0px));right:calc(max(12px,env(safe-area-inset-right,0px)) + 50px);height:40px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 14px rgba(0,0,0,.18);opacity:.85;overflow:hidden}
+html.standalone #board .bd-fsz{top:calc(10px + max(env(safe-area-inset-top,0px),20px))}
+#board .bd-fsz button{width:42px;height:100%;border:0;background:none;color:var(--ink);font:600 1.25rem/1 var(--f-body);cursor:pointer}
+#board .bd-fsz button+button{border-left:1px solid var(--line)}
+#board.full .bd-fsz{display:flex}
 #board.full.rd .bd-page{width:100%;max-width:none}
 #board.full .bd-scroll{padding-top:env(safe-area-inset-top,0px)}
 html.standalone #board.full .bd-scroll{padding-top:max(env(safe-area-inset-top,0px),20px)}
@@ -1320,6 +1325,7 @@ body.trip-open{overflow:hidden}
     <div class="bd-right"><button class="bd-back bd-fs" id="bdFull" type="button" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="seg" role="group" aria-label="Página"><button id="bdPgEsq" aria-pressed="true">Esquema</button><button id="bdPgRd" aria-pressed="false" hidden>Para leer</button><button id="bdPgPz" aria-pressed="false">Pizarra</button></div></div>
   </div>
   <button class="bd-fsx" id="bdFsx" type="button" aria-label="Salir de pantalla completa" title="Salir de pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
+  <div class="bd-fsz" id="bdFsz" role="group" aria-label="Zoom"><button type="button" data-z="-1" aria-label="Alejar">−</button><button type="button" data-z="1" aria-label="Acercar">+</button></div>
   <div class="bd-parts" id="bdParts" role="group" aria-label="Partes del esquema"></div>
   <div class="bd-scroll" id="bdScroll"><div class="bd-page" id="bdPage"><div id="bdContent"></div><svg class="bd-ink" id="bdInk" xmlns="http://www.w3.org/2000/svg"></svg><div class="bd-cur" id="bdCur" hidden></div></div></div>
   <div class="bd-hint" id="bdHint"></div>
@@ -2146,10 +2152,19 @@ function bdImportClear(){
     if (!ZM.pinch || e.touches.length!==2) return; e.preventDefault();
     const a = e.touches[0], b = e.touches[1], d = Math.hypot(a.clientX-b.clientX, a.clientY-b.clientY);
     let z = ZM.pinch.z0 * d / ZM.pinch.d0; if (Math.abs(z-1) < .06) z = 1;
-    bdZoom(z, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2, ZM.pinch.p);
+    ZM.tt = now(); bdZoom(z, (a.clientX+b.clientX)/2, (a.clientY+b.clientY)/2, ZM.pinch.p);
   }, {passive:false});
   sc.addEventListener("touchend", e=>{ if (e.touches.length < 2) ZM.pinch = null; }, {passive:true});
-  document.addEventListener("gesturestart", e=>{ if (!$("#board").hidden) e.preventDefault(); });
+  document.addEventListener("gesturestart", e=>{ if ($("#board").hidden) return; e.preventDefault();
+    const R = sc.getBoundingClientRect(), pg = $("#bdPage"); ZM.g = {z0: ZM.z, p: [(e.clientX - R.left + sc.scrollLeft - pg.offsetLeft)/ZM.z, (e.clientY - R.top + sc.scrollTop - pg.offsetTop)/ZM.z]}; });
+  // respaldo en iPad: si los toques no llegan como pellizco, Safari sí da la escala del gesto
+  document.addEventListener("gesturechange", e=>{ if ($("#board").hidden || !ZM.g) return; e.preventDefault(); if (penOn || now() - (ZM.tt||0) < 200) return;
+    let z = ZM.g.z0 * (e.scale||1); if (Math.abs(z-1) < .06) z = 1; bdZoom(z, e.clientX, e.clientY, ZM.g.p); });
+  document.addEventListener("gestureend", ()=>{ ZM.g = null; });
+  // botones − / + de la pantalla completa: zoom sobre el centro de lo que se ve
+  $("#bdFsz").addEventListener("click", e=>{ const b = e.target.closest("button"); if (!b) return; const R = sc.getBoundingClientRect(), pg = $("#bdPage"), mx = R.left + R.width/2, my = R.top + R.height/2;
+    const p = [(mx - R.left + sc.scrollLeft - pg.offsetLeft)/ZM.z, (my - R.top + sc.scrollTop - pg.offsetTop)/ZM.z];
+    const z = b.dataset.z==="1" ? ZM.z*1.25 : ZM.z/1.25; bdZoom(Math.abs(z-1) < .06 ? 1 : z, mx, my, p); });
   // ordenador: Ctrl + rueda (o pellizco del trackpad) también hace zoom
   sc.addEventListener("wheel", e=>{ if (!e.ctrlKey) return; e.preventDefault(); const R = sc.getBoundingClientRect(), pg = $("#bdPage"), p = [(e.clientX - R.left + sc.scrollLeft - pg.offsetLeft)/ZM.z, (e.clientY - R.top + sc.scrollTop - pg.offsetTop)/ZM.z]; bdZoom(ZM.z * Math.exp(-e.deltaY/300), e.clientX, e.clientY, p); }, {passive:false});
   $("#bdZoomR").addEventListener("click", bdZoomReset);
