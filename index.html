@@ -810,6 +810,10 @@ body.trip-open{overflow:hidden}
 .dot-t,.dot-a{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:5px;vertical-align:1px}
 .dot-a{background:var(--aud)}
 #esqv .ev-safe{position:absolute;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.mg-radar{width:100%;max-width:440px;height:auto;margin:0 auto;display:block;touch-action:manipulation;border-radius:50%}
+.mg-radctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.mg-radctl .btn{min-height:48px;min-width:110px}
+.opts button.mg-struck>span:last-child{text-decoration:line-through;opacity:.45}
 /* minijuegos v0.7 */
 .mg-filt{display:flex;gap:8px;flex-wrap:wrap}
 .mg-filt .chip{cursor:pointer;font-size:.8rem;padding:6px 12px}
@@ -879,7 +883,7 @@ body.trip-open{overflow:hidden}
 
 <div class="shell">
 <aside class="side">
-  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.7 · ENAIRE 2026</small></span></div>
+  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span><b>Entrenador ATC</b><small>v0.8 · ENAIRE 2026</small></span></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
   <button class="sync" id="sync" type="button">Cargando progreso…</button>
 </aside>
@@ -1101,7 +1105,7 @@ body.trip-open{overflow:hidden}
     <div id="mgMenu" style="display:flex;flex-direction:column;gap:14px">
       <div class="panel">
         <h2>Minijuegos</h2>
-        <p class="muted">Partidas cortas para entrenar las aptitudes de la Fase 1 y la memoria de trabajo: tres vidas, combo y nivel que sube cada 5 aciertos. Todo se genera al azar, así que nunca se repiten.</p>
+        <p class="muted">Partidas cortas: aptitudes de la Fase 1, memoria de trabajo, contrarreloj de temario e inglés, y conflictos en radar. Los ejercicios se generan al azar o salen de tus bancos, así que no se acaban.</p>
         <div class="mg-filt" id="mgFilt"></div>
       </div>
       <div class="mg-list" id="mgList"></div>
@@ -5152,7 +5156,9 @@ function mgIntro(g){
   mgStop(); $("#mgMenu").hidden = true; const host = $("#mgRun"); host.textContent = ""; setTimeout(updateBack,0);
   const sets = [];
   if (g.custom==="nback"){ sets.push(mgChoice("Nivel","nb_n",[[1,"1 atrás"],[2,"2 atrás"],[3,"3 atrás"]],2), mgChoice("Duración","nb_len",[[20,"20"],[30,"30"],[45,"45"]],30)); }
-  else sets.push(mgChoice("Ritmo","pace",[[1.4,"Tranquilo"],[1,"Normal"],[0.7,"Rápido"]],1));
+  else if (g.custom==="rayo" || g.custom==="radar") sets.push(mgChoice("Duración","rayo_t",[[60,"60 s"],[90,"90 s"],[120,"2 min"]], 60));
+  else if (g.custom!=="arriesgo") sets.push(mgChoice("Ritmo","pace",[[1.4,"Tranquilo"],[1,"Normal"],[0.7,"Rápido"]],1));
+  if (g.src==="tema"){ MG.opt.rayo_tema = MG.opt.rayo_tema||0; const sel = el("select",{class:"mg-in",style:"font-size:1rem;text-transform:none;letter-spacing:0",onchange:e=>{ MG.opt.rayo_tema = +e.target.value; }}, [el("option",{value:"0",text:"Todos los temas"}), ...TEMAS.map(t=>el("option",{value:String(t.n),text:"Tema "+t.n+" · "+t.titulo}))]); sel.value = String(MG.opt.rayo_tema); sets.push(el("div",{class:"mg-set"},[el("span",{class:"mg-lab",text:"Temas"}), sel])); }
   const best = mgBest(g.id);
   host.append(el("div",{class:"panel mg-intro"},[
     el("div",{class:"row",style:"justify-content:space-between"},[el("span",{class:"mg-cat",text:MG_CAT[g.cat]}), el("button",{class:"btn",text:"Volver",onclick:()=>mgMenu(true)})]),
@@ -5407,6 +5413,288 @@ function startApt3(){
 }
 
 $("#startApt3").addEventListener("click", startApt3);
+
+/* ---------- MINIJUEGOS (v0.8): contrarreloj de temario, inglés y códigos, y radar de conflictos ---------- */
+Object.assign(MG_CAT, {temario:"Temario", ingles:"Inglés", control:"Control"});
+const ALFA = "Alfa Bravo Charlie Delta Echo Foxtrot Golf Hotel India Juliett Kilo Lima Mike November Oscar Papa Quebec Romeo Sierra Tango Uniform Victor Whiskey X-ray Yankee Zulu".split(" ");
+const NUMS = [["0","ZE-RO"],["1","WUN"],["2","TOO"],["3","TREE"],["4","FOW-er"],["5","FIFE"],["6","SIX"],["7","SEV-en"],["8","AIT"],["9","NIN-er"],["1000","TOU-SAND"],["decimal (.)","DAY-SEE-MAL"]];
+const ANEXOS = ["Licencias al personal","Reglamento del aire","Servicio meteorológico para la navegación aérea internacional","Cartas aeronáuticas","Unidades de medida en las operaciones aéreas y terrestres","Operación de aeronaves","Marcas de nacionalidad y de matrícula de las aeronaves","Aeronavegabilidad","Facilitación","Telecomunicaciones aeronáuticas","Servicios de tránsito aéreo","Búsqueda y salvamento","Investigación de accidentes e incidentes de aviación","Aeródromos","Servicios de información aeronáutica","Protección del medio ambiente","Seguridad: protección contra actos de interferencia ilícita","Transporte sin riesgos de mercancías peligrosas por vía aérea","Gestión de la seguridad operacional"];
+const AERO = [["LEMD","MAD","Madrid-Barajas"],["LEBL","BCN","Barcelona-El Prat"],["LEPA","PMI","Palma de Mallorca"],["LEMG","AGP","Málaga"],["GCLP","LPA","Gran Canaria"],["GCTS","TFS","Tenerife Sur"],["GCXO","TFN","Tenerife Norte"],["LEAL","ALC","Alicante"],["LEZL","SVQ","Sevilla"],["LEVC","VLC","Valencia"],["LEBB","BIO","Bilbao"],["LEIB","IBZ","Ibiza"],["LEMH","MAH","Menorca"],["GCRR","ACE","Lanzarote"],["GCFV","FUE","Fuerteventura"],["LEST","SCQ","Santiago"],["LEGE","GRO","Girona"],["LEZG","ZAZ","Zaragoza"],["LEAS","OVD","Asturias"],["LEVX","VGO","Vigo"],["LECO","LCG","A Coruña"],["LEGR","GRX","Granada"],["LEJR","XRY","Jerez"],["LEXJ","SDR","Santander"],["LERS","REU","Reus"],["LEVT","VIT","Vitoria"],["LEPP","PNA","Pamplona"],["LESO","EAS","San Sebastián"],["LEAM","LEI","Almería"],["LEVD","VLL","Valladolid"],["GCLA","SPC","La Palma"],["GEML","MLN","Melilla"]];
+const PREFIJOS = [["LE","España (península y Baleares)"],["GC","España (Canarias)"],["LF","Francia"],["EG","Reino Unido"],["ED","Alemania"],["LI","Italia"],["LP","Portugal"],["EH","Países Bajos"],["EB","Bélgica"],["LS","Suiza"],["EI","Irlanda"],["GM","Marruecos"]];
+const CIAS = [["IBE","Iberia","IBERIA"],["VLG","Vueling","VUELING"],["AEA","Air Europa","EUROPA"],["RYR","Ryanair","RYANAIR"],["EZY","easyJet","EASY"],["ANE","Air Nostrum","AIR NOSTRUM"],["BAW","British Airways","SPEEDBIRD"],["DLH","Lufthansa","LUFTHANSA"],["AFR","Air France","AIRFRANS"],["KLM","KLM","KLM"],["SWR","Swiss","SWISS"],["UAE","Emirates","EMIRATES"],["TAP","TAP Air Portugal","AIR PORTUGAL"]];
+const WAKE = [["Cessna 172",1111],["Pilatus PC-12",4740],["Embraer Phenom 100",4800],["Beechcraft King Air 350",6800],["Learjet 45",9752],["ATR 72-600",23000],["Dash 8 Q400",29574],["CRJ900",38330],["Embraer E195",52290],["Airbus A320",78000],["Boeing 737-800",79016],["Airbus A321",93500],["Boeing 757-200",115680],["Boeing 767-300ER",186880],["Boeing 787-9",254000],["Airbus A330-300",242000],["Airbus A350-900",283000],["Boeing 777-300ER",351500],["Boeing 747-8",447700],["Airbus A380",575000]];
+const wakeCat = kg => kg>=500000 ? "Super (J)" : kg>=136000 ? "Pesada (H)" : kg>7000 ? "Media (M)" : "Ligera (L)";
+const WAKE_OPTS = ["Ligera (L)","Media (M)","Pesada (H)","Super (J)"];
+const fmtKg = n => n.toLocaleString("es-ES")+" kg";
+function fixedMc(prompt, options, ansIdx, explain){ const order = shuffle(options.map((_,i)=>i)); return {prompt, options:order.map(i=>options[i]), answer:order.indexOf(ansIdx), explain}; }
+function listMc(prompt, correct, pool, explain){ return Object.assign({prompt, explain}, mc(correct, shuffle(pool.filter(x=>x!==correct)))); }
+
+const RAYO_GEN = {
+  alfabeto(){
+    const r = Math.random();
+    if (r<.12){ const [n,w] = pick(NUMS); return listMc("¿Cómo se pronuncia «"+n+"» en radiotelefonía OACI?", w, NUMS.map(x=>x[1]).concat(["THREE","FIVE","NINE","THOUSAND"]), "«"+n+"» = "+w+"."); }
+    const i = rnd(0,25), L = String.fromCharCode(65+i);
+    if (r<.6) return listMc("Letra «"+L+"»: ¿palabra OACI?", ALFA[i], ALFA.concat(["Juliet","Whisky","Xray","Alpha"]), L+" = "+ALFA[i]+(ALFA[i]==="Alfa"||ALFA[i]==="Juliett"?" (así se escribe en la ortografía OACI)":"")+".");
+    const word = Array.from({length:rnd(3,4)},()=>rnd(0,25));
+    const sp = word.map(k=>ALFA[k]).join(" · "), w = word.map(k=>String.fromCharCode(65+k)).join("");
+    const vars = new Set(); while (vars.size<6){ const v = word.slice(); const k = rnd(0,v.length-1); v[k] = (v[k]+pick([1,25,2]))%26; vars.add(v.map(x=>String.fromCharCode(65+x)).join("")); }
+    return listMc("¿Qué indicativo es «"+sp+"»?", w, [...vars], sp+" = "+w+".");
+  },
+  rumbos(){ return Object.assign({}, G.rumbo()); },
+  anexos(){
+    const i = rnd(0,18);
+    if (Math.random()<.5) return listMc("¿Qué regula el Anexo "+(i+1)+" de OACI?", ANEXOS[i], ANEXOS, "Anexo "+(i+1)+": "+ANEXOS[i]+".");
+    return listMc("«"+ANEXOS[i]+"»: ¿qué Anexo OACI es?", "Anexo "+(i+1), Array.from({length:19},(_,k)=>"Anexo "+(k+1)).filter((_,k)=>Math.abs(k-i)<=4), ANEXOS[i]+" es el Anexo "+(i+1)+".");
+  },
+  codigos(){
+    const r = Math.random();
+    if (r<.35){ const a = pick(AERO); return listMc("¿Qué aeropuerto es "+a[0]+"?", a[2], AERO.map(x=>x[2]), a[0]+" ("+a[1]+") = "+a[2]+"."); }
+    if (r<.55){ const a = pick(AERO); return listMc("Código OACI de "+a[2]+":", a[0], AERO.map(x=>x[0]), a[2]+" = "+a[0]+" (IATA "+a[1]+")."); }
+    if (r<.7){ const a = pick(AERO); return listMc("El código IATA "+a[1]+" corresponde al OACI…", a[0], AERO.map(x=>x[0]), a[1]+" → "+a[0]+" ("+a[2]+"). OACI tiene 4 letras; IATA, 3."); }
+    if (r<.82){ const p = pick(PREFIJOS); return listMc("Un aeródromo que empieza por «"+p[0]+"» está en…", p[1], PREFIJOS.map(x=>x[1]), p[0]+" = "+p[1]+"."); }
+    const c = pick(CIAS);
+    if (Math.random()<.5) return listMc("Designador OACI "+c[0]+": ¿qué compañía es?", c[1], CIAS.map(x=>x[1]), c[0]+" = "+c[1]+", distintivo «"+c[2]+"».");
+    return listMc("Distintivo de llamada radiotelefónico de "+c[0]+" ("+c[1]+"):", c[2], CIAS.map(x=>x[2]), c[0]+" se llama por radio «"+c[2]+"».");
+  },
+  estela(){
+    const r = Math.random();
+    if (r<.2){ const [kg, cat] = pick([[136000,"Pesada (H)"],[7000,"Ligera (L)"],[7001,"Media (M)"],[135999,"Media (M)"]]); return fixedMc("Categoría de estela OACI para una MTOW de "+fmtKg(kg)+" exactos:", WAKE_OPTS, WAKE_OPTS.indexOf(cat), "OACI: L hasta 7.000 kg incluidos; M más de 7.000 y menos de 136.000; H 136.000 kg o más; J (Super) solo el A380."); }
+    const [ac, kg] = pick(WAKE), cat = wakeCat(kg);
+    return fixedMc("Categoría de estela OACI del "+ac+" (MTOW ≈ "+fmtKg(kg)+"):", WAKE_OPTS, WAKE_OPTS.indexOf(cat), ac+": "+cat+". Umbrales: 7.000 kg y 136.000 kg; el A380 es Super.");
+  },
+  octas(){
+    const r = Math.random(), Q = ["FEW","SCT","BKN","OVC"], qOf = o => o<=2 ? "FEW" : o<=4 ? "SCT" : o<=7 ? "BKN" : "OVC";
+    if (r<.45){ const o = rnd(1,8); return fixedMc(o+(o===1?" octa":" octas")+" de cielo cubierto se reportan como…", Q, Q.indexOf(qOf(o)), "FEW 1-2, SCT 3-4, BKN 5-7, OVC 8 octas."); }
+    const layers = []; let h = rnd(3,15)*1; const n = rnd(2,3);
+    for (let k=0;k<n;k++){ layers.push([pick(k===0?["FEW","SCT","BKN"]:["SCT","BKN","OVC"]), h]); h += rnd(5,25); }
+    const grp = layers.map(([q,hh])=>q+String(hh).padStart(3,"0")).join(" ");
+    const ceil = layers.find(([q])=>q==="BKN"||q==="OVC");
+    const ans = ceil ? (ceil[1]*100).toLocaleString("es-ES")+" ft" : "No hay techo";
+    const pool = layers.map(([,hh])=>(hh*100).toLocaleString("es-ES")+" ft").concat(["No hay techo",(layers[0][1]*10)+" ft"]);
+    return listMc("METAR: «"+grp+"». ¿Techo de nubes?", ans, pool, "Techo = la capa más baja BKN u OVC (y por debajo de 20.000 ft). Las alturas van en cientos de pies: 015 = 1.500 ft.");
+  },
+  tema(n){
+    const ts = TEMAS.filter(t=>(t.preguntas||[]).length && (!n || t.n===n));
+    if (!ts.length) return listMc("Aún se están cargando los temas. ¿Qué indica el SSR 7700?", "Emergencia", ["Fallo de radio","Interferencia ilícita","VFR"], "7700 emergencia, 7600 fallo de comunicaciones, 7500 interferencia ilícita.");
+    const t = pick(ts), q = pick(t.preguntas), o = qOpts(q);
+    return {prompt:q.q, options:o, answer:o.indexOf(q.o[0]), explain:q.e||"", label:"Tema "+t.n, qid:"q"+t.n+"-"+hsh(q.q)};
+  },
+  ingles(){
+    if (!ENQ.length) return listMc("Choose the correct inversion:", "Never have I seen such traffic.", ["Never I have seen such traffic.","Never seen I have such traffic.","I never have seen such traffic."], "Tras un adverbio negativo al principio se invierte: Never have I…");
+    const q = pick(ENQ), o = qOpts(q);
+    return {prompt:q.q, options:o, answer:o.indexOf(q.o[0]), explain:q.e||"", qid:q.id};
+  }
+};
+const RAYO = [
+  {id:"alfabeto", cat:"temario", name:"Alfabeto OACI", sub:"Letras, números y indicativos deletreados, a contrarreloj.", src:"alfabeto",
+    tips:[["Cómo se juega","60 segundos. Cada acierto suma y la racha multiplica; cada fallo resta."],["Ojo","La ortografía OACI es Alfa y Juliett, y los números tienen su pronunciación: TREE, FIFE, NIN-er."],["Por qué","Deletrear sin pensar libera memoria para lo importante en frecuencia."]]},
+  {id:"rumbos", cat:"control", name:"Rumbos al vuelo", sub:"Vire 70° a la izquierda: ¿nuevo rumbo? Cálculo bajo presión.", src:"rumbos",
+    tips:[["Cómo se juega","Calcula el rumbo nuevo o el recíproco antes de que se acabe el tiempo."],["El truco","Para el recíproco: suma 200 y resta 20, o resta 200 y suma 20."],["Por qué","Aritmética de rumbos automática: sale en psicotécnicos y en la Fase 2."]]},
+  {id:"anexos", cat:"temario", name:"Anexos OACI", sub:"Los 19 Anexos: número ↔ materia.", src:"anexos",
+    tips:[["Cómo se juega","Empareja cada Anexo con lo que regula, y al revés."],["Lo que más se cae","10 Telecomunicaciones, 11 ATS, 14 Aeródromos, 15 AIS, 19 Gestión de la seguridad operacional."],["Por qué","Es pregunta fija del Tema 1."]]},
+  {id:"codigos", cat:"temario", name:"Códigos OACI e IATA", sub:"Aeropuertos, prefijos y designadores de compañía.", src:"codigos",
+    tips:[["Cómo se juega","Aeropuertos españoles, prefijos de país y compañías con su distintivo de radio."],["Ojo","OACI: 4 letras (LEMD). IATA: 3 (MAD). Compañías OACI: 3 letras (IBE)."],["Por qué","Tema 2 puro, y lo usarás cada día."]]},
+  {id:"estela", cat:"temario", name:"Estela turbulenta", sub:"L, M, H o J según la masa máxima al despegue.", src:"estela",
+    tips:[["Cómo se juega","Clasifica aeronaves reales por su categoría de estela OACI."],["Los umbrales","L hasta 7.000 kg; H desde 136.000 kg; el A380 es Super (J)."],["El truco","Los casos límite (136.000 exactos) son los que caen."]]},
+  {id:"octas", cat:"temario", name:"Octas y techo", sub:"FEW, SCT, BKN, OVC y el techo en un METAR.", src:"octas",
+    tips:[["Cómo se juega","Pasa octas a su abreviatura y saca el techo de un grupo de nubes."],["La regla","Techo = capa más baja BKN u OVC. 015 = 1.500 ft."],["Por qué","Nubosidad es de lo más fallado del Tema 3."]]},
+  {id:"rayotema", cat:"temario", name:"Contrarreloj del temario", sub:"Preguntas de tu banco, de todos los temas, a toda velocidad.", src:"tema",
+    tips:[["Cómo se juega","Preguntas al azar de tus 10 temas. Los fallos pasan a tus preguntas trampa."],["Ritmo","En el examen tienes ~70 s por pregunta; aquí se entrena reconocer rápido lo que ya sabes."],["Consejo","Si dudas, mejor pasa: en el examen las dudas en blanco no restan."]]},
+  {id:"rayoen", cat:"ingles", name:"Contrarreloj de inglés C1", sub:"Gramática y vocabulario del banco de inglés.", src:"ingles",
+    tips:[["Cómo se juega","Preguntas de tu banco de inglés C1 a contrarreloj. Los fallos pasan a trampas."],["Por qué","El inglés es la gran criba: 20 preguntas con mínimo de 10."],["Consejo","Lee la frase entera antes de mirar las opciones."]]}
+];
+RAYO.forEach(g=>{ g.custom = "rayo"; MG_INFO.push(g); KIND_NAMES["mg_"+g.id] = g.name; });
+
+function mgRayo(g){
+  mgStop(); $("#mgMenu").hidden = true; const host = $("#mgRun"); host.textContent = "";
+  const DUR = MG.opt.rayo_t || 60;
+  const S = mgState(); S.lives = 0;
+  const cells = {};
+  const hud = el("div",{class:"mg-hud"}, [["pts","Puntos","0"],["streak","Racha","0"],["ok","Aciertos","0"],["t","Tiempo",DUR+" s"]].map(([k,t,v])=>{ cells[k] = el("b",{text:v}); return el("div",{},[el("span",{text:t}), cells[k]]); }));
+  const bar = el("div",{class:"mg-bar"},[el("i")]);
+  host.append(el("div",{class:"row",style:"justify-content:space-between"},[el("b",{text:g.name}), el("button",{class:"btn",text:"Salir",onclick:()=>mgMenu(true)})]), hud, bar);
+  const body = el("div",{class:"mg-body"}); host.append(body);
+  const misses = []; let live = true, ctl, streak = 0, best = 0, t0 = now(), blockUntil = 0;
+  const tick = setInterval(()=>{ const left = Math.max(0, DUR - (now()-t0)/1000); cells.t.textContent = Math.ceil(left)+" s"; bar.firstChild.style.width = (100*left/DUR)+"%"; bar.firstChild.classList.toggle("low", left<10); if (!left) finish(); }, 100);
+  function paint(){ cells.pts.textContent = String(S.pts); cells.streak.textContent = String(streak); cells.ok.textContent = S.ok+" / "+S.n; }
+  function next(){
+    if (!live) return;
+    const q = g.src==="tema" ? RAYO_GEN.tema(MG.opt.rayo_tema||0) : RAYO_GEN[g.src]();
+    body.textContent = "";
+    if (q.label) body.append(el("span",{class:"mg-cat",text:q.label}));
+    body.append(el("div",{class:"mg-prompt",text:q.prompt}));
+    const ob = el("div",{class:"opts"});
+    const btns = q.options.map((o,k)=>el("button",{onclick:()=>answer(k)},[el("span",{class:"kbd",text:"ABCD"[k]}), o]));
+    btns.forEach(b=>ob.append(b)); body.append(ob);
+    const fb = el("div",{class:"mg-nbfb"}); body.append(fb);
+    let done = false;
+    function answer(k){
+      if (done || now()<blockUntil) return; done = true;
+      const ok = k===q.answer; S.n++;
+      if (q.qid) trapRecord(q.qid, ok);
+      btns.forEach((b,j)=>{ b.disabled = true; if (j===q.answer) b.classList.add("ok"); else if (j===k) b.classList.add("bad"); });
+      if (ok){ S.ok++; streak++; best = Math.max(best, streak); S.pts += 10 + Math.min(streak,10)*2; paint(); setTimeout(next, 250); }
+      else { streak = 0; S.pts = Math.max(0, S.pts-5); misses.push(q); paint(); fb.className = "mg-nbfb bad"; fb.textContent = "→ "+q.options[q.answer]; blockUntil = now()+400; setTimeout(next, 1300); }
+    }
+    ctl.choose = k => { if (k<btns.length) answer(k); };
+  }
+  function finish(){
+    if (!live) return; live = false; clearInterval(tick);
+    S.lvl = best;
+    mgEnd(g, S, ["Mejor racha: "+best+".", ...misses.slice(0,10).map(q=>"✗ "+q.prompt+" → "+q.options[q.answer]+(q.explain ? ". "+q.explain : ""))]);
+  }
+  ctl = {choose:()=>{}, key(e){ const k = e.key.toLowerCase(); const i = "1234".indexOf(k)>=0 ? "1234".indexOf(k) : "abcd".indexOf(k); if (i>=0){ ctl.choose(i); return true; } return false; }, stop(){ live = false; clearInterval(tick); }};
+  MG.live = ctl; next();
+}
+
+/* ===== ¿Arriesgo o en blanco? Estrategia con la penalización de −0,33 ===== */
+MG_INFO.push({id:"arriesgo", cat:"temario", name:"¿Arriesgo o en blanco?", sub:"20 preguntas del temario: decide cuándo contestar. Descubre tu perfil.", custom:"arriesgo",
+  tips:[["Cómo se juega","20 preguntas de tus temas. En cada una: contestas o la dejas en blanco. Puedes tachar opciones antes."],["La cuenta","Acierto +1, fallo −0,33, blanco 0. Con dos opciones descartadas, arriesgar ya compensa."],["Tu perfil","Al final te digo si juegas como Kamikaze, Prudente o Calculador, y cuánto ganarías cambiando."]]});
+KIND_NAMES.mg_arriesgo = "¿Arriesgo o en blanco?";
+function mgArriesgo(g){
+  mgStop(); $("#mgMenu").hidden = true; const host = $("#mgRun"); host.textContent = "";
+  const N = 20, S = mgState(), log = [];
+  host.append(el("div",{class:"row",style:"justify-content:space-between"},[el("b",{text:g.name}), el("button",{class:"btn",text:"Salir",onclick:()=>mgMenu(true)})]));
+  const prog = el("div",{class:"mg-bar"},[el("i",{style:"width:0%"})]); host.append(prog);
+  const body = el("div",{class:"mg-body"}); host.append(body);
+  let i = 0, live = true, ctl;
+  function next(){
+    if (!live) return;
+    if (i>=N) return finish();
+    prog.firstChild.style.width = (100*i/N)+"%";
+    const q = RAYO_GEN.tema(0), struck = q.options.map(()=>false);
+    body.textContent = "";
+    body.append(el("span",{class:"mg-cat",text:(q.label||"")+" · "+(i+1)+" / "+N}), el("div",{class:"mg-prompt",text:q.prompt}), el("p",{class:"muted",style:"margin:0;font-size:.85rem",text:"Mantén pulsada (o clic derecho) una opción para tacharla."}));
+    const ob = el("div",{class:"opts"});
+    const btns = q.options.map((o,k)=>{ const b = el("button",{onclick:()=>answer(k)},[el("span",{class:"kbd",text:"ABCD"[k]}), el("span",{text:o})]);
+      const strike = e=>{ e.preventDefault(); struck[k] = !struck[k]; b.classList.toggle("mg-struck", struck[k]); };
+      b.addEventListener("contextmenu", strike); let lp = null; b.addEventListener("touchstart", e=>{ lp = setTimeout(()=>{ lp = "done"; strike(e); }, 450); }, {passive:false}); b.addEventListener("touchend", e=>{ if (lp==="done"){ e.preventDefault(); } else clearTimeout(lp); lp = null; });
+      return b; });
+    btns.forEach(b=>ob.append(b)); body.append(ob);
+    const blank = el("button",{class:"btn",text:"Dejar en blanco",onclick:()=>answer(-2)}); body.append(el("div",{class:"row"},[blank]));
+    let done = false;
+    function answer(k){
+      if (done) return; done = true;
+      const ok = k===q.answer, nStruck = struck.filter(Boolean).length;
+      log.push({k, ok, nStruck, q});
+      if (k>=0){ S.n++; if (ok) S.ok++; if (q.qid) trapRecord(q.qid, ok); }
+      btns.forEach((b,j)=>{ b.disabled = true; if (j===q.answer) b.classList.add("ok"); else if (j===k) b.classList.add("bad"); });
+      blank.remove();
+      setTimeout(()=>{ i++; next(); }, ok ? 500 : 1300);
+    }
+    ctl.choose = k => answer(k);
+  }
+  function finish(){
+    live = false;
+    const R = log.filter(x=>x.k>=0 && x.ok).length, W = log.filter(x=>x.k>=0 && !x.ok).length, B = log.filter(x=>x.k<0).length;
+    const net = R - W/3, ifAll = net, ifSafe = R - 0; // si hubiera dejado en blanco todas las que falló
+    const riskyWrong = log.filter(x=>x.k>=0 && !x.ok && x.nStruck<2).length;
+    let perfil, consejo;
+    if (W > R*0.4 && B < N*0.15){ perfil = "Kamikaze"; consejo = "Contestas todo. Te costó "+(W/3).toFixed(2).replace(".",",")+" puntos. Deja en blanco cuando no puedas descartar al menos una opción."; }
+    else if (B >= N*0.3 && W <= R*0.25){ perfil = "Prudente"; consejo = "Dejas mucho en blanco. Si descartas dos opciones, arriesga: la esperanza es positiva (+0,33 de media)."; }
+    else { perfil = "Calculador"; consejo = "Equilibrado. "+(riskyWrong ? riskyWrong+" de tus fallos fueron sin descartar opciones: ahí está tu margen." : "Arriesgas solo cuando descartas: así se juega."); }
+    S.pts = Math.max(0, Math.round(net*10)); S.lvl = 1;
+    mgEnd(g, S, ["Perfil: "+perfil+".", "Aciertos "+R+", fallos "+W+", en blanco "+B+" → nota neta "+net.toFixed(2).replace(".",",")+" / "+N+".", "Si hubieras dejado en blanco las que fallaste: "+ifSafe+" / "+N+".", consejo]);
+    void ifAll;
+  }
+  ctl = {choose:()=>{}, key(e){ const k = e.key.toLowerCase(); const j = "1234".indexOf(k)>=0 ? "1234".indexOf(k) : "abcd".indexOf(k); if (j>=0){ ctl.choose(j); return true; } return false; }, stop(){ live = false; }};
+  MG.live = ctl; next();
+}
+
+/* ===== RADAR: detección y resolución de conflictos ===== */
+MG_INFO.push({id:"radar", cat:"control", name:"Conflictos en radar", sub:"Dos aviones al mismo nivel convergen: súbelo o bájalo sin crear otro conflicto.", custom:"radar",
+  tips:[["Cómo se juega","Los pares al mismo nivel que van a perder separación se ponen en rojo. Toca uno y súbelo o bájalo 1.000 ft."],["Ojo","Mira antes el nivel al que lo mandas: si hay tráfico cerca ahí, creas otro conflicto. Sector FL270–FL360."],["Se acaba","Con 3 pérdidas de separación, o cuando se acaba el tiempo."]]});
+KIND_NAMES.mg_radar = "Conflictos en radar";
+function mgRadar(g){
+  mgStop(); $("#mgMenu").hidden = true; const host = $("#mgRun"); host.textContent = "";
+  const DUR = MG.opt.rayo_t || 90, W = 400, R = 190, SEP = 26, LOOK = 14;
+  const S = mgState(); S.lives = 3;
+  const cells = {};
+  const hud = el("div",{class:"mg-hud"}, [["pts","Resueltos","0"],["lives","Pérdidas","○○○"],["n","Tráfico","0"],["t","Tiempo",DUR+" s"]].map(([k,t,v])=>{ cells[k] = el("b",{text:v}); return el("div",{},[el("span",{text:t}), cells[k]]); }));
+  host.append(el("div",{class:"row",style:"justify-content:space-between"},[el("b",{text:g.name}), el("button",{class:"btn",text:"Salir",onclick:()=>mgMenu(true)})]), hud);
+  const svgEl = sv("svg",{viewBox:"0 0 "+W+" "+W,class:"mg-radar"});
+  svgEl.append(sv("circle",{cx:W/2,cy:W/2,r:R,fill:"#07131F",stroke:"#1E4A5E","stroke-width":2}));
+  [R*.33,R*.66].forEach(r=>svgEl.append(sv("circle",{cx:W/2,cy:W/2,r,fill:"none",stroke:"#12323F","stroke-width":1})));
+  const layer = sv("g"); svgEl.append(layer);
+  const ctlRow = el("div",{class:"mg-radctl"});
+  const selLab = el("div",{class:"mono",text:"Toca un avión"});
+  const up = el("button",{class:"btn primary",text:"▲ Subir",onclick:()=>chg(10)}), dn = el("button",{class:"btn primary",text:"▼ Bajar",onclick:()=>chg(-10)});
+  ctlRow.append(selLab, el("div",{class:"row"},[dn, up]));
+  const msg = el("div",{class:"mg-nbfb"});
+  host.append(el("div",{class:"mg-body"},[svgEl, ctlRow, msg]));
+  let AC = [], sel = null, live = true, raf = 0, last = now(), t0 = now(), spawnT = 0, resolved = 0, losses = 0, n = 0;
+  const conflictPairs = new Map();
+  function spawn(){
+    for (let tries=0; tries<25; tries++){
+      const a = Math.random()*Math.PI*2, ex = W/2 + (R-4)*Math.cos(a), ey = W/2 + (R-4)*Math.sin(a);
+      const tgt = a + Math.PI + (Math.random()-.5)*1.1, spd = 9 + Math.random()*6;
+      const fl = AC.length && Math.random()<.55 ? pick(AC).fl : 270 + rnd(0,9)*10;
+      const c = {id:n+1, x:ex, y:ey, vx:spd*Math.cos(tgt), vy:spd*Math.sin(tgt), fl, cs:pick(AIRLINES)[0]+rnd(100,989), conf:false};
+      const bad = AC.some(o=>{ if (Math.hypot(o.x-c.x,o.y-c.y) < 70) return true; if (o.fl!==c.fl) return false;
+        const dx = c.x-o.x, dy = c.y-o.y, dvx = c.vx-o.vx, dvy = c.vy-o.vy, vv = dvx*dvx+dvy*dvy, t = vv ? -(dx*dvx+dy*dvy)/vv : 0;
+        return t>0 && t<7 && Math.hypot(dx+dvx*t, dy+dvy*t) < SEP; });
+      if (!bad){ n++; AC.push(c); return; }
+    }
+  }
+  function predict(p, q){
+    const dx = q.x-p.x, dy = q.y-p.y, dvx = q.vx-p.vx, dvy = q.vy-p.vy, vv = dvx*dvx+dvy*dvy;
+    let t = vv ? -(dx*dvx+dy*dvy)/vv : 0; t = Math.max(0, Math.min(LOOK, t));
+    const mx = dx+dvx*t, my = dy+dvy*t; return Math.hypot(mx,my);
+  }
+  function chg(d){
+    if (!sel || !live) return; const a = AC.find(x=>x.id===sel); if (!a) return;
+    const nf = a.fl + d; if (nf<270 || nf>360){ msg.className = "mg-nbfb bad"; msg.textContent = "Fuera del sector (FL270–FL360)"; return; }
+    a.fl = nf; msg.className = "mg-nbfb"; msg.textContent = a.cs+" → FL"+nf;
+  }
+  function frame(){
+    if (!live) return;
+    const t = now(), dt = Math.min(.1,(t-last)/1000); last = t;
+    const el_ = (t-t0)/1000, left = Math.max(0, DUR-el_);
+    spawnT -= dt; const want = Math.min(9, 3 + Math.floor(el_/15));
+    if (spawnT<=0 && AC.length<want){ spawn(); spawnT = Math.max(1.6, 4 - el_/30); }
+    AC.forEach(a=>{ a.x += a.vx*dt; a.y += a.vy*dt; a.conf = false; });
+    AC = AC.filter(a=>Math.hypot(a.x-W/2, a.y-W/2) < R+6);
+    const now_ = new Map();
+    for (let i=0;i<AC.length;i++) for (let j=i+1;j<AC.length;j++){
+      const p = AC[i], q = AC[j]; if (p.fl!==q.fl) continue;
+      const d = Math.hypot(q.x-p.x, q.y-p.y);
+      if (d < SEP*0.55){ losses++; S.lives--; msg.className = "mg-nbfb bad"; msg.textContent = "Pérdida de separación: "+p.cs+" y "+q.cs; AC = AC.filter(x=>x!==p && x!==q); conflictPairs.delete(p.id+"-"+q.id); return requestAnimationFrame(frame); }
+      if (predict(p,q) < SEP){ p.conf = q.conf = true; now_.set(p.id+"-"+q.id, p.fl); }
+    }
+    conflictPairs.forEach((fl,k)=>{ if (!now_.has(k)){ const [a,b] = k.split("-").map(Number), A = AC.find(x=>x.id===a), B = AC.find(x=>x.id===b); if (A && B && A.fl!==B.fl){ resolved++; S.ok++; S.pts += 10; msg.className = "mg-nbfb ok"; msg.textContent = "✓ Resuelto: "+A.cs+" FL"+A.fl+" / "+B.cs+" FL"+B.fl; } } });
+    conflictPairs.clear(); now_.forEach((fl,k)=>conflictPairs.set(k, fl));
+    draw(t);
+    cells.pts.textContent = String(resolved); cells.n.textContent = String(AC.length); cells.t.textContent = Math.ceil(left)+" s"; cells.lives.textContent = "●".repeat(losses)+"○".repeat(Math.max(0,3-losses));
+    if (losses>=3 || !left) return finish();
+    raf = requestAnimationFrame(frame);
+  }
+  function draw(t){
+    layer.textContent = "";
+    const blink = Math.floor(t/350)%2===0;
+    AC.forEach(a=>{
+      const col = a.conf ? (blink ? "#F97066" : "#FDB022") : "#47CD89", isSel = a.id===sel;
+      const g = sv("g",{style:"cursor:pointer"});
+      g.append(sv("line",{x1:a.x,y1:a.y,x2:a.x+a.vx*2,y2:a.y+a.vy*2,stroke:col,"stroke-width":1.5,opacity:.7}));
+      g.append(sv("circle",{cx:a.x,cy:a.y,r:isSel?7:5,fill:col,stroke:isSel?"#fff":"none","stroke-width":2}));
+      const tx = sv("text",{x:a.x+9,y:a.y-6,fill:col,"font-size":11,"font-family":"monospace"}); tx.textContent = a.cs; g.append(tx);
+      const tf = sv("text",{x:a.x+9,y:a.y+7,fill:col,"font-size":11,"font-family":"monospace"}); tf.textContent = "FL"+a.fl; g.append(tf);
+      g.append(sv("circle",{cx:a.x,cy:a.y,r:20,fill:"transparent"}));
+      g.addEventListener("pointerdown", e=>{ e.preventDefault(); sel = a.id; selLab.textContent = a.cs+" · FL"+a.fl; });
+      layer.append(g);
+    });
+    const s = AC.find(x=>x.id===sel); if (s) selLab.textContent = s.cs+" · FL"+s.fl; else if (sel){ sel = null; selLab.textContent = "Toca un avión"; }
+  }
+  function finish(){
+    live = false; cancelAnimationFrame(raf);
+    S.n = resolved + losses; S.lvl = Math.min(9, 3 + Math.floor((now()-t0)/15000));
+    mgEnd(g, S, ["Conflictos resueltos: "+resolved+". Pérdidas de separación: "+losses+".", "Consejo: antes de cambiar el nivel, busca con la vista quién hay en el nivel de destino."]);
+  }
+  MG.live = {key(e){ if (e.key==="ArrowUp"){ chg(10); return true; } if (e.key==="ArrowDown"){ chg(-10); return true; } return false; }, stop(){ live = false; cancelAnimationFrame(raf); }};
+  spawn(); spawn(); raf = requestAnimationFrame(frame);
+}
+
+const _mgStart0 = mgStart;
+mgStart = function(g){ if (g.custom==="rayo") return mgRayo(g); if (g.custom==="arriesgo") return mgArriesgo(g); if (g.custom==="radar") return mgRadar(g); return _mgStart0(g); };
 
 /* ---------- arranque ---------- */
 let startTab = STANDALONE ? "trayecto" : "hoy";
