@@ -86,14 +86,14 @@
   --side:248px; --bnav:64px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0A0F1C; --panel:#131A2B; --panel-2:#182035; --ink:#EEF1F7; --ink-2:#C9D0DD; --muted:#98A2B3; --line:#253049;
+  --bg:#0A0F1C; --panel:#1B2439; --panel-2:#232D46; --ink:#EEF1F7; --ink-2:#CDD4E0; --muted:#A3ADBF; --line:#34415F;
   --accent:#8EA2FF; --accent-ink:#0A0F1C; --accent-soft:#1D2747; --accent-2:#A78BFA; --aud:#5EE3C1;
   --hero-1:#2A3FB8; --hero-2:#5B3BE0; --hero-ink:#FFFFFF;
   --strip:#2B2615; --strip-ink:#F6E7B8; --strip-edge:#A8852F;
   --ok:#6CE9A6; --ok-bg:#0F2A1E; --bad:#FDA29B; --bad-bg:#35171A; --warn:#FEC84B; --warn-bg:#33240B;
   --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25); --shadow-lg:0 10px 30px rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0A0F1C; --panel:#131A2B; --panel-2:#182035; --ink:#EEF1F7; --ink-2:#C9D0DD; --muted:#98A2B3; --line:#253049;
+  --bg:#0A0F1C; --panel:#1B2439; --panel-2:#232D46; --ink:#EEF1F7; --ink-2:#CDD4E0; --muted:#A3ADBF; --line:#34415F;
   --accent:#8EA2FF; --accent-ink:#0A0F1C; --accent-soft:#1D2747; --accent-2:#A78BFA; --aud:#5EE3C1;
   --hero-1:#2A3FB8; --hero-2:#5B3BE0; --hero-ink:#FFFFFF;
   --strip:#2B2615; --strip-ink:#F6E7B8; --strip-edge:#A8852F;
@@ -149,8 +149,8 @@ html.standalone .wrap{padding-top:calc(36px + max(env(safe-area-inset-top,0px),2
   .appbar .back{border:0;background:var(--panel);box-shadow:var(--shadow);border-radius:99px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);font-size:1.1rem;cursor:pointer}
   .wrap{padding:8px max(20px,env(safe-area-inset-right,0px)) calc(var(--bnav) + 32px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
   .pagehead{display:none}
-  #bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:18;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
-  #bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font:600 .68rem var(--f-body);color:var(--muted);cursor:pointer;position:relative}
+  #bnav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:18;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+  #bnav button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font:600 .66rem var(--f-body);letter-spacing:-.01em;white-space:nowrap;min-width:0;color:var(--muted);cursor:pointer;position:relative}
   #bnav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   #bnav button[aria-current="true"]{color:var(--accent)}
   #bnav .dot{position:absolute;top:2px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:99px;background:var(--bad);color:#fff;font:700 .62rem/16px var(--f-body);padding:0 4px}
@@ -275,6 +275,20 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .tile.featured{background:linear-gradient(135deg,var(--hero-1),var(--hero-2));color:#fff;border:0}
 .tile.featured span{color:rgba(255,255,255,.85)}
 .tile.featured .ico{background:rgba(255,255,255,.18);color:#fff}
+.hubgames{display:flex;flex-direction:column;gap:12px}
+.hubgames:empty,.hubgames[hidden]{display:none}
+.hubgames .hg-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:6px 2px 0}
+.hubgames .hg-h h2{font-size:1.1rem;margin:0}
+.hubgames .hg-h span{font-size:.82rem;color:var(--muted)}
+.hubtiles{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.hubtiles .tile{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 16px}
+.hubtiles .tile .ico{grid-row:1 / 3}
+.hubtiles .tile b{align-self:end}
+.hubtiles .tile span:not(.ico){align-self:start}
+#v-psico:has(#psicoRun > *) #psicoGames,#v-ingles:has(#enRun .panel) #enGames{display:none}
+.appbar .gear{border:0;background:var(--panel);box-shadow:var(--shadow);border-radius:99px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);cursor:pointer}
+.appbar .gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.appbar .gear.off{visibility:hidden}
 .sec-h{margin:10px 2px -6px;font:650 .8rem var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .sec-h:first-child{margin-top:0}
 .tsel{display:flex;flex-direction:column;gap:12px}
@@ -905,7 +919,7 @@ body.trip-open{overflow:hidden}
   <button class="sync" id="sync" type="button">Cargando progreso…</button>
 </aside>
 <div class="main">
-<header class="appbar"><button class="back" id="appBack" aria-label="Volver" hidden>‹</button><h1 id="appTitle">Hoy</h1><span style="width:36px"></span></header>
+<header class="appbar"><button class="back" id="appBack" aria-label="Volver" hidden>‹</button><h1 id="appTitle">Hoy</h1><button class="gear" id="appGear" aria-label="Ajustes" title="Ajustes"></button></header>
 <div class="wrap">
   <div class="pagehead"><div><div class="crumb" id="pgCrumb">Inicio</div><h1 id="pgTitle">Hoy</h1></div></div>
 
@@ -913,6 +927,10 @@ body.trip-open{overflow:hidden}
   <section class="view" id="v-hoy">
     <div class="hero" id="hoyHero"></div>
     <div id="stats"></div>
+    <div class="tiles hubtiles">
+      <button class="tile" data-go="debiles" data-icon="alert"><b>Puntos débiles</b><span>Lo que más fallas, por tema y por tipo de ejercicio.</span></button>
+      <button class="tile" data-go="trayecto" data-icon="train"><b>Trayecto</b><span>Sesiones de 5–15 min a una mano y tus preguntas trampa.</span></button>
+    </div>
     <div class="cols">
       <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
         <div class="panel">
@@ -948,18 +966,12 @@ body.trip-open{overflow:hidden}
     </div>
   </section>
 
-  <!-- PRACTICAR (hub del móvil) -->
-  <section class="view" id="v-practicar" hidden>
+  <!-- SIMULACROS (hub) -->
+  <section class="view" id="v-simulacros" hidden>
     <div class="tiles">
-      <button class="tile featured" data-go="trayecto" data-icon="train"><b>Trayecto</b><span>Sesiones de 5–15 min a una mano y tus preguntas trampa.</span></button>
-      <button class="tile" data-go="debiles" data-icon="alert"><b>Puntos débiles</b><span>Lo que más fallas, por tema y por tipo de ejercicio.</span></button>
-      <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, con explicación.</span></button>
-      <button class="tile" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1</b><span>Temario, inglés y aptitudes con tiempo real.</span></button>
-      <button class="tile" data-go="juegos" data-icon="zap"><b>Minijuegos</b><span>Psicotécnicos en partidas cortas: abstracta, espacial, atención y memoria.</span></button>
-      <button class="tile" data-go="psico" data-icon="calc"><b>Psicotécnicos</b><span>Cálculo, rumbos, memoria y conflictos.</span></button>
-      <button class="tile" data-go="fase2" data-icon="target"><b>Fase 2</b><span>Multitarea, atención y razonamiento tipo FEAST.</span></button>
-      <button class="tile" data-go="ingles" data-icon="globe"><b>Inglés</b><span>Colaciones, fraseología, vocabulario y audios.</span></button>
-      <button class="tile" data-go="examinador" data-icon="chat"><b>Examinador</b><span>Preguntas abiertas corregidas por Claude.</span></button>
+      <button class="tile featured" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1 completo</b><span>Temario, inglés y aptitudes seguidos, con los tiempos de 2026 y −0,33 por error.</span></button>
+      <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, tal cual, con explicación.</span></button>
+      <button class="tile" id="simApt75" data-icon="calc"><b>Simulacro de aptitudes</b><span>120 ítems en 75 minutos, como la prueba de 2026.</span></button>
     </div>
   </section>
 
@@ -975,7 +987,6 @@ body.trip-open{overflow:hidden}
     <h2 class="sec-h">General</h2>
     <div class="tiles">
       <button class="tile" id="themeBtn" data-icon="moon"><b>Apariencia</b><span id="themeLbl">Automático</span></button>
-      <button class="tile" data-go="mazo" data-icon="layers"><b>Tu mazo</b><span>Añade, importa o exporta tarjetas (Anki).</span></button>
       <button class="tile" data-go="tecnicas" data-icon="bulb"><b>Técnicas de estudio</b><span>Lo que funciona para memorizar y para el examen.</span></button>
     </div>
     <h2 class="sec-h">Progreso y sincronización</h2>
@@ -1080,7 +1091,13 @@ body.trip-open{overflow:hidden}
         <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="temaFree"><span>Modo libre: abrir todos los temas sin bloqueo</span></label>
         <div class="row"><button class="btn" id="mixtoBtn">Test mixto de todos los temas abiertos</button></div>
       </div>
+      <div class="tiles hubtiles" id="temaHub">
+        <button class="tile" data-go="repaso" data-icon="cards"><b>Repaso de tarjetas</b><span id="temaHubDue">Repaso espaciado de todos los temas.</span></button>
+        <button class="tile" data-go="examinador" data-icon="chat"><b>Examinador</b><span>Preguntas abiertas corregidas por Claude.</span></button>
+        <button class="tile" data-go="mazo" data-icon="layers"><b>Tu mazo</b><span>Añade, importa o exporta tarjetas (Anki).</span></button>
+      </div>
       <div id="temaList" class="courses"></div>
+      <div class="hubgames" id="temaGames"></div>
       <div id="temaDetail" hidden></div>
     </div>
     <div id="temaRun"></div>
@@ -1112,8 +1129,9 @@ body.trip-open{overflow:hidden}
       <div class="row"><button class="btn primary" id="startSim">Simulacro mixto (12 min)</button><button class="btn" id="startApt75">Simulacro de aptitudes (75 min)</button><button class="btn" id="startApt3">Aptitudes en 3 bloques (3 × 20 min)</button></div>
       <p class="note">El de 3 bloques separa atención, espacial y abstracto, 76 ítems en total, cada bloque con su reloj y sin poder volver al anterior (formato de 2024 y de los simulacros abiertos).</p>
       <p class="note">El de 75 min es como la prueba de aptitudes de 2026: 120 ítems de todos los tipos mezclados con un único reloj, sin corrección hasta el final, y cada error resta 0,33. Puedes dejar en blanco.</p>
-      <p class="note">Cálculo y orientación aplicados al control. Para multitarea, atención, memoria de trabajo y razonamiento (lo que mide la fase 2 tipo FEAST), ve a la pestaña <b>Fase 2</b>.</p>
+      <p class="note">Debajo tienes los juegos de aptitudes: abstracta, espacial, atención y memoria. Lo de la Fase 2 (multitarea, PDEA y radar) está en su sección.</p>
     </div>
+    <div class="hubgames" id="psicoGames"></div>
     <div id="psicoRun"></div>
   </section>
 
@@ -1144,6 +1162,7 @@ body.trip-open{overflow:hidden}
         <div class="scroll"><table class="hist" id="f2Prog"></table></div>
         <p class="note">Notas sobre 100, salvo «Secuencias», que es la longitud máxima recordada.</p>
       </div>
+      <div class="hubgames" id="f2Games"></div>
     </div>
     <div id="f2Run" style="display:flex;flex-direction:column;gap:16px"></div>
   </section>
@@ -1160,6 +1179,7 @@ body.trip-open{overflow:hidden}
       <p class="note" id="ttsNote" hidden>La voz no está disponible en este navegador. El ejercicio se muestra en texto.</p>
     </div>
     <div class="panel" id="enAudio" hidden></div>
+    <div class="hubgames" id="enGames"></div>
     <div id="enRun"></div>
   </section>
 
@@ -1554,7 +1574,7 @@ const RUNS = {};
 function show(v){
   if (!document.getElementById("v-"+v)) v = "hoy";
   current = v;
-  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.v===v ? "true":"false"));
+  document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected", b.dataset.v===(PARENT[v]||v) ? "true":"false"));
   document.querySelectorAll("section.view").forEach(s=>{ s.hidden = s.id !== "v-"+v; });
   if (v==="repaso") startReview();
   if (v==="hoy") renderHoy();
@@ -1562,6 +1582,7 @@ function show(v){
   if (v==="trayecto") renderTrayecto();
   if (v==="debiles") renderDebiles();
   if (v==="psico") renderPsicoWeek();
+  if (HUB_GAMES[v]) hubGames(v);
   if (v!=="juegos" && typeof mgStop==="function") mgStop();
   if (v==="juegos") setTimeout(()=>{ if (!$("#mgRun").childElementCount) mgMenu(true); }, 0);
   if (v==="simulacro" && !$("#simRun").childElementCount) renderSim();
@@ -1600,23 +1621,24 @@ const ICONS = {
 };
 function icon(name){ const s = document.createElementNS("http://www.w3.org/2000/svg","svg"); s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true"); s.innerHTML = ICONS[name]||""; return s; }
 const NAV = [
-  ["Inicio", [["hoy","Hoy","home"],["trayecto","Trayecto","train"]]],
-  ["Estudiar", [["temas","Temas","book"],["repaso","Repaso","cards"],["mazo","Mazo","layers"]]],
-  ["Practicar", [["debiles","Puntos débiles","alert"],["examenes","Exámenes reales","check"],["simulacro","Simulacro Fase 1","clock"],["juegos","Minijuegos","zap"],["psico","Psicotécnicos","calc"],["fase2","Fase 2","target"],["ingles","Inglés","globe"],["examinador","Examinador","chat"]]],
-  ["Ayuda", [["tecnicas","Técnicas de estudio","bulb"],["mas","Ajustes","gear"]]]
+  ["", [["hoy","Hoy","home"],["temas","Temario","book"],["ingles","Inglés","globe"],["psico","Psicotécnicos","head"],["fase2","Fase 2","target"],["simulacros","Simulacros","clock"]]],
+  ["", [["mas","Ajustes","gear"]]]
 ];
-const TITLES = {debiles:"Puntos débiles", hoy:"Hoy", trayecto:"Trayecto", temas:"Temas", repaso:"Repaso", mazo:"Tu mazo", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", psico:"Psicotécnicos", juegos:"Minijuegos", fase2:"Fase 2", ingles:"Inglés", examinador:"Examinador", tecnicas:"Técnicas de estudio", practicar:"Practicar", mas:"Ajustes"};
-const PARENT = {debiles:"practicar", trayecto:"practicar", simulacro:"practicar", examenes:"practicar", psico:"practicar", juegos:"practicar", fase2:"practicar", ingles:"practicar", examinador:"practicar", mazo:"mas", tecnicas:"mas"};
-const CRUMB = {debiles:"Practicar", hoy:"Inicio", trayecto:"Inicio", temas:"Estudiar", repaso:"Estudiar", mazo:"Estudiar", simulacro:"Practicar", examenes:"Practicar", psico:"Practicar", juegos:"Practicar", fase2:"Practicar", ingles:"Practicar", examinador:"Practicar", tecnicas:"Ayuda", practicar:"Practicar", mas:"Ajustes"};
-const BNAV = [["hoy","Hoy","home"],["temas","Temas","book"],["repaso","Repaso","cards"],["practicar","Practicar","zap"],["mas","Ajustes","gear"]];
+const TITLES = {hoy:"Hoy", temas:"Temario", ingles:"Inglés", psico:"Psicotécnicos", fase2:"Fase 2", simulacros:"Simulacros", mas:"Ajustes",
+  debiles:"Puntos débiles", trayecto:"Trayecto", repaso:"Repaso de tarjetas", mazo:"Tu mazo", examinador:"Examinador", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", tecnicas:"Técnicas de estudio", juegos:"Juegos"};
+const PARENT = {debiles:"hoy", trayecto:"hoy", repaso:"temas", mazo:"temas", examinador:"temas", simulacro:"simulacros", examenes:"simulacros", tecnicas:"mas", juegos:"psico"};
+const CRUMB = new Proxy({}, {get:(o,v)=>PARENT[v] ? TITLES[PARENT[v]] : "Entrenador ATC"});
+const BNAV = [["hoy","Hoy","home"],["temas","Temario","book"],["ingles","Inglés","globe"],["psico","Psico","head"],["fase2","Fase 2","target"],["simulacros","Simulacros","clock"]];
 (function buildNav(){
   const side = $("#tabs");
   NAV.forEach(([g, items])=>{
-    side.append(el("div",{class:"grp",text:g}));
-    items.forEach(([v,l,ic])=>{ const b = el("button",{role:"tab","data-v":v,"aria-selected":"false"},[icon(ic), el("span",{text:l})]); if (v==="repaso") b.append(el("span",{class:"cnt",hidden:true})); side.append(b); });
+    side.append(el("div",{class:"grp",text:g||"\u00a0"}));
+    items.forEach(([v,l,ic])=>{ const b = el("button",{role:"tab","data-v":v,"aria-selected":"false"},[icon(ic), el("span",{text:l})]); if (v==="temas") b.append(el("span",{class:"cnt",hidden:true})); side.append(b); });
   });
   const bn = $("#bnav");
-  BNAV.forEach(([v,l,ic])=>{ const b = el("button",{"data-v":v},[icon(ic), el("span",{text:l})]); if (v==="repaso") b.append(el("span",{class:"dot",hidden:true})); bn.append(b); });
+  BNAV.forEach(([v,l,ic])=>{ const b = el("button",{"data-v":v},[icon(ic), el("span",{text:l})]); if (v==="temas") b.append(el("span",{class:"dot",hidden:true})); bn.append(b); });
+  $("#appGear").append(icon("gear")); $("#appGear").addEventListener("click", ()=>show("mas"));
+  $("#simApt75").addEventListener("click", ()=>{ show("psico"); setTimeout(()=>$("#startApt75").click(), 0); });
   bn.addEventListener("click", e=>{ const b = e.target.closest("button"); if (b){ b.blur(); show(b.dataset.v); } });
   document.querySelectorAll(".tiles [data-icon]").forEach(t=>{ const ic = t.dataset.icon; if (ic) t.prepend(el("span",{class:"ico"},[icon(ic)])); });
   $("#appBack").addEventListener("click", ()=>{ const f = backTarget(); if (f) f(); });
@@ -2151,6 +2173,7 @@ function navUpdate(v){
   const hub = PARENT[v] || v;
   document.querySelectorAll("#bnav button").forEach(b=>b.setAttribute("aria-current", b.dataset.v===hub ? "true" : "false"));
   $("#appTitle").textContent = TITLES[v] || "";
+  $("#appGear").classList.toggle("off", v==="mas" || PARENT[v]==="mas");
   setTimeout(updateBack, 0);
   $("#pgTitle").textContent = TITLES[v] || "";
   $("#pgCrumb").textContent = CRUMB[v] || "";
@@ -3448,8 +3471,8 @@ function renderTemas(){
   list.textContent = "";
   if (!temasLoaded){ list.append(el("p",{class:"muted",text:"Cargando temas…"})); return; }
   if (!TEMAS.length){ list.append(el("p",{class:"muted",text:"No se han podido cargar los temas. Recarga la página."})); return; }
-  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; return renderTemaDetail(); }
-  list.hidden = false; $("#temaIntro").hidden = false; $("#temaDetail").hidden = true; setTimeout(updateBack, 0);
+  if (temaSel){ list.hidden = true; $("#temaIntro").hidden = true; $("#temaHub").hidden = true; $("#temaGames").hidden = true; return renderTemaDetail(); }
+  list.hidden = false; $("#temaIntro").hidden = false; $("#temaHub").hidden = false; $("#temaGames").hidden = false; $("#temaDetail").hidden = true; setTimeout(updateBack, 0);
   const cur = temaActual();
   TEMAS.forEach(t=>{
     const open = temaUnlocked(t.n), s = temaState(t), pct = temaPct(t.n);
@@ -5155,8 +5178,21 @@ Object.assign(KIND_NAMES, {apt3:"Simulacro aptitudes 3 × 20", apt3_1:"Aptitudes
 
 function mgBest(id){ const rs = RESULTS.filter(r=>r.kind==="mg_"+id && r.pts!=null); return rs.length ? Math.max(...rs.map(r=>r.pts)) : null; }
 function mgStop(){ if (MG && MG.live){ try{ MG.live.stop(); }catch(e){} MG.live = null; } }
-function mgMenu(showIt){ mgStop(); $("#mgMenu").hidden = !showIt; if (showIt){ $("#mgRun").textContent = ""; renderJuegos(); } setTimeout(updateBack,0); }
-let MG_FILTER = "todos";
+function mgMenu(showIt){ mgStop(); if (showIt && MG_FROM && current==="juegos"){ show(MG_FROM); return; } $("#mgMenu").hidden = !showIt; if (showIt){ $("#mgRun").textContent = ""; renderJuegos(); } setTimeout(updateBack,0); }
+let MG_FILTER = "todos", MG_FROM = null;
+/* cada sección enseña sus juegos; al jugar se abre la página de juego y «Volver» regresa a la sección */
+const HUB_GAMES = {temas:["#temaGames",["temario"],"Juegos de temario","Contrarreloj con preguntas de tu banco"], ingles:["#enGames",["ingles"],"Juegos de inglés","Partidas cortas con el banco de inglés"],
+  psico:["#psicoGames",["abstracto","espacial","atencion","memoria","rumbos"],"Juegos de aptitudes","Abstracta, espacial, atención, memoria y cálculo"], fase2:["#f2Games",["radar"],"Juegos de control","Conflictos en radar"]};
+function hubGames(v){
+  const [sel, cats, title, sub] = HUB_GAMES[v], box = $(sel); if (!box) return; box.textContent = "";
+  const gs = MG_INFO.filter(g=>cats.includes(g.cat) || cats.includes(g.id)); if (!gs.length) return;
+  const list = el("div",{class:"mg-list"});
+  gs.forEach(g=>{ const best = mgBest(g.id), n = RESULTS.filter(r=>r.kind==="mg_"+g.id).length;
+    list.append(el("button",{class:"mg-card",onclick:()=>{ MG_FROM = v; PARENT.juegos = v; TITLES.juegos = g.name; show("juegos"); mgIntro(g); $("#appTitle").textContent = $("#pgTitle").textContent = g.name; }},[
+      el("span",{class:"mg-cat",text:MG_CAT[g.cat]}), el("b",{text:g.name}), el("span",{class:"muted",text:g.sub}),
+      el("span",{class:"mg-foot"},[el("span",{text:n ? "Récord "+best+" · "+n+(n===1?" partida":" partidas") : "Sin jugar"}), el("span",{class:"mg-go",text:"Jugar →"})])])); });
+  box.append(el("div",{class:"hg-h"},[el("h2",{text:title}), el("span",{text:sub})]), list);
+}
 function renderJuegos(){
   const box = $("#mgList"); if (!box) return; box.textContent = "";
   const fb = $("#mgFilt"); fb.textContent = "";
