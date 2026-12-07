@@ -354,7 +354,7 @@ body.board-open{overflow:hidden}
 html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-top,0px),20px))}
 #board .bd-back{width:38px;height:38px;border-radius:99px;border:0;background:var(--panel-2);color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
 #board .bd-ttl{display:flex;flex-direction:column;min-width:0}
-#board .bd-ttl small{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#board .bd-ttl small{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board .bd-ttl b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #board .seg button{min-height:34px;padding:6px 12px}
 #board .bd-scroll.zoomed{overflow-x:auto}
@@ -409,8 +409,17 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 @media (max-width:420px){#board .bd-tools{gap:1px;padding:5px}#board .tb{width:36px;height:40px;border-radius:12px}#board .tb svg{width:20px;height:20px}#board .tb .dot{width:18px;height:18px}#board .bd-tools .sep{margin:0 2px}}
 #board .bd-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--ink);color:var(--bg);font:500 .8rem var(--f-body);padding:7px 12px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
 #board .bd-hint.on{opacity:.92}
+#board .bd-right{display:flex;align-items:center;gap:8px}
+#board .bd-fs svg,#board .bd-fsx svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#board .bd-fsx{display:none;position:absolute;z-index:7;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:40px;height:40px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);place-items:center;cursor:pointer;opacity:.85;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+html.standalone #board .bd-fsx{top:calc(10px + max(env(safe-area-inset-top,0px),20px))}
+#board.full .bd-top,#board.full .bd-parts{display:none!important}
+#board.full .bd-fsx{display:grid}
+#board.full.rd .bd-page{width:100%;max-width:none}
+#board.full .bd-scroll{padding-top:env(safe-area-inset-top,0px)}
+html.standalone #board.full .bd-scroll{padding-top:max(env(safe-area-inset-top,0px),20px)}
 #board .bd-parts{display:none}
-#board.rd .bd-parts:not([hidden]){display:flex;gap:8px;overflow-x:auto;padding:8px max(14px,env(safe-area-inset-right,0px)) 8px max(14px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel);scrollbar-width:none}
+#board.rd .bd-parts:not([hidden]){display:flex;gap:8px;overflow-x:auto;padding:10px max(14px,env(safe-area-inset-right,0px)) 2px max(14px,env(safe-area-inset-left,0px));scrollbar-width:none}
 #board .bd-parts::-webkit-scrollbar{display:none}
 #board .bd-parts button{appearance:none;flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:99px;padding:6px 13px;font:600 .8rem var(--f-body);cursor:pointer;white-space:nowrap}
 #board .bd-parts button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -1308,8 +1317,9 @@ body.trip-open{overflow:hidden}
   <div class="bd-top">
     <button class="bd-back" id="bdBack" aria-label="Cerrar">‹</button>
     <div class="bd-ttl"><small id="bdSub"></small><b id="bdTitle">Esquema</b></div>
-    <div class="seg" role="group" aria-label="Página"><button id="bdPgEsq" aria-pressed="true">Esquema</button><button id="bdPgRd" aria-pressed="false" hidden>Para leer</button><button id="bdPgPz" aria-pressed="false">Pizarra</button></div>
+    <div class="bd-right"><button class="bd-back bd-fs" id="bdFull" type="button" aria-label="Pantalla completa" title="Pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="seg" role="group" aria-label="Página"><button id="bdPgEsq" aria-pressed="true">Esquema</button><button id="bdPgRd" aria-pressed="false" hidden>Para leer</button><button id="bdPgPz" aria-pressed="false">Pizarra</button></div></div>
   </div>
+  <button class="bd-fsx" id="bdFsx" type="button" aria-label="Salir de pantalla completa" title="Salir de pantalla completa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button>
   <div class="bd-parts" id="bdParts" role="group" aria-label="Partes del esquema"></div>
   <div class="bd-scroll" id="bdScroll"><div class="bd-page" id="bdPage"><div id="bdContent"></div><svg class="bd-ink" id="bdInk" xmlns="http://www.w3.org/2000/svg"></svg><div class="bd-cur" id="bdCur" hidden></div></div></div>
   <div class="bd-hint" id="bdHint"></div>
@@ -1740,7 +1750,7 @@ try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","c
 function bdKey(){ return LS+"-ink-"+BD.t.n+"-"+BD.page; }
 function bdLoad(){ try{ BD.strokes = JSON.parse(localStorage.getItem(bdKey())||"[]") || []; }catch(e){ BD.strokes = []; } BD.redo = []; BD.hist = []; }
 let bdSaveT = null;
-function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
+function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); inkStamp(); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
 function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper, swap:BD.swap, dtap:BD.dtap, prev:BD.prev, hw:BD.hw})); }catch(e){} }
 let bdHintT = null;
 function bdHint(t){ const h = $("#bdHint"); h.textContent = t; h.classList.add("on"); clearTimeout(bdHintT); bdHintT = setTimeout(()=>h.classList.remove("on"), 2200); }
@@ -1804,7 +1814,15 @@ function bdOpen(t, page){
   bdPageRender(); setTimeout(updateBack, 0);
 }
 function bdClose(){ bdFlush(); BD.opts = false; $("#board").hidden = true; document.body.classList.remove("board-open"); setTimeout(updateBack, 0); }
-function bdFlush(){ if (bdSaveT){ clearTimeout(bdSaveT); bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){} } }
+/* la tinta viaja con la sincronización: cada página lleva la hora de su último cambio y gana la más reciente */
+let INKAT = {}; try{ INKAT = JSON.parse(localStorage.getItem(LS+"-inkat")||"{}") || {}; }catch(e){}
+function inkStamp(){ if (!BD.t) return; INKAT[BD.t.n+"-"+BD.page] = now(); try{ localStorage.setItem(LS+"-inkat", JSON.stringify(INKAT)); }catch(e){} if (typeof ghLater==="function") ghLater(15000); }
+function inkExport(){ const o = {}; for (let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if (!k || k.indexOf(LS+"-ink-")!==0) continue; const id = k.slice((LS+"-ink-").length); try{ o[id] = {at: INKAT[id]||0, s: JSON.parse(localStorage.getItem(k)||"[]")}; }catch(e){} } return o; }
+function inkMerge(ink){ let n = 0; for (const id in (ink||{})){ const a = ink[id]; if (!a || !Array.isArray(a.s) || (a.at||0) <= (INKAT[id]||0)) continue;
+    try{ localStorage.setItem(LS+"-ink-"+id, JSON.stringify(a.s)); }catch(e){ continue; } INKAT[id] = a.at; n++;
+    if (!$("#board").hidden && BD.t && BD.t.n+"-"+BD.page===id && !BD.cur){ bdLoad(); bdDraw(); bdTools(); } }
+  if (n) try{ localStorage.setItem(LS+"-inkat", JSON.stringify(INKAT)); }catch(e){} return n; }
+function bdFlush(){ if (bdSaveT){ clearTimeout(bdSaveT); bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); inkStamp(); }catch(e){} } }
 /* documentos importados (PDF o imágenes) en la pizarra: imágenes en IndexedDB, lista en localStorage */
 const IDB = {db:null,
   open(){ return this.db || (this.db = new Promise((res,rej)=>{ const r = indexedDB.open("atc-ink",1); r.onupgradeneeded = ()=>r.result.createObjectStore("img"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); })); },
@@ -2194,11 +2212,15 @@ function bdImportClear(){
   $("#bdBack").addEventListener("click", bdClose);
   $("#bdPgEsq").addEventListener("click", ()=>{ if (BD.page!=="esq"){ bdFlush(); BD.page = "esq"; bdPageRender(); } });
   $("#bdPgPz").addEventListener("click", ()=>{ if (BD.page!=="pz"){ bdFlush(); BD.page = "pz"; bdPageRender(); } });
+  const fullSet = on=>{ $("#board").classList.toggle("full", on); try{ localStorage.setItem(LS+"-bdfull", on?"1":""); }catch(e){} requestAnimationFrame(()=>bdSize()); };
+  try{ if (localStorage.getItem(LS+"-bdfull")) $("#board").classList.add("full"); }catch(e){}
+  $("#bdFull").addEventListener("click", ()=>fullSet(true)); $("#bdFsx").addEventListener("click", ()=>fullSet(false));
   $("#bdPgRd").addEventListener("click", ()=>{ if (BD.page!=="rd"){ bdFlush(); BD.page = "rd"; bdPageRender(); } });
   addEventListener("resize", ()=>{ if (!$("#board").hidden) bdSize(); });
   addEventListener("keydown", e=>{
     if ($("#board").hidden || document.querySelector(".sheet-ov")) return;
-    if (e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); if (BD.opts){ BD.opts = false; bdOpts(); } else bdClose(); }
+    if (e.key==="Escape" && $("#board").classList.contains("full")){ e.preventDefault(); e.stopPropagation(); $("#bdFsx").click(); }
+    else if (e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); if (BD.opts){ BD.opts = false; bdOpts(); } else bdClose(); }
     else if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==="z"){ e.preventDefault(); e.stopPropagation(); e.shiftKey ? bdRedo() : bdUndo(); }
     else if (!e.metaKey && !e.ctrlKey && !e.altKey){ const k = e.key.toLowerCase(); if (k==="e") bdSwapTool(); else if (k==="p") bdSetTool("pen"); else if (k==="h") bdSetTool("hl"); }
   }, true);
@@ -4666,7 +4688,7 @@ function renderTrayecto(){
   box.append(el("div",{class:"row"},[el("button",{class:"btn primary big",disabled:!ids.length,onclick:()=>startTrip(0,"trampas")},[ids.length ? "Repasar "+Math.min(15,ids.length)+" antes de dormir" : "Aún no hay trampas"])]));
 }
 /* --- pasar el progreso entre dispositivos --- */
-function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE, star:STAR}); }
+function exportData(){ return JSON.stringify({app:"entrenador-atc", v:1, at:now(), srs:SRS, results:RESULTS, cards:CUSTOM, temas:TPROG, trampas:TRAP, seen:SEEN, audio:ASTATE, star:STAR, ink:inkExport()}); }
 function mergeData(d){
   if (!d || d.app!=="entrenador-atc") throw new Error("formato");
   let n = 0;
@@ -4684,6 +4706,7 @@ function mergeData(d){
   const ap = (d.audio && d.audio.pos) || {}; ASTATE.pos = ASTATE.pos || {};
   for (const src in ap){ const a = ap[src], b = ASTATE.pos[src]; if (!b || (a.done && !b.done) || (!b.done && (a.t||0) > (b.t||0))){ ASTATE.pos[src] = a; n++; } }
   for (const id in (d.star||{})){ const a = +d.star[id]||0; if (Math.abs(a) > Math.abs(STAR[id]||0)){ STAR[id] = a; n++; } }
+  n += inkMerge(d.ink);
   starSave();
   audSave(); lsSave(); refreshCards(); renderTemas(); renderTrayecto(); renderSim();
   return n;
