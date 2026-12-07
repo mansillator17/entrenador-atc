@@ -401,6 +401,10 @@ html.standalone #board .bd-top{padding-top:calc(10px + max(env(safe-area-inset-t
 #board .tb:disabled{opacity:.35}
 #board .tb .dot{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),0 0 0 1px var(--line)}
 #board .tb[aria-pressed="true"] .dot{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--accent)}
+#board .tb .wd{display:block;border-radius:50%;background:var(--ink)}
+#board .tb .wd.hlw{width:20px;border-radius:3px;opacity:.75}
+#board .tb .wd.er{background:none;border:1.5px solid var(--ink-2)}
+#board .tb.txt{width:auto;padding:0 10px;display:flex;align-items:center;gap:6px;font:600 .78rem var(--f-body);white-space:nowrap}
 #board .tb .hlb{width:20px;height:12px;border-radius:3px;transform:rotate(-20deg)}
 @media (max-width:420px){#board .bd-tools{gap:1px;padding:5px}#board .tb{width:36px;height:40px;border-radius:12px}#board .tb svg{width:20px;height:20px}#board .tb .dot{width:18px;height:18px}#board .bd-tools .sep{margin:0 2px}}
 #board .bd-hint{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--ink);color:var(--bg);font:500 .8rem var(--f-body);padding:7px 12px;border-radius:99px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap}
@@ -1730,14 +1734,14 @@ function mdRender(md){
 }
 const INK_COL = {ink:"var(--ink)", red:"#E5484D", blue:"#3E63DD", green:"#1F9D55", hly:"#FFD60A", hlg:"#4ADE80", hlp:"#F472B6"};
 const INK_HEX = Object.assign({}, INK_COL, {ink:"#1A1D24"});
-const PEN_W = {f:1.5, m:2.4, g:3.8}, ER_R = {f:6, g:16};
-const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", pw:"m", er:"f", erMode:"area", paper:"dots", finger:false, swap:"l", dtap:true, hlLine:false, strokes:[], hist:[], redo:[], cur:null, k:1, opts:false, prev:"pen"};
-try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger","pw","er","erMode","paper","swap","dtap","prev","hlLine"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
+const PEN_W = {f:1.5, m:2.4, g:3.8}, HL_W = {f:10, m:15, g:24}, ER_R = {f:6, g:16};
+const BD = {t:null, page:"esq", tool:"pen", col:"ink", hl:"hly", pw:"m", er:"f", erMode:"area", paper:"dots", finger:false, swap:"l", dtap:true, hw:"m", strokes:[], hist:[], redo:[], cur:null, k:1, opts:false, prev:"pen"};
+try{ const o = JSON.parse(localStorage.getItem(LS+"-inktool")||"{}"); ["tool","col","hl","finger","pw","er","erMode","paper","swap","dtap","prev","hw"].forEach(x=>{ if (x in o) BD[x] = o[x]; }); }catch(e){}
 function bdKey(){ return LS+"-ink-"+BD.t.n+"-"+BD.page; }
 function bdLoad(){ try{ BD.strokes = JSON.parse(localStorage.getItem(bdKey())||"[]") || []; }catch(e){ BD.strokes = []; } BD.redo = []; BD.hist = []; }
 let bdSaveT = null;
 function bdSave(){ clearTimeout(bdSaveT); bdSaveT = setTimeout(()=>{ bdSaveT = null; try{ localStorage.setItem(bdKey(), JSON.stringify(BD.strokes)); }catch(e){ bdHint("No queda espacio para guardar más trazos en este dispositivo."); } }, 300); }
-function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper, swap:BD.swap, dtap:BD.dtap, prev:BD.prev, hlLine:BD.hlLine})); }catch(e){} }
+function bdTool(){ try{ localStorage.setItem(LS+"-inktool", JSON.stringify({tool:BD.tool, col:BD.col, hl:BD.hl, finger:BD.finger, pw:BD.pw, er:BD.er, erMode:BD.erMode, paper:BD.paper, swap:BD.swap, dtap:BD.dtap, prev:BD.prev, hw:BD.hw})); }catch(e){} }
 let bdHintT = null;
 function bdHint(t){ const h = $("#bdHint"); h.textContent = t; h.classList.add("on"); clearTimeout(bdHintT); bdHintT = setTimeout(()=>h.classList.remove("on"), 2200); }
 const IC = {
@@ -1759,10 +1763,9 @@ function bdSwapBtn(){ const b = $("#bdSwap"), er = BD.tool==="eraser"; b.hidden 
 function bdTools(){
   const box = $("#bdTools"); box.textContent = "";
   const tb = (label, kids, on, fn, dis, cls)=>{ const b = el("button",{class:"tb"+(cls?" "+cls:""),type:"button","aria-label":label,title:label,"aria-pressed":on===null?null:(on?"true":"false"),disabled:!!dis,onclick:fn}, kids); if (on===null) b.removeAttribute("aria-pressed"); return b; };
-  const tool = (k, label, kids)=>tb(label, kids, BD.tool===k, ()=>{ if (BD.tool===k){ BD.opts = !BD.opts; bdOpts(); } else { bdSetTool(k); BD.opts = false; bdOpts(); } }, false, "tool");
-  box.append(tool("pen","Bolígrafo (toca otra vez para el grosor)",[tbIcon("pen"), el("i",{class:"tdot",style:"background:"+INK_COL[BD.col]})]));
-  box.append(tool("hl","Subrayador (toca otra vez para el color)",[tbIcon("hl"), el("i",{class:"tdot",style:"background:"+INK_COL[BD.hl]})]));
-  const er = tool("eraser","Goma (toca otra vez para el tamaño; mantén pulsado para borrar mientras escribes)",[tbIcon("eraser")]);
+  const tool = (k, label, kids)=>tb(label, kids, BD.tool===k, ()=>bdSetTool(k), false, "tool");
+  box.append(tool("pen","Bolígrafo",[tbIcon("pen")]), tool("hl","Subrayador",[tbIcon("hl")]));
+  const er = tool("eraser","Goma (mantén pulsado para borrar mientras escribes)",[tbIcon("eraser")]);
   // mantener pulsado el botón de la goma con un dedo = goma mientras lo sueltas (para la otra mano)
   let holdT = null, held = false;
   er.addEventListener("pointerdown", e=>{ if (BD.tool==="eraser") return; held = false; holdT = setTimeout(()=>{ held = true; BD.tmpEr = BD.tool; BD.tool = "eraser"; er.setAttribute("aria-pressed","true"); bdHint("Goma mientras mantengas pulsado"); }, 320); });
@@ -1770,7 +1773,20 @@ function bdTools(){
   er.addEventListener("pointerup", e=>{ if (held){ e.preventDefault(); er.dataset.skip = "1"; } rel(); }); er.addEventListener("pointercancel", rel); er.addEventListener("pointerleave", rel);
   er.addEventListener("click", e=>{ if (er.dataset.skip){ delete er.dataset.skip; e.stopImmediatePropagation(); } }, true);
   box.append(er, el("span",{class:"sep"}));
-  [["ink","Negro"],["blue","Azul"],["red","Rojo"],["green","Verde"]].forEach(([c,n])=>box.append(tb("Color "+n.toLowerCase(), [el("span",{class:"dot",style:"background:"+INK_COL[c]})], BD.tool!=="hl" && BD.col===c, ()=>{ BD.col=c; if (BD.tool!=="pen") BD.tool = "pen"; BD.prev = "pen"; bdTool(); bdTools(); }, false, "col col-"+c)));
+  const set = fn=>()=>{ fn(); bdTool(); bdTools(); };
+  // lo de la herramienta activa: sus colores y sus grosores
+  if (BD.tool==="hl"){
+    [["hly","Amarillo"],["hlg","Verde"],["hlp","Rosa"]].forEach(([c,n])=>box.append(tb("Subrayador "+n.toLowerCase(), [el("span",{class:"hlb",style:"background:"+INK_COL[c]})], BD.hl===c, set(()=>{ BD.hl = c; }), false, "col")));
+    box.append(el("span",{class:"sep"}));
+    [["f","fino"],["m","medio"],["g","grueso"]].forEach(([k,n])=>box.append(tb("Subrayador "+n, [el("span",{class:"wd hlw",style:"height:"+Math.round(HL_W[k]*.55)+"px;background:"+INK_COL[BD.hl]})], BD.hw===k, set(()=>{ BD.hw = k; }), false, "wbtn")));
+  } else if (BD.tool==="eraser"){
+    [["f","Fina","Goma precisa fina"],["g","Gruesa","Goma precisa gruesa"]].forEach(([k,t,n])=>box.append(tb(n, [el("span",{class:"wd er",style:"width:"+(k==="f"?8:16)+"px;height:"+(k==="f"?8:16)+"px"}), el("small",{text:t})], BD.erMode==="area" && BD.er===k, set(()=>{ BD.erMode = "area"; BD.er = k; }), false, "txt")));
+    box.append(tb("Borrar el trazo entero", [el("small",{text:"Trazo entero"})], BD.erMode==="stroke", set(()=>{ BD.erMode = "stroke"; }), false, "txt"));
+  } else {
+    [["ink","Negro"],["blue","Azul"],["red","Rojo"],["green","Verde"]].forEach(([c,n])=>box.append(tb("Color "+n.toLowerCase(), [el("span",{class:"dot",style:"background:"+INK_COL[c]})], BD.col===c, set(()=>{ BD.col = c; }), false, "col col-"+c)));
+    box.append(el("span",{class:"sep"}));
+    [["f","fino"],["m","medio"],["g","grueso"]].forEach(([k,n])=>box.append(tb("Grosor "+n, [el("span",{class:"wd",style:"width:"+Math.round(3+PEN_W[k]*2.4)+"px;height:"+Math.round(3+PEN_W[k]*2.4)+"px;background:"+INK_COL[BD.col]})], BD.pw===k, set(()=>{ BD.pw = k; }), false, "wbtn")));
+  }
   box.append(el("span",{class:"sep"}));
   box.append(tb("Deshacer (o toca con dos dedos)", [tbIcon("undo")], null, bdUndo, !BD.hist.length));
   box.append(tb("Rehacer", [tbIcon("redo")], null, bdRedo, !BD.redo.length));
@@ -1778,22 +1794,7 @@ function bdTools(){
   $("#board").classList.toggle("finger", BD.finger);
   bdSwapBtn(); bdOpts();
 }
-function bdOpts(){
-  let o = $("#bdOpts"); if (!o){ o = el("div",{class:"bd-opts",id:"bdOpts"}); $("#board").append(o); }
-  o.textContent = ""; o.hidden = !BD.opts;
-  if (!BD.opts) return;
-  const ch = (label, on, fn, kids)=>el("button",{type:"button",class:"oc"+(on?" on":""),"aria-pressed":on?"true":"false",onclick:()=>{ fn(); bdTool(); bdTools(); }}, kids || [label]);
-  if (BD.tool==="pen"){
-    o.append(el("span",{class:"ol",text:"Grosor"}), ...[["f","Fino"],["m","Medio"],["g","Grueso"]].map(([k,n])=>ch(n, BD.pw===k, ()=>{ BD.pw = k; }, [el("i",{class:"wl",style:"height:"+(PEN_W[k]*1.4)+"px;background:"+INK_COL[BD.col]}), n])));
-  } else if (BD.tool==="hl"){
-    o.append(el("span",{class:"ol",text:"Color"}), ...[["hly","Amarillo"],["hlg","Verde"],["hlp","Rosa"]].map(([k,n])=>ch(n, BD.hl===k, ()=>{ BD.hl = k; }, [el("i",{class:"hlb",style:"background:"+INK_COL[k]}), n])),
-      el("span",{class:"ol",text:"Trazo"}), ch("A mano", !BD.hlLine, ()=>{ BD.hlLine = false; }), ch("Recto", BD.hlLine, ()=>{ BD.hlLine = true; }));
-  } else {
-    o.append(el("span",{class:"ol",text:"Goma"}), ch("Precisa fina", BD.erMode==="area" && BD.er==="f", ()=>{ BD.erMode = "area"; BD.er = "f"; }),
-      ch("Precisa gruesa", BD.erMode==="area" && BD.er==="g", ()=>{ BD.erMode = "area"; BD.er = "g"; }),
-      ch("Trazo entero", BD.erMode==="stroke", ()=>{ BD.erMode = "stroke"; }));
-  }
-}
+function bdOpts(){ const o = $("#bdOpts"); if (o) o.hidden = true; BD.opts = false; }
 function bdSubT(t){ return (t.n==="en" ? "Inglés" : "Tema "+t.n)+" · "+t.titulo; }
 function bdOpen(t, page){
   if (!$("#board").hidden && BD.t) bdFlush();
@@ -2106,6 +2107,7 @@ function bdImportClear(){
   const svg = $("#bdInk");
   const can = e => e.pointerType==="pen" || e.pointerType==="mouse" || (e.pointerType==="touch" && BD.finger);
   let erasing = false, pid = null, pre = null, ex = 0, ey = 0, moved = false;
+  let hT = null, hX = 0, hY = 0;
   let penOn = false, dT = 0, dX = 0, dY = 0, dMax = 0, dSnap = null, lastTap = null;
   // iPad: mientras el Pencil toca la pantalla no se desplaza nada, aunque apoyes la palma; el dedo solo sí desplaza
   const hasPen = e=>{ for (const t of e.touches) if (t.touchType==="stylus") return true; return false; };
@@ -2144,7 +2146,7 @@ function bdImportClear(){
     const eraser = BD.tool==="eraser" || e.button===5 || (e.buttons & 32);
     if (eraser){ erasing = true; pre = BD.strokes; ex = x; ey = y; moved = bdErase(x,y,x,y); bdCursor(x,y); return; }
     const hl = BD.tool==="hl";
-    BD.cur = {c: hl ? BD.hl : BD.col, w: +((hl ? 15 : PEN_W[BD.pw])/BD.k).toFixed(2), h: hl ? 1 : 0, p:[x,y]};
+    BD.cur = {c: hl ? BD.hl : BD.col, w: +((hl ? HL_W[BD.hw||"m"] : PEN_W[BD.pw])/BD.k).toFixed(2), h: hl ? 1 : 0, p:[x,y]}; hX = e.clientX; hY = e.clientY; clearTimeout(hT);
     BD.curEl = bdPathEl(BD.cur); svg.append(BD.curEl);
   });
   svg.addEventListener("pointermove", e=>{
@@ -2155,10 +2157,10 @@ function bdImportClear(){
     if (!BD.cur) return;
     const p = BD.cur.p;
     for (const ev of evs.length?evs:[e]){ const [x,y] = bdPt(ev); const dx = x-p[p.length-2], dy = y-p[p.length-1]; if (dx*dx+dy*dy >= 0.8) p.push(x,y); }
-    if (BD.cur.h && BD.hlLine && p.length >= 4){ // modo «Recto»: el subrayador se endereza si vas casi en horizontal
-      const dy = Math.abs(p[p.length-1]-p[1]), dx = Math.abs(p[p.length-2]-p[0]); if (dx > 40 && dy < dx*.08){ BD.cur.flat = p[1]; } else BD.cur.flat = null;
-    }
-    BD.curEl.setAttribute("d", bdPathD(BD.cur.flat!=null ? [p[0], BD.cur.flat, p[p.length-2], BD.cur.flat] : p));
+    // como en GoodNotes: si al acabar el trazo te quedas quieto medio segundo, se convierte en una recta
+    if (Math.hypot(e.clientX-hX, e.clientY-hY) > 4){ hX = e.clientX; hY = e.clientY; clearTimeout(hT);
+      if (!BD.cur.line) hT = setTimeout(()=>{ const c = BD.cur; if (!c || c.line || pid===null) return; const q = c.p, L = Math.hypot(q[q.length-2]-q[0], q[q.length-1]-q[1])*BD.k; if (L < 24) return; c.line = true; bdLineDraw(); }, 480); }
+    if (BD.cur.line) bdLineDraw(); else BD.curEl.setAttribute("d", bdPathD(p));
   });
   // doble toque con la punta del Pencil en el mismo sitio = lápiz ⇄ goma (los dos toques no dejan nada)
   function penTap(e){
@@ -2170,13 +2172,17 @@ function bdImportClear(){
     }
     lastTap = {t:now(), x:e.clientX, y:e.clientY, snap:dSnap};
   }
+  function bdLineDraw(){ const c = BD.cur, q = c.p, x0 = q[0], y0 = q[1]; let x1 = q[q.length-2], y1 = q[q.length-1];
+    const dx = Math.abs(x1-x0), dy = Math.abs(y1-y0); if (dy < dx*.07) y1 = y0; else if (dx < dy*.07) x1 = x0;   // casi horizontal o vertical: del todo
+    c.end = [x1, y1]; BD.curEl.setAttribute("d", bdPathD([x0, y0, x1, y1])); }
   function up(e){
+    clearTimeout(hT);
     if (e.pointerId!==pid) return; pid = null;
     const pen = penOn; penOn = false;
     if (erasing){ erasing = false; bdCursor(null); if (moved){ bdPush(pre); bdSave(); bdTools(); } pre = null; moved = false; if (pen) penTap(e); return; }
     if (!BD.cur) return;
     const s = BD.cur; BD.cur = null;
-    if (s.flat!=null){ s.p = [s.p[0], s.flat, s.p[s.p.length-2], s.flat]; } delete s.flat;
+    if (s.line && s.end){ s.p = [s.p[0], s.p[1], s.end[0], s.end[1]]; } delete s.line; delete s.end;
     bdPush(BD.strokes); BD.strokes = BD.strokes.concat([s]); bdSave(); bdTools();
     if (pen) penTap(e);
     if (BD.page==="pz"){ const maxY = Math.max(...s.p.filter((_,j)=>j%2)); if (maxY*BD.k > $("#bdPage").scrollHeight - innerHeight*.6) bdSize(); }
