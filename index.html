@@ -989,11 +989,52 @@ body.trip-open{overflow:hidden}
 @media (max-width:520px){ .mg-hud b{font-size:1rem} .mg-body{padding:14px} .mg-symtab{grid-template-columns:repeat(2,1fr)} }
 .mg-symrow{display:inline-flex;gap:6px;flex-wrap:wrap}
 .mg-symtab svg.mg-sym{flex:none}
+/* ===== Explicaciones visuales (Tema 9: aerodinámica con un avión) ===== */
+#vx{position:fixed;inset:0;z-index:36;background:var(--bg);display:flex;flex-direction:column}
+#vx[hidden]{display:none}
+#vx .vx-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));background:var(--panel);border-bottom:1px solid var(--line)}
+html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,0px),24px))}
+#vx .vx-back{width:38px;height:38px;border-radius:99px;border:0;background:var(--panel-2);color:var(--ink);font-size:1.2rem;cursor:pointer;display:grid;place-items:center}
+#vx .vx-ttl{display:flex;flex-direction:column;min-width:0}
+#vx .vx-ttl small{font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vx .vx-ttl b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#vx .vx-n{font:650 .85rem var(--f-body);color:var(--muted);font-variant-numeric:tabular-nums}
+#vx .vx-chips{display:flex;gap:8px;overflow-x:auto;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));scrollbar-width:none;flex:none}
+#vx .vx-chips::-webkit-scrollbar{display:none}
+#vx .vx-chips button{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);border-radius:99px;padding:7px 13px;font:600 .82rem var(--f-body);cursor:pointer;white-space:nowrap}
+#vx .vx-chips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#vx .vx-body{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px max(14px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#vx .vx-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:16px;max-width:1280px;margin:0 auto;align-items:start}
+@media (max-width:899px){#vx .vx-grid{grid-template-columns:minmax(0,1fr)}}
+#vx .vx-stage{background:#0E1730;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25);position:relative}
+#vx .vx-stage svg{display:block;width:100%;height:auto;touch-action:pan-y}
+#vx .vx-side{display:flex;flex-direction:column;gap:12px}
+#vx .vx-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+#vx .vx-card h4{margin:0 0 6px;font:700 .78rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#vx .vx-card p{margin:0;line-height:1.5;color:var(--ink)}
+#vx .vx-card ul{margin:0;padding-left:18px;line-height:1.5}
+#vx .vx-card li+li{margin-top:4px}
+#vx .vx-card li b,#vx .vx-card p b{color:var(--accent)}
+#vx .vx-ctl{display:flex;flex-direction:column;gap:12px}
+#vx .vx-sl label{display:flex;justify-content:space-between;gap:10px;font:600 .88rem var(--f-body);color:var(--ink-2);margin-bottom:4px}
+#vx .vx-sl label output{color:var(--ink);font-variant-numeric:tabular-nums}
+#vx .vx-sl input[type=range]{width:100%;accent-color:var(--accent);height:28px;margin:0}
+#vx .vx-tg{display:flex;flex-wrap:wrap;gap:8px}
+#vx .vx-tg button{border:1px solid var(--line);background:var(--panel-2);color:var(--ink);border-radius:99px;padding:8px 13px;font:600 .84rem var(--f-body);cursor:pointer}
+#vx .vx-tg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink,#fff)}
+#vx .vx-read{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+#vx .vx-read div{background:var(--panel-2);border-radius:12px;padding:8px 10px}
+#vx .vx-read small{display:block;font:600 .72rem var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+#vx .vx-read b{font:700 1.05rem var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink)}
+#vx .vx-nav{display:flex;justify-content:space-between;gap:10px;max-width:1280px;margin:16px auto 0}
+#vx .vx-nav button{flex:1;max-width:280px}
+#vx .vx-pt{flex:none;align-self:center;font:700 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 2px 0 6px}
+#vx .vx-pt:first-child{padding-left:0}
 </style>
 
 <div class="shell">
 <aside class="side">
-  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span class="bt"><b>Entrenador ATC</b><small>v1.9 · ENAIRE 2026</small></span></div>
+  <div class="brand"><span class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" xmlns:c2pa="http://c2pa.org/manifest"> <defs> <linearGradient id="lgbg" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#3550E6"/> <stop offset="1" stop-color="#6A3CF0"/> </linearGradient> <radialGradient id="lgglow" cx="0.78" cy="0.2" r="0.6"> <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/> <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/> </radialGradient> </defs> <rect width="512" height="512" fill="url(#lgbg)"/> <rect width="512" height="512" fill="url(#lgglow)"/> <circle cx="256" cy="470" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <circle cx="256" cy="470" r="170" fill="none" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="10"/> <path d="M96 236 C 170 150, 260 116, 352 112" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 22"/> <g transform="translate(392 104) rotate(62)" fill="#FFFFFF"> <path d="M0 -62 C 7 -62 10 -52 10 -40 L 10 -14 L 62 12 L 62 24 L 10 12 L 9 40 L 26 54 L 26 63 L 0 56 L -26 63 L -26 54 L -9 40 L -10 12 L -62 24 L -62 12 L -10 -14 L -10 -40 C -10 -52 -7 -62 0 -62 Z"/> </g> <g fill="#FFFFFF"> <rect x="251" y="128" width="10" height="34" rx="4"/> <circle cx="256" cy="126" r="9"/> <path d="M206 160 H306 L314 174 H198 Z"/> <path d="M190 182 H322 L304 250 H208 Z"/> <rect x="204" y="252" width="104" height="16" rx="4"/> <path d="M226 270 H286 L300 456 H212 Z"/> <rect x="176" y="452" width="160" height="20" rx="8"/> </g> <path d="M204 194 H308 L296 238 H216 Z" fill="#2B3FB8"/> <path d="M238 194 L234 238 M274 194 L278 238" stroke="#FFFFFF" stroke-width="7"/> <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkMThiODA1Ni0yM2ExLTRjNTMtYjMzNi0yZGM4NDAxNmE5ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaB+3xF3ttv3lgEPZ0vVa1koAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDplOWQ3YWEwMS04YWE0LTRhYzEtOGIwMi1mZjNiMmU4YjMwZDBscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNopoaEv6MnUQWsdJkat6Jq8QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggpLT3pInuFQ48MmH3b2IHUUDcgzxQLcEYjdNi/eYN7+GkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDXQzMK+GK+yBxXDXrgWZccAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIB+yuF8mvvi9Lr//62mfUaTWlBMENebGjIyfS5cyZWVtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQezZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmQxOGI4MDU2LTIzYTEtNGM1My1iMzM2LTJkYzg0MDE2YTlmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjI3ODRhZWM1LTMzMmQtNGZiMi04OGFlLTkwMTAzOGQyOTI5OXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCktPekie4VDjwyYfdvYgdRQNyDPFAtwRiN02L95g3v4aJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggKT39Pem+x5DXb945Yctblc7a7rTizEZXg2Xd+uB7k2CiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgguBW6tPG3brD+EdAsn73zKSjtptrXxpnG+68yvJkRxal0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQEMiFwE2bvS8Bsbh7fweGSzF4z/akN9HygNv2M2Ah0i3Y28SYgCyGcwVr44QZBwWXefItlz8uogJ8gJWuMpht5U=</c2pa:manifest></metadata></svg></span><span class="bt"><b>Entrenador ATC</b><small>v2.0 · ENAIRE 2026</small></span></div>
   <div class="nv-bar"><button class="nv-all" id="nvAll" type="button">Desplegar submenús</button><button class="side-btn" id="sideHide" type="button" aria-label="Ocultar el menú" title="Ocultar el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M15.5 10 13 12l2.5 2"/></svg></button></div>
   <nav class="tabs" role="tablist" id="tabs" aria-label="Secciones"></nav>
   <button class="sync" id="sync" type="button">Cargando progreso…</button>
@@ -2377,7 +2418,663 @@ function bdImportClear(){
 /* volver atrás: botón ‹ de arriba y deslizar desde el borde izquierdo (como en iOS) */
 const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], juegos:["#mgRun","#mgMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"]};
 function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
+/* ===== Explicaciones visuales con un avión (Tema 9, parte 1) =====
+   Cada escena es un SVG de 800×450 que se anima con requestAnimationFrame y se maneja con deslizadores.
+   Los números son de ejemplo y redondeados: sirven para ver la relación, no para calcular actuaciones reales. */
+const VXN = "http://www.w3.org/2000/svg";
+const VXC = {bg:"#0E1730", grid:"#22325A", txt:"#E6ECF7", mut:"#8FA0C2", acc:"#8EA2FF", lift:"#4ADE80", wt:"#F87171", thr:"#60A5FA", drag:"#FBBF24", body:"#E8EDF6", det:"#9AA8C7", warn:"#F87171", ok:"#4ADE80"};
+function vxS(tag, a, p){ const e = document.createElementNS(VXN, tag); for (const k in (a||{})) e.setAttribute(k, a[k]); if (p) p.append(e); return e; }
+function vxNum(n, d){ return Number(n).toLocaleString("es-ES", {maximumFractionDigits: d||0, minimumFractionDigits: d||0}); }
+function vxArrow(p, color, label){ const g = vxS("g", {}, p); const l = vxS("line", {stroke:color, "stroke-width":5, "stroke-linecap":"round"}, g); const h = vxS("path", {fill:color}, g); const t = label ? vxS("text", {fill:color, "font-size":15, "font-weight":700, "font-family":"Inter,system-ui,sans-serif"}, g) : null; if (t) t.textContent = label;
+  return {g, set(x1,y1,x2,y2,lx,ly){ const L = Math.hypot(x2-x1,y2-y1); g.style.display = L < 3 ? "none" : ""; if (L < 3) return; const ux = (x2-x1)/L, uy = (y2-y1)/L, hb = Math.min(14, L*.5);
+    l.setAttribute("x1",x1); l.setAttribute("y1",y1); l.setAttribute("x2",x2-ux*hb*.6); l.setAttribute("y2",y2-uy*hb*.6);
+    h.setAttribute("d", "M"+x2+" "+y2+" L"+(x2-ux*hb-uy*hb*.6)+" "+(y2-uy*hb+ux*hb*.6)+" L"+(x2-ux*hb+uy*hb*.6)+" "+(y2-uy*hb-ux*hb*.6)+"Z");
+    if (t){ t.setAttribute("x", lx!=null ? lx : x2+8); t.setAttribute("y", ly!=null ? ly : y2+5); } }}; }
+/* avión visto de lado (mira a la derecha), unos 120×44 con el centro de gravedad en 0,0 */
+function vxPlaneSide(p, s){ const g = vxS("g", {}, p), k = s||1, b = vxS("g", {transform:"scale("+k+")"}, g);
+  vxS("path", {d:"M-48 -8 L-58 -30 L-46 -30 L-30 -8Z", fill:VXC.det}, b);
+  vxS("path", {d:"M-60 0 Q-60 -9 -46 -10 L40 -10 Q58 -10 64 -1 Q58 8 40 8 L-46 8 Q-60 8 -60 0Z", fill:VXC.body}, b);
+  vxS("path", {d:"M-14 3 L22 3 L12 10 L-8 10Z", fill:VXC.det}, b);
+  vxS("rect", {x:-6, y:8, width:18, height:7, rx:3.5, fill:"#C3CCDF"}, b);
+  for (let i=0;i<9;i++) vxS("circle", {cx:-34+i*8.5, cy:-4, r:1.6, fill:"#5B6B8F"}, b);
+  vxS("path", {d:"M50 -6 Q57 -6 60 -2 L50 -2Z", fill:"#5B6B8F"}, b);
+  return g; }
+/* avión visto de frente o desde atrás; semienvergadura w */
+function vxPlaneFront(p, w, s){ const g = vxS("g", {}, p), k = s||1, b = vxS("g", {transform:"scale("+k+")"}, g);
+  vxS("path", {d:"M-3 -12 L-2 -44 L2 -44 L3 -12Z", fill:VXC.det}, b);
+  vxS("path", {d:"M-22 -20 L22 -20 L22 -17 L-22 -17Z", fill:VXC.det}, b);
+  const wing = vxS("path", {fill:VXC.body}, b);
+  const set = W=>wing.setAttribute("d", "M-6 2 L"+(-W)+" -4 L"+(-W)+" 1 L-6 8 L6 8 L"+W+" 1 L"+W+" -4 L6 2Z");
+  set(w||110);
+  vxS("circle", {cx:0, cy:0, r:12, fill:VXC.body}, b);
+  vxS("circle", {cx:-30, cy:10, r:6, fill:"#C3CCDF"}, b); vxS("circle", {cx:30, cy:10, r:6, fill:"#C3CCDF"}, b);
+  g.setWing = set; return g; }
+function vxText(p, x, y, txt, a){ const t = vxS("text", Object.assign({x, y, fill:VXC.txt, "font-size":15, "font-family":"Inter,system-ui,sans-serif", "paint-order":"stroke", stroke:"#0E1730", "stroke-width":3, "stroke-linejoin":"round"}, a||{}), p); t.textContent = txt; return t; }
+/* perfil del ala: cuerda de 0 a 1 */
+function vxFoil(x){ const t = .13, yt = 5*t*(.2969*Math.sqrt(x) - .126*x - .3516*x*x + .2843*x*x*x - .1015*x*x*x*x), yc = .08*x*(1-x); return [yc+yt, yc-yt]; }
+
+const VX_SCENES = [
+/* 1 ── Bernoulli y Venturi */
+{ id:"bernoulli", chip:"Bernoulli", title:"Bernoulli y el tubo Venturi",
+  see:"Arriba, el aire entra por un tubo que se estrecha: en el cuello va más rápido y la columna de presión baja. Abajo pasa lo mismo sobre el ala: por encima el aire corre más, la presión baja y el ala sube.",
+  exam:["La <b>presión baja cuando la velocidad sube</b> (y al revés).","Fórmula: <b>p + ½·ρ·v² = constante</b>.","Aplicación práctica: el <b>tubo Venturi</b>; en el estrechamiento, más velocidad y menos presión."],
+  build(st, ui){
+    const v = ui.slider("Estrechamiento del tubo", 0, 60, 1, 40, x=>x+" %");
+    const H0 = 62, CY = 150, X0 = 60, X1 = 740, bump = x=>Math.exp(-Math.pow((x-430)/110, 2));
+    const top = vxS("path", {fill:"none", stroke:VXC.det, "stroke-width":4}, st), bot = vxS("path", {fill:"none", stroke:VXC.det, "stroke-width":4}, st), fill = vxS("path", {fill:"#16244A"}, st);
+    st.insertBefore(fill, top);
+    const gauges = [180, 430].map(x=>{ const g = vxS("g", {}, st); vxS("rect", {x:x-9, y:8, width:18, height:0, fill:"none"}, g); const tube = vxS("rect", {x:x-8, width:16, rx:3, fill:"none", stroke:VXC.det, "stroke-width":2}, g); const col = vxS("rect", {x:x-6, width:12, rx:2, fill:VXC.thr}, g); const lab = vxText(g, x+14, 0, "", {"font-size":13, fill:VXC.mut}); return {x, tube, col, lab}; });
+    const pts = []; for (let i=0;i<80;i++) pts.push({x:X0+Math.random()*(X1-X0), f:Math.random()*1.8-.9, e:vxS("circle", {r:2.4, fill:VXC.acc}, st)});
+    // ala abajo
+    const FX = 250, FW = 300, FY = 365, foilD = (()=>{ let u = "", l = ""; for (let i=0;i<=40;i++){ const x = i/40, [yu, yl] = vxFoil(x); u += (i?" L":"M")+(FX+x*FW)+" "+(FY-yu*FW); l = " L"+(FX+x*FW)+" "+(FY-yl*FW)+l; } return u+l+"Z"; })();
+    vxS("path", {d:foilD, fill:VXC.body}, st);
+    const wp = []; for (let i=0;i<46;i++){ const up = i%2===0; wp.push({up, x:120+Math.random()*560, k:Math.random(), e:vxS("circle", {r:2.2, fill: up ? VXC.thr : VXC.drag}, st)}); }
+    for (let i=0;i<5;i++) vxText(st, FX+30+i*55, FY-62, "−", {fill:VXC.thr, "font-size":26, "font-weight":700});
+    for (let i=0;i<5;i++) vxText(st, FX+30+i*55, FY+48, "+", {fill:VXC.drag, "font-size":22, "font-weight":700});
+    const L = vxArrow(st, VXC.lift, "Sustentación"); L.set(FX+FW*.35, FY-30, FX+FW*.35, FY-100, FX+FW*.35+10, FY-88);
+    vxText(st, 24, 300, "Sobre el ala", {fill:VXC.mut, "font-size":14, "font-weight":700});
+    vxText(st, 24, 30, "Tubo Venturi", {fill:VXC.mut, "font-size":14, "font-weight":700});
+    const half = x=>H0*(1 - v.value/100*bump(x));
+    let lastS = -1;
+    return { tick(dt){
+      const s = v.value;
+      if (s !== lastS){ lastS = s; let a = "", b = "", f = ""; for (let x=X0; x<=X1; x+=10){ const h = half(x); a += (x===X0?"M":" L")+x+" "+(CY-h); b += (x===X0?"M":" L")+x+" "+(CY+h); } top.setAttribute("d", a); bot.setAttribute("d", b);
+        let fu = "", fl = ""; for (let x=X0; x<=X1; x+=10){ const h = half(x); fu += (x===X0?"M":" L")+x+" "+(CY-h); fl = " L"+x+" "+(CY+h)+fl; } fill.setAttribute("d", fu+fl+"Z");
+        gauges.forEach(g=>{ const h = half(g.x), vv = H0/h, p = 1 - .5*.42*(vv*vv - 1); const len = 70, base = CY-h; g.tube.setAttribute("y", base-len); g.tube.setAttribute("height", len); const c = Math.max(4, Math.min(len-4, (len-8)*p)); g.col.setAttribute("y", base-c); g.col.setAttribute("height", c); g.lab.setAttribute("y", base-len+12); g.lab.textContent = g.x===180 ? "presión normal" : (s ? "menos presión" : "igual"); });
+        const vt = H0/half(430); ui.read({"Velocidad en la entrada":"v", "Velocidad en el cuello":vxNum(vt,1)+"·v", "Presión en el cuello": s ? "más baja" : "igual"}); }
+      pts.forEach(q=>{ const h = half(q.x); q.x += dt*120*H0/h; if (q.x > X1){ q.x = X0; q.f = Math.random()*1.8-.9; } q.e.setAttribute("cx", q.x.toFixed(1)); q.e.setAttribute("cy", (CY + q.f*half(q.x)*.92).toFixed(1)); });
+      wp.forEach(q=>{ q.x += dt*(q.up ? 210 : 120); if (q.x > 690){ q.x = 110; q.k = Math.random(); } const xi = (q.x-FX)/FW, on = xi>0 && xi<1, [yu, yl] = on ? vxFoil(xi) : [0,0];
+        const off = 8 + q.k*26, y = q.up ? FY - (on ? yu*FW : 0) - off : FY - (on ? yl*FW : 0) + off; q.e.setAttribute("cx", q.x.toFixed(1)); q.e.setAttribute("cy", y.toFixed(1)); });
+    }}; }},
+/* 2 ── Atmósfera estándar */
+{ id:"isa", chip:"Atmósfera ISA", title:"Atmósfera Estándar Internacional (ISA)",
+  see:"Sube o baja el avión: la temperatura cae 2 °C cada 1.000 pies hasta la tropopausa (36.000 ft). Por encima se queda en −56 °C. La presión también baja con la altura.",
+  exam:["Nivel del mar: <b>15 °C y 1013 hPa</b>.","Baja <b>2 °C cada 1.000 ft</b> (6,5 °C por km) hasta <b>36.000 ft</b>.","Por encima, <b>−56 °C constantes</b> hasta 80.000 ft.","Es la referencia invariable: <b>todos los instrumentos se calibran para ella</b>."],
+  build(st, ui){
+    const a = ui.slider("Altitud", 0, 50000, 500, 12000, x=>vxNum(x)+" ft");
+    const Y0 = 410, Y1 = 40, yA = h=>Y0 - (Y0-Y1)*h/50000;
+    const sky = vxS("linearGradient", {id:"vxSky", x1:0, y1:1, x2:0, y2:0}, vxS("defs", {}, st));
+    vxS("stop", {offset:0, "stop-color":"#2A4C8F"}, sky); vxS("stop", {offset:.72, "stop-color":"#132451"}, sky); vxS("stop", {offset:1, "stop-color":"#0A0F24"}, sky);
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"url(#vxSky)"}, st);
+    vxS("rect", {x:0, y:Y0, width:800, height:40, fill:"#1F3A2A"}, st);
+    for (let h=0; h<=50000; h+=10000){ vxS("line", {x1:60, x2:780, y1:yA(h), y2:yA(h), stroke:VXC.grid, "stroke-width":1}, st); vxText(st, 8, yA(h)+5, (h/1000)+"k ft", {fill:VXC.mut, "font-size":12}); }
+    vxS("line", {x1:60, x2:780, y1:yA(36000), y2:yA(36000), stroke:VXC.drag, "stroke-width":2, "stroke-dasharray":"8 6"}, st);
+    vxText(st, 66, yA(36000)-8, "Tropopausa · 36.000 ft", {fill:VXC.drag, "font-size":13, "font-weight":700});
+    // gráfica de temperatura a la derecha: −60 … +20 °C
+    const TX0 = 470, TX1 = 770, xT = t=>TX0 + (TX1-TX0)*(t+60)/80;
+    vxS("line", {x1:xT(0), x2:xT(0), y1:Y1, y2:Y0, stroke:VXC.grid, "stroke-dasharray":"3 4"}, st); vxText(st, xT(0)-6, Y0+18, "0 °C", {fill:VXC.mut, "font-size":11});
+    vxText(st, xT(-60)-6, Y0+18, "−60", {fill:VXC.mut, "font-size":11}); vxText(st, xT(15)-6, Y0+18, "+15", {fill:VXC.mut, "font-size":11});
+    vxS("path", {d:"M"+xT(15)+" "+yA(0)+" L"+xT(-56)+" "+yA(36000)+" L"+xT(-56)+" "+yA(50000), fill:"none", stroke:VXC.wt, "stroke-width":3}, st);
+    vxText(st, TX0, Y1-12, "Temperatura ISA", {fill:VXC.mut, "font-size":12, "font-weight":700});
+    const dot = vxS("circle", {r:7, fill:VXC.wt, stroke:"#fff", "stroke-width":2}, st);
+    const trail = vxS("path", {fill:"none", stroke:"rgba(255,255,255,.35)", "stroke-width":3, "stroke-linecap":"round"}, st);
+    const pl = vxPlaneSide(st, .9);
+    const tT = vxText(st, 250, 0, "", {"font-size":16, "font-weight":700});
+    let shown = a.value, hist = [];
+    return { tick(dt, t){
+      shown += (a.value - shown)*Math.min(1, dt*3);
+      const h = shown, y = yA(h), T = h <= 36000 ? 15 - 71*h/36000 : -56;
+      const P = h <= 36089 ? 1013.25*Math.pow(1 - 6.8756e-6*h, 5.2559) : 226.32*Math.exp(-(h-36089)/20806);
+      pl.setAttribute("transform", "translate(230 "+(y + Math.sin(t*2)*2).toFixed(1)+")");
+      hist.push(y); if (hist.length > 40) hist.shift(); trail.setAttribute("d", hist.map((yy,i)=>(i?"L":"M")+(170-(hist.length-1-i)*4)+" "+(yy+2).toFixed(1)).join(" "));
+      dot.setAttribute("cx", xT(T)); dot.setAttribute("cy", y);
+      tT.setAttribute("y", y-34); tT.setAttribute("x", 180); tT.textContent = vxNum(Math.round(T))+" °C · "+vxNum(Math.round(P))+" hPa";
+      if (!this.k || this.k !== Math.round(h/100)){ this.k = Math.round(h/100); ui.read({"Altitud":vxNum(Math.round(h/100)*100)+" ft", "Temperatura":vxNum(Math.round(T))+" °C", "Presión":vxNum(Math.round(P))+" hPa", "Capa": h < 36000 ? "Troposfera" : "Estratosfera"}); }
+    }}; }},
+/* 3 ── Altitud de presión y altitud densidad */
+{ id:"densidad", chip:"Altitud densidad", title:"Altitud de presión y altitud densidad",
+  see:"Pon un aeródromo alto, con calor y humedad, y pulsa «Despegar»: el aire es menos denso, el motor y las alas rinden menos y el avión necesita mucha más pista.",
+  exam:["<b>Altitud de presión</b>: altura sobre el plano de 1013 hPa. Con el altímetro en 1013 la marca. Sirve para actuaciones y niveles de vuelo.","<b>Altitud densidad</b>: la altitud ISA que tendría esa densidad de aire.","La densidad baja con <b>temperatura, altitud y humedad</b>; con menos densidad, peores actuaciones.","Es el factor más importante en actuaciones. Truco: <b>hot, high and humid</b> = mal despegue."],
+  build(st, ui){
+    const el_ = ui.slider("Elevación del aeródromo", 0, 9000, 100, 2000, x=>vxNum(x)+" ft");
+    const qnh = ui.slider("QNH", 980, 1040, 1, 1013, x=>x+" hPa");
+    const tc = ui.slider("Temperatura", -10, 45, 1, 15, x=>x+" °C");
+    const rh = ui.slider("Humedad", 0, 100, 5, 30, x=>x+" %");
+    ui.button("Despegar", ()=>{ run = 0; going = true; });
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#16294F"}, st);
+    const mt = vxS("path", {fill:"#2B3F6B"}, st);
+    const sun = vxS("circle", {cx:720, cy:70, r:26, fill:VXC.drag}, st);
+    const drops = []; for (let i=0;i<14;i++) drops.push(vxS("path", {d:"M0 0 Q4 6 0 9 Q-4 6 0 0Z", fill:VXC.thr, transform:"translate("+(80+i*48)+" "+(60+(i%3)*22)+")"}, st));
+    vxS("rect", {x:0, y:350, width:800, height:100, fill:"#1F3A2A"}, st);
+    vxS("rect", {x:40, y:372, width:720, height:26, fill:"#3A4256"}, st);
+    for (let x=60; x<760; x+=40) vxS("rect", {x, y:383, width:20, height:4, fill:"#C9D0DD"}, st);
+    const endBar = vxS("line", {x1:760, x2:760, y1:362, y2:408, stroke:VXC.wt, "stroke-width":4}, st);
+    const mark = vxS("line", {y1:358, y2:412, stroke:VXC.drag, "stroke-width":3, "stroke-dasharray":"5 4"}, st);
+    const markT = vxText(st, 0, 352, "", {fill:VXC.drag, "font-size":13, "font-weight":700});
+    const pl = vxPlaneSide(st, .9);
+    const badge = ["Hot","High","Humid"].map((w,i)=>{ const g = vxS("g", {transform:"translate("+(24+i*92)+" 24)"}, st); const r = vxS("rect", {width:84, height:30, rx:15, fill:"#22325A"}, g); const t = vxText(g, 42, 20, w, {"text-anchor":"middle", "font-size":14, "font-weight":700, fill:VXC.mut}); return {r, t}; });
+    const msg = vxText(st, 400, 440, "", {"text-anchor":"middle", "font-size":15, "font-weight":700});
+    let run = 0, going = false, D = 300, last = "";
+    return { tick(dt){
+      const E = el_.value, PA = E + (1013 - qnh.value)*28, isaT = 15 - 2*PA/1000, DA = PA + 120*(tc.value - isaT) + rh.value/100*Math.max(0, tc.value)*10;
+      const sig = Math.pow(Math.max(.3, 1 - 6.8756e-6*DA), 4.2559), rel = Math.pow(sig, -1.8);
+      D = Math.min(1500, 300*rel);
+      const key = [E, qnh.value, tc.value, rh.value].join();
+      if (key !== last){ last = key; going = false; run = 0;
+        const hgt = Math.min(240, E/9000*240); mt.setAttribute("d", "M0 350 L120 "+(350-hgt*.7)+" L230 "+(350-hgt)+" L340 "+(350-hgt*.55)+" L470 "+(350-hgt*.9)+" L600 "+(350-hgt*.5)+" L800 "+(350-hgt*.8)+" L800 350Z");
+        sun.setAttribute("r", 14 + Math.max(0, tc.value)*.6); sun.setAttribute("opacity", tc.value > 0 ? .4 + tc.value/75 : .2);
+        drops.forEach((d,i)=>d.setAttribute("opacity", i < rh.value/100*drops.length ? .9 : 0));
+        const on = [tc.value - isaT > 10, E > 3000, rh.value >= 70]; badge.forEach((b,i)=>{ b.r.setAttribute("fill", on[i] ? VXC.wt : "#22325A"); b.t.setAttribute("fill", on[i] ? "#fff" : VXC.mut); });
+        const mx = 60 + Math.min(700, D*(700/1500)*1.0*2); mark.setAttribute("x1", mx); mark.setAttribute("x2", mx); markT.setAttribute("x", Math.min(mx-10, 640)); markT.textContent = "despega aquí · "+vxNum(Math.round(rel*100))+" %";
+        msg.textContent = ""; ui.read({"Altitud de presión":vxNum(Math.round(PA/10)*10)+" ft", "Altitud densidad":vxNum(Math.round(DA/50)*50)+" ft", "Densidad del aire":vxNum(sig*100)+" % de ISA", "Pista necesaria":vxNum(Math.round(rel*100))+" %"}); }
+      const need = 60 + Math.min(1400, D*(700/1500)*2);
+      if (going){ run += dt*(160 + run*.9)*Math.sqrt(sig); if (run >= need-60){ if (need > 760){ msg.setAttribute("fill", VXC.wt); msg.textContent = "¡No le da la pista! Aire demasiado poco denso."; going = false; run = 700; } else { msg.setAttribute("fill", VXC.ok); msg.textContent = "Despega a los "+vxNum(Math.round(rel*100))+" % de la distancia estándar"; } } }
+      const x = 70 + Math.min(run, 700), lift = going && run > need-60 ? (run-(need-60))*.5 : 0;
+      if (lift > 0){ run += 0; }
+      const climb = msg.getAttribute("fill")===VXC.ok ? Math.min(220, (run-(need-60))*.6) : 0;
+      if (climb > 0 && going) run += dt*200;
+      pl.setAttribute("transform", "translate("+Math.min(x, 740)+" "+(352 - climb)+") rotate("+(climb>0 ? -8 : 0)+")");
+    }}; }},
+/* 4 ── Velocidades */
+{ id:"velocidades", chip:"Velocidades", title:"IAS, CAS, EAS, TAS, GS y Mach",
+  see:"El avión se queda en el centro: las nubes viajan con el aire (eso es la TAS) y el suelo pasa a la velocidad respecto al suelo (GS). Sube de altitud y verás que, con la misma IAS, la TAS crece.",
+  exam:["Orden de corrección: <b>I → C → E → T</b>, «Ice tea».","<b>IAS</b> la del anemómetro; <b>CAS</b> corrige instrumento y posición; <b>EAS</b> además compresibilidad; <b>TAS</b> respecto al aire.","<b>GS</b> = suma vectorial de TAS y viento. <b>Mach</b> = TAS / velocidad del sonido.","La compresibilidad se nota <b>por encima de 250 kt</b>. En ISA a nivel del mar, CAS = TAS y EAS = CAS."],
+  build(st, ui){
+    const ias = ui.slider("Velocidad indicada (IAS)", 100, 340, 5, 250, x=>x+" kt");
+    const alt = ui.slider("Altitud", 0, 40000, 1000, 20000, x=>vxNum(x)+" ft");
+    const wnd = ui.slider("Viento (− en contra · + de cola)", -100, 100, 5, -40, x=>(x>0?"+":"")+x+" kt");
+    vxS("rect", {x:0, y:0, width:800, height:300, fill:"#1A3266"}, st);
+    vxS("rect", {x:0, y:230, width:800, height:70, fill:"#1F3A2A"}, st);
+    const clouds = []; for (let i=0;i<6;i++){ const g = vxS("g", {}, st); [[0,0,22],[20,-8,18],[38,2,16],[-18,4,15]].forEach(([x,y,r])=>vxS("circle", {cx:x, cy:y, r, fill:"rgba(255,255,255,.75)"}, g)); clouds.push({g, x:i*150, y:40+((i*53)%110)}); }
+    const trees = []; for (let i=0;i<14;i++){ const g = vxS("g", {}, st); vxS("rect", {x:-2, y:-14, width:4, height:14, fill:"#5B4636"}, g); vxS("circle", {cx:0, cy:-20, r:9, fill:"#2F7D4E"}, g); trees.push({g, x:i*60}); }
+    const pl = vxPlaneSide(st, 1.1);
+    const wa = vxArrow(st, VXC.drag, "");
+    const wt = vxText(st, 400, 24, "", {"text-anchor":"middle", fill:VXC.drag, "font-size":14, "font-weight":700});
+    // cadena de corrección
+    const box = (i, k)=>{ const x = 20 + i*130, g = vxS("g", {transform:"translate("+x+" 318)"}, st); vxS("rect", {width:118, height:72, rx:12, fill:"#16244A", stroke:VXC.grid}, g); vxText(g, 59, 22, k, {"text-anchor":"middle", fill:VXC.acc, "font-size":15, "font-weight":800}); const v = vxText(g, 59, 50, "", {"text-anchor":"middle", "font-size":19, "font-weight":700}); const s = vxText(g, 59, 66, "", {"text-anchor":"middle", fill:VXC.mut, "font-size":10}); return {v, s, g}; };
+    const B = [box(0,"IAS"), box(1,"CAS"), box(2,"EAS"), box(3,"TAS"), box(4,"GS"), box(5,"MACH")];
+    const subs = ["anemómetro", "+ instrumento y posición", "+ compresibilidad", "+ densidad (altitud)", "TAS + viento", "TAS / v. sonido"];
+    B.forEach((b,i)=>b.s.textContent = subs[i]);
+    for (let i=0;i<5;i++) vxText(st, 20 + i*130 + 121, 360, "›", {fill:VXC.mut, "font-size":22});
+    vxText(st, 400, 428, "Ice tea: I → C → E → T", {"text-anchor":"middle", fill:VXC.mut, "font-size":14, "font-weight":700});
+    let TAS = 250, GS = 210, last = "";
+    return { tick(dt, t){
+      const key = [ias.value, alt.value, wnd.value].join();
+      if (key !== last){ last = key; const h = alt.value, sig = Math.pow(1 - 6.8756e-6*Math.min(h,36089), 4.2559), TK = 288.15 - 1.98*Math.min(h,36089)/1000, aS = 661.5*Math.sqrt(TK/288.15);
+        const CAS = ias.value + 2, M0 = CAS/Math.sqrt(sig)/aS, EAS = CAS*(1 - M0*M0/8*(1 - sig)); TAS = EAS/Math.sqrt(sig); const M = TAS/aS; GS = TAS + wnd.value;
+        const vals = [ias.value, CAS, EAS, TAS, GS]; vals.forEach((v,i)=>B[i].v.textContent = vxNum(Math.round(v)));
+        B[5].v.textContent = vxNum(M, 2); B[2].g.querySelector("rect").setAttribute("stroke", CAS > 250 && CAS-EAS >= 1 ? VXC.drag : VXC.grid);
+        wt.textContent = wnd.value ? (wnd.value < 0 ? "Viento en contra "+(-wnd.value)+" kt" : "Viento de cola "+wnd.value+" kt") : "Sin viento";
+        wa.set(wnd.value < 0 ? 560 : 240, 48, wnd.value < 0 ? 560 - Math.abs(wnd.value)*.9 : 240 + wnd.value*.9, 48);
+        ui.read({"TAS":vxNum(Math.round(TAS))+" kt", "GS":vxNum(Math.round(GS))+" kt", "Mach":vxNum(M,2), "TAS − IAS":"+"+vxNum(Math.round(TAS - ias.value))+" kt"}); }
+      const k = .55;
+      clouds.forEach(c=>{ c.x -= dt*TAS*k; if (c.x < -60) c.x += 900; c.g.setAttribute("transform", "translate("+c.x.toFixed(1)+" "+c.y+")"); });
+      trees.forEach(c=>{ c.x -= dt*Math.max(0, GS)*k; if (c.x < -20) c.x += 840; c.g.setAttribute("transform", "translate("+c.x.toFixed(1)+" 262)"); });
+      pl.setAttribute("transform", "translate(400 "+(150 + Math.sin(t*1.6)*3).toFixed(1)+")");
+    }}; }},
+/* 5 ── Las cuatro fuerzas */
+{ id:"fuerzas", chip:"Cuatro fuerzas", title:"Las cuatro fuerzas",
+  see:"Mueve el empuje. Si supera a la resistencia, el avión acelera, gana sustentación y sube. Si se queda corto, frena, pierde sustentación y baja. Cuando las cuatro se igualan, vuelo recto y nivelado.",
+  exam:["<b>Sustentación</b> ⊥ al viento relativo, arriba. <b>Peso</b> abajo, por el centro de gravedad.","<b>Empuje</b> hacia delante, paralelo al eje longitudinal. <b>Resistencia</b> hacia atrás, paralela al viento relativo.","<b>L = CL · ½ρv² · S</b>; la presión dinámica es ½ρv²; CL depende del ángulo de ataque.","La resistencia usa la misma fórmula con CD (parásita + inducida)."],
+  build(st, ui){
+    const thr = ui.slider("Empuje", 20, 100, 1, 50, x=>x+" %");
+    const wt = ui.slider("Peso", 80, 120, 1, 100, x=>x+" %");
+    ui.button("Volver a equilibrar", ()=>{ thr.set(50); wt.set(100); v = 250; alt = 20000; vs = 0; });
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#16294F"}, st);
+    const lines = []; for (let i=0;i<9;i++) lines.push(vxS("line", {x1:0, x2:800, stroke:"rgba(255,255,255,.07)", "stroke-width":2}, st));
+    const streaks = []; for (let i=0;i<16;i++) streaks.push({x:Math.random()*800, y:30+Math.random()*390, e:vxS("line", {stroke:"rgba(255,255,255,.25)", "stroke-width":2, "stroke-linecap":"round"}, st)});
+    const g = vxS("g", {}, st), pl = vxPlaneSide(g, 2.1);
+    const AL = vxArrow(st, VXC.lift, "Sustentación"), AW = vxArrow(st, VXC.wt, "Peso"), AT = vxArrow(st, VXC.thr, "Empuje"), AD = vxArrow(st, VXC.drag, "Resistencia");
+    const stT = vxText(st, 400, 432, "", {"text-anchor":"middle", "font-size":17, "font-weight":800});
+    let v = 250, alt = 20000, vs = 0, ph = 0;
+    return { tick(dt){
+      const T = thr.value/50, W = wt.value/100, D = (v/250)*(v/250), L = D;   // a ángulo de ataque fijo, L y D crecen con v²
+      v += (T - D)*60*dt; v = Math.max(120, Math.min(380, v));
+      const vsT = (L - W)*3000; vs += (vsT - vs)*Math.min(1, dt*1.5); alt = Math.max(0, alt + vs*dt/60);
+      const pitch = Math.max(-12, Math.min(12, -vs/250));
+      g.setAttribute("transform", "translate(400 215) rotate("+pitch.toFixed(2)+")");
+      const cx = 400, cy = 215, k = 80;
+      AL.set(cx, cy-20, cx, cy-20-k*L, cx+10, cy-20-k*L+14); AW.set(cx, cy+20, cx, cy+20+k*W, cx+10, cy+20+k*W-4);
+      AT.set(cx+125, cy+4, cx+125+k*T*.9, cy+4, null, cy-8); AD.set(cx-125, cy+4, cx-125-k*D*.9, cy+4, cx-125-k*D*.9-20, cy-8);
+      ph += dt;
+      lines.forEach((l,i)=>{ const y = ((i*55 + alt*.05) % 495) - 20; l.setAttribute("y1", y); l.setAttribute("y2", y); });
+      streaks.forEach(s=>{ s.x -= dt*v*1.6; if (s.x < -40){ s.x = 840; s.y = 30+Math.random()*390; } s.e.setAttribute("x1", s.x); s.e.setAttribute("x2", s.x+26); s.e.setAttribute("y1", s.y); s.e.setAttribute("y2", s.y); });
+      const st_ = Math.abs(T - D) < .04 && Math.abs(L - W) < .04 ? ["Equilibrio: vuelo recto y nivelado", VXC.ok] : T > D + .04 || vs > 150 ? ["Empuje > resistencia: acelera, gana sustentación y sube", VXC.lift] : ["Resistencia > empuje: frena, pierde sustentación y baja", VXC.drag];
+      if (L > W + .04 && Math.abs(T-D) < .04) st_[0] = "Sustentación > peso: sube"; if (L < W - .04 && Math.abs(T-D) < .04) st_[0] = "Peso > sustentación: baja";
+      stT.textContent = st_[0]; stT.setAttribute("fill", st_[1]);
+      if (Math.round(ph*4) !== this.r){ this.r = Math.round(ph*4); ui.read({"Velocidad":vxNum(Math.round(v))+" kt", "Altitud":vxNum(Math.round(alt/100)*100)+" ft", "Vario":(vs>=0?"+":"")+vxNum(Math.round(vs/50)*50)+" ft/min"}); }
+    }}; }},
+/* 6 ── Vórtices y efecto suelo */
+{ id:"vortices", chip:"Vórtices", title:"Vórtices de punta de ala y efecto suelo",
+  see:"Ves el avión desde atrás. En las puntas, el aire de abajo (más presión) se derrama hacia arriba y gira: son los vórtices. Hazlo pesado, limpio y lento y verás que se hacen enormes; mete un avión pequeño detrás y lo hacen balancearse.",
+  exam:["Intensidad: <b>∝ peso</b> e <b>inversamente ∝ envergadura y velocidad</b>.","Máximos con avión <b>pesado, limpio y lento</b>.","Peligro principal: <b>balanceo inducido</b>, sobre todo si la envergadura del que entra es parecida al diámetro del torbellino.","Empiezan en la <b>rotación</b> (la rueda de morro deja el suelo) y acaban cuando la rueda de morro <b>toca la pista</b>.","<b>Efecto suelo</b>: el vórtice choca con el suelo; <b>menos resistencia y más sustentación</b>. Mayor cuanto más cerca y más envergadura."],
+  build(st, ui){
+    const w = ui.slider("Peso", 30, 100, 1, 85, x=>x+" %"), sp = ui.slider("Velocidad", 120, 300, 5, 150, x=>x+" kt"), b = ui.slider("Envergadura", 70, 100, 1, 90, x=>x+" %");
+    const flaps = ui.toggle("Flaps fuera (no limpio)", false), gnd = ui.toggle("Cerca del suelo", false), foll = ui.toggle("Avión pequeño detrás", true);
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const ground = vxS("rect", {x:0, y:370, width:800, height:80, fill:"#1F3A2A"}, st);
+    const vg = vxS("g", {}, st), parts = [];
+    for (let s of [-1, 1]) for (let i=0;i<70;i++) parts.push({s, a:Math.random()*Math.PI*2, r:Math.random(), e:vxS("circle", {r:2.2, fill:"#BFD3FF"}, vg)});
+    const pg = vxS("g", {}, st), pl = vxPlaneFront(pg, 120, 1.6);
+    const small = vxS("g", {}, st), sp_ = vxPlaneFront(small, 60, .7);
+    const meter = vxS("rect", {x:24, y:28, height:16, rx:8, fill:VXC.wt}, st); vxS("rect", {x:24, y:28, width:200, height:16, rx:8, fill:"none", stroke:VXC.mut}, st);
+    vxText(st, 24, 20, "Intensidad del vórtice", {fill:VXC.mut, "font-size":12, "font-weight":700});
+    const ge = vxText(st, 400, 430, "", {"text-anchor":"middle", fill:VXC.lift, "font-size":15, "font-weight":700});
+    let gy = 190, last = "";
+    return { tick(dt, t){
+      const I = (w.value/100)/((b.value/100)*(sp.value/150))*(flaps.on ? .7 : 1), In = Math.min(1.25, I/1.1);
+      const gt = gnd.on ? 300 : 190; gy += (gt - gy)*Math.min(1, dt*2);
+      const half = 120*1.6*b.value/100, tipY = gy - 6;
+      pl.setWing(120*b.value/100); pg.setAttribute("transform", "translate(400 "+gy.toFixed(1)+")");
+      ground.setAttribute("opacity", gnd.on ? 1 : .6);
+      meter.setAttribute("width", Math.max(6, 200*Math.min(1, In)));
+      const R = 26 + 52*In, squash = gnd.on ? Math.max(.35, Math.min(1, (370 - tipY)/(R*1.3))) : 1, Rr = gnd.on ? R*.75 : R;
+      parts.forEach(p=>{ p.a += dt*p.s*(-1)*(1.5 + 4*In)*(1.2 - p.r*.6); const rr = 6 + p.r*Rr, cx = 400 + p.s*(half + 6 + (gnd.on ? 10 : 0)), cy = tipY + 4 + (gnd.on ? 0 : 0);
+        p.e.setAttribute("cx", (cx + Math.cos(p.a)*rr).toFixed(1)); p.e.setAttribute("cy", Math.min(366, cy + Math.sin(p.a)*rr*squash).toFixed(1)); p.e.setAttribute("opacity", (.25 + .7*In*(1-p.r*.5)).toFixed(2)); });
+      small.style.display = foll.on ? "" : "none";
+      if (foll.on){ const roll = Math.sin(t*1.7)*In*38; small.setAttribute("transform", "translate("+(400 - half - 6 - 0)+" "+(tipY + 4 + Math.cos(t*1.7)*R*.2).toFixed(1)+") rotate("+roll.toFixed(1)+")"); }
+      ge.textContent = gnd.on ? "Efecto suelo: el vórtice choca con el suelo → menos resistencia, más sustentación" : "";
+      const key = [w.value, sp.value, b.value, flaps.on].join(); if (key !== last){ last = key; ui.read({"Intensidad":vxNum(Math.round(In*100))+" %", "Configuración":flaps.on ? "flaps fuera" : "limpio", "Peligro detrás": In > .8 ? "alto" : In > .5 ? "medio" : "bajo"}); }
+    }}; }},
+/* 7 ── Factor de carga en viraje */
+{ id:"carga", chip:"Factor de carga", title:"Factor de carga en un viraje",
+  see:"Inclina el avión. La sustentación sigue perpendicular a las alas, así que solo su parte vertical (la línea discontinua) aguanta el peso. Para no perder altura hay que sustentar más: el factor de carga sube.",
+  exam:["Factor de carga <b>n = sustentación / peso</b>, en G. En vuelo horizontal, <b>1</b>.","En viraje solo la <b>componente vertical</b> compensa el peso: hay que aumentar la sustentación total y <b>n crece</b>.","Valores de referencia en viraje nivelado: <b>30° ≈ 1,15 G · 45° ≈ 1,41 G · 60° = 2 G</b>."],
+  build(st, ui){
+    const bank = ui.slider("Alabeo", 0, 75, 1, 45, x=>x+"°");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#16294F"}, st);
+    const hz = vxS("line", {x1:0, x2:800, y1:300, y2:300, stroke:"rgba(255,255,255,.18)", "stroke-width":2}, st);
+    const pg = vxS("g", {}, st); vxPlaneFront(pg, 120, 1.5);
+    const AL = vxArrow(st, VXC.lift, "Sustentación"), AV = vxArrow(st, VXC.lift, ""), AH = vxArrow(st, VXC.acc, "hacia el centro del giro"), AW = vxArrow(st, VXC.wt, "Peso");
+    [AV, AH].forEach(a=>a.g.querySelector("line").setAttribute("stroke-dasharray", "6 6"));
+    const nT = vxText(st, 640, 90, "", {"text-anchor":"middle", "font-size":44, "font-weight":800, fill:VXC.txt}), nS = vxText(st, 640, 116, "factor de carga", {"text-anchor":"middle", fill:VXC.mut, "font-size":13});
+    const arc = vxS("path", {fill:"none", stroke:VXC.drag, "stroke-width":3}, st), aT = vxText(st, 0, 0, "", {fill:VXC.drag, "font-size":14, "font-weight":700});
+    let sh = 45;
+    return { tick(dt){
+      sh += (bank.value - sh)*Math.min(1, dt*4);
+      const ph = sh*Math.PI/180, n = 1/Math.cos(ph), cx = 360, cy = 230, k = 95;
+      pg.setAttribute("transform", "translate("+cx+" "+cy+") rotate("+(-sh).toFixed(2)+")");
+      const lx = cx - Math.sin(ph)*k*n, ly = cy - Math.cos(ph)*k*n;
+      AL.set(cx, cy, lx, ly, lx - 112, ly + 5); AV.set(cx, cy, cx, cy - k); AH.set(cx, cy - k, lx, cy - k, lx + 6, cy - k - 12); AW.set(cx, cy, cx, cy + k, cx + 10, cy + k - 2);
+      const r = 60; arc.setAttribute("d", "M"+cx+" "+(cy-r)+" A"+r+" "+r+" 0 0 0 "+(cx - Math.sin(ph)*r).toFixed(1)+" "+(cy - Math.cos(ph)*r).toFixed(1)); aT.setAttribute("x", cx + 8); aT.setAttribute("y", cy - r - 8); aT.textContent = Math.round(sh)+"°";
+      nT.textContent = vxNum(n, 2)+" G"; nT.setAttribute("fill", n >= 2 ? VXC.wt : n >= 1.4 ? VXC.drag : VXC.txt);
+      if (this.b !== bank.value){ this.b = bank.value; const nn = 1/Math.cos(bank.value*Math.PI/180); ui.read({"Factor de carga":vxNum(nn,2)+" G", "La sustentación tiene que ser":vxNum(Math.round(nn*100))+" % del peso", "Vel. de pérdida sube":"× "+vxNum(Math.sqrt(nn),2)}); }
+    }}; }},
+/* 8 ── Entrada en pérdida */
+{ id:"perdida", chip:"Pérdida", title:"Ángulo de ataque y entrada en pérdida",
+  see:"Sube el ángulo de ataque: el CL crece hasta su máximo (≈ 16° en este ejemplo). Justo antes vibra todo (bataneo y stick shaker). Pasado el ángulo crítico, el aire se despega del extradós y la sustentación se desploma.",
+  exam:["Pérdida: <b>caída brusca de la sustentación</b> cuando el aire se separa del extradós por superar el <b>ángulo de ataque crítico</b>.","El CL crece con el ángulo de ataque hasta el máximo; después, pérdida.","Lento (aproximación) → más ángulo; en crucero basta <b>CL ≈ 0,4</b>.","La velocidad de pérdida <b>sube con la altitud</b> (menos densidad).","Avisos: <b>bataneo (buffet)</b> y <b>stick shaker</b>; el aviso, al menos <b>7 % por encima</b> de la velocidad de pérdida."],
+  build(st, ui){
+    const aoa = ui.slider("Ángulo de ataque", 0, 22, .5, 5, x=>vxNum(x,1)+"°");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const CX = 70, CY = 240, C = 330;   // perfil fijo; el viento llega inclinado α
+    const foil = (()=>{ let u = "", l = ""; for (let i=0;i<=50;i++){ const x = i/50, [yu, yl] = vxFoil(x); u += (i?" L":"M")+(CX+x*C)+" "+(CY-yu*C); l = " L"+(CX+x*C)+" "+(CY-yl*C)+l; } return u+l+"Z"; })();
+    const fg = vxS("g", {}, st);
+    const lines = []; for (let i=0;i<9;i++) lines.push(vxS("path", {fill:"none", stroke:"rgba(190,210,255,.75)", "stroke-width":2, "stroke-dasharray":"10 12"}, fg));
+    const eddies = []; for (let i=0;i<5;i++) eddies.push(vxS("path", {fill:"none", stroke:VXC.wt, "stroke-width":2.4}, fg));
+    vxS("path", {d:foil, fill:VXC.body}, fg);
+    const wind = vxArrow(st, VXC.drag, "viento relativo");
+    // gráfica CL–α
+    const GX = 500, GY = 300, GW = 270, GH = 200, xa = a=>GX + GW*a/22, yc = c=>GY - GH*c/1.7;
+    vxS("line", {x1:GX, x2:GX+GW, y1:GY, y2:GY, stroke:VXC.mut}, st); vxS("line", {x1:GX, x2:GX, y1:GY, y2:GY-GH, stroke:VXC.mut}, st);
+    vxText(st, GX+GW-4, GY+18, "α", {fill:VXC.mut, "text-anchor":"end"}); vxText(st, GX-6, GY-GH+4, "CL", {fill:VXC.mut, "text-anchor":"end"});
+    const CL = a=>a <= 16 ? .1 + .0875*a : Math.max(.6, 1.5 - (a-16)*.16);
+    let d = ""; for (let a=0;a<=22;a+=.25) d += (a?" L":"M")+xa(a).toFixed(1)+" "+yc(CL(a)).toFixed(1); vxS("path", {d, fill:"none", stroke:VXC.lift, "stroke-width":3}, st);
+    vxS("line", {x1:xa(16), x2:xa(16), y1:GY, y2:GY-GH, stroke:VXC.wt, "stroke-dasharray":"4 5"}, st); vxText(st, xa(16)+4, GY-GH+14, "crítico", {fill:VXC.wt, "font-size":12});
+    vxS("line", {x1:GX, x2:GX+GW, y1:yc(.4), y2:yc(.4), stroke:VXC.grid, "stroke-dasharray":"4 5"}, st); vxText(st, GX+GW, yc(.4)-5, "crucero CL 0,4", {fill:VXC.mut, "font-size":11, "text-anchor":"end"});
+    const dot = vxS("circle", {r:7, fill:VXC.txt, stroke:VXC.lift, "stroke-width":3}, st);
+    const warn = vxText(st, 400, 40, "", {"text-anchor":"middle", "font-size":20, "font-weight":800});
+    const AL = vxArrow(st, VXC.lift, "Sustentación");
+    let off = 0;
+    return { tick(dt, t){
+      const a = aoa.value, ar = a*Math.PI/180, sep = a > 16, cl = CL(a);
+      const sx = sep ? Math.max(.08, .55 - (a-16)*.08) : 1;   // punto donde se despega el aire
+      lines.forEach((p,i)=>{ const up = i < 5, dd = up ? .035 + i*.07 : .04 + (i-5)*.07; let s = "";
+        for (let x=-.2; x<=1.25; x+=.025){ let y;
+          if (x < 0) y = (up ? vxFoil(0)[0] + dd : vxFoil(0)[1] - dd) + x*Math.tan(ar);
+          else if (x <= 1){ if (up && sep && x > sx) y = vxFoil(sx)[0] + dd + (x - sx)*Math.tan(ar)*.9 + (x-sx)*.08; else y = up ? vxFoil(x)[0] + dd*(1 + x*.2) : vxFoil(x)[1] - dd; }
+          else y = (up ? (sep ? vxFoil(sx)[0] + dd + (1 - sx)*(Math.tan(ar)*.9+.08) : vxFoil(1)[0] + dd*1.2) : vxFoil(1)[1] - dd) - (x-1)*Math.tan(ar)*.3;
+          s += (s?" L":"M")+(CX + x*C).toFixed(1)+" "+(CY - y*C).toFixed(1); }
+        p.setAttribute("d", s); p.setAttribute("stroke-dashoffset", (-(t*(up ? 140 : 90)) % 22).toFixed(1)); });
+      eddies.forEach((e,i)=>{ if (!sep){ e.setAttribute("d", ""); return; } const x = sx + (i+.6)*(1 - sx + .3)/5, y = vxFoil(Math.min(1, x))[0] + .05 + Math.sin(t*3+i)*.01, r = 12 + i*3, ang = t*5 + i;
+        const px = CX + x*C, py = CY - y*C; e.setAttribute("d", "M"+(px + Math.cos(ang)*r).toFixed(1)+" "+(py + Math.sin(ang)*r).toFixed(1)+" A"+r+" "+r+" 0 1 1 "+(px + Math.cos(ang+4.2)*r).toFixed(1)+" "+(py + Math.sin(ang+4.2)*r).toFixed(1)); });
+      const shake = a >= 14 && a <= 17.5 ? Math.sin(t*60)*2.2 : 0;
+      fg.setAttribute("transform", "translate(0 "+shake.toFixed(1)+")");
+      wind.set(CX - 60 - Math.cos(ar)*90, CY + 40 + Math.sin(ar)*90, CX - 60, CY + 40, CX - 200, CY + 80 + Math.sin(ar)*90);
+      AL.set(CX + C*.3, CY - 40, CX + C*.3, CY - 40 - 90*cl, CX + C*.3 + 10, CY - 50 - 90*cl);
+      dot.setAttribute("cx", xa(a)); dot.setAttribute("cy", yc(cl));
+      warn.textContent = sep ? "PÉRDIDA: el aire se separa del extradós" : a >= 14 ? "Bataneo + stick shaker: ¡aviso de pérdida!" : "";
+      warn.setAttribute("fill", sep ? VXC.wt : VXC.drag);
+      if (this.a !== a){ this.a = a; const V = 250*Math.sqrt(.4/cl); ui.read({"CL":vxNum(cl,2), "Velocidad para sostenerse":"≈ "+vxNum(Math.round(V/5)*5)+" kt", "Estado": sep ? "en pérdida" : a >= 14 ? "aviso" : "normal"}); }
+    }}; }},
+/* 9 ── Coffin corner */
+{ id:"coffin", chip:"Coffin corner", title:"Coffin corner, la esquina del ataúd",
+  see:"La curva roja de la izquierda es la velocidad de pérdida (sube con la altitud y con el peso). La de la derecha es el límite de alta velocidad (Mach crítico, onda de choque). Sube el avión: el margen verde entre ambas se estrecha hasta cerrarse.",
+  exam:["<b>Mach crítico</b>: el Mach del avión al que algún punto del extradós llega a la velocidad del sonido (desde <b>M 0,82</b> en algunos reactores).","Aparece una <b>onda de choque</b>: más resistencia y posible pérdida de alta velocidad.","Con <b>gran altitud y mucho peso</b> se juntan la pérdida de baja y la de alta: eso es el coffin corner.","Solución: <b>descender</b> para ampliar el margen."],
+  build(st, ui){
+    const alt = ui.slider("Altitud", 20000, 52000, 500, 38000, x=>vxNum(x)+" ft"), wt = ui.slider("Peso", 70, 120, 1, 100, x=>x+" %");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const X0 = 80, X1 = 770, Y0 = 400, Y1 = 40, xv = v=>X0 + (X1-X0)*(v-150)/400, ya = h=>Y0 - (Y0-Y1)*(h-20000)/32000;
+    for (let v=150; v<=550; v+=50){ vxS("line", {x1:xv(v), x2:xv(v), y1:Y0, y2:Y1, stroke:VXC.grid}, st); vxText(st, xv(v), Y0+18, String(v), {fill:VXC.mut, "font-size":11, "text-anchor":"middle"}); }
+    for (let h=20000; h<=52000; h+=8000){ vxS("line", {x1:X0, x2:X1, y1:ya(h), y2:ya(h), stroke:VXC.grid}, st); vxText(st, X0-6, ya(h)+4, (h/1000)+"k", {fill:VXC.mut, "font-size":11, "text-anchor":"end"}); }
+    vxText(st, X1, Y0+36, "velocidad verdadera (kt)", {fill:VXC.mut, "font-size":12, "text-anchor":"end"});
+    const band = vxS("path", {fill:"rgba(74,222,128,.22)"}, st), lo = vxS("path", {fill:"none", stroke:VXC.wt, "stroke-width":3}, st), hi = vxS("path", {fill:"none", stroke:VXC.drag, "stroke-width":3}, st);
+    vxText(st, X0+10, Y1+16, "pérdida de baja velocidad", {fill:VXC.wt, "font-size":13, "font-weight":700}); vxText(st, X1-10, Y1+16, "límite de alta (Mach crítico)", {fill:VXC.drag, "font-size":13, "font-weight":700, "text-anchor":"end"});
+    const marg = vxArrow(st, VXC.ok, ""), marg2 = vxArrow(st, VXC.ok, "");
+    const pl = vxPlaneSide(st, .55), cc = vxS("circle", {r:9, fill:"none", stroke:VXC.wt, "stroke-width":3}, st), ccT = vxText(st, 0, 0, "coffin corner", {fill:VXC.wt, "font-size":13, "font-weight":800});
+    const sig = h=>h <= 36089 ? Math.pow(1 - 6.8756e-6*h, 4.2559) : .2971*Math.exp(-(h-36089)/20806);
+    const aS = h=>661.5*Math.sqrt((288.15 - 1.98*Math.min(h, 36089)/1000)/288.15);
+    const vLo = (h, W)=>200*Math.sqrt(W)/Math.sqrt(sig(h)), vHi = h=>Math.min(340/Math.sqrt(sig(h)), .82*aS(h));
+    let last = "", shown = alt.value;
+    return { tick(dt){
+      shown += (alt.value - shown)*Math.min(1, dt*3);
+      const W = wt.value/100, key = wt.value;
+      if (key !== last){ last = key; let a = "", b = "", top = 52000; for (let h=20000; h<=52000; h+=250){ if (vLo(h,W) >= vHi(h)){ top = h; break; } }
+        for (let h=20000; h<=52000; h+=250){ a += (a?" L":"M")+xv(Math.min(550, vLo(h,W))).toFixed(1)+" "+ya(h).toFixed(1); b += (b?" L":"M")+xv(Math.min(550, vHi(h))).toFixed(1)+" "+ya(h).toFixed(1); }
+        lo.setAttribute("d", a); hi.setAttribute("d", b);
+        let f = "", r = ""; for (let h=20000; h<=top; h+=250){ f += (f?" L":"M")+xv(vLo(h,W)).toFixed(1)+" "+ya(h).toFixed(1); r = " L"+xv(vHi(h)).toFixed(1)+" "+ya(h).toFixed(1)+r; } band.setAttribute("d", f+r+"Z");
+        const cx = xv(vHi(top)), cy = ya(top); cc.setAttribute("cx", cx); cc.setAttribute("cy", cy); ccT.setAttribute("x", cx - 14); ccT.setAttribute("text-anchor", "end"); ccT.setAttribute("y", cy - 12); cc.style.display = ccT.style.display = top < 52000 ? "" : "none"; this.top = top; }
+      const h = shown, l = vLo(h, W), u = vHi(h), m = u - l, y = ya(h), mid = (l + u)/2;
+      pl.setAttribute("transform", "translate("+xv(Math.max(l, Math.min(u, mid))).toFixed(1)+" "+y.toFixed(1)+")");
+      marg.set(xv(mid) - 30, y + 20, Math.min(xv(mid)-30, xv(l)+4), y + 20); marg2.set(xv(mid) + 30, y + 20, Math.max(xv(mid)+30, xv(u)-4), y + 20);
+      if (Math.round(alt.value + wt.value*1000) !== this.k){ this.k = Math.round(alt.value + wt.value*1000);
+        const M = u/aS(alt.value), mm = vHi(alt.value) - vLo(alt.value, W);
+        ui.read({"Margen":mm > 0 ? vxNum(Math.round(mm))+" kt" : "¡ninguno!", "Pérdida a":vxNum(Math.round(vLo(alt.value, W)))+" kt TAS", "Coffin corner a":this.top < 52000 ? "≈ "+vxNum(Math.round(this.top/500)*500)+" ft" : "más de 52.000 ft", "Qué hacer": mm < 40 ? "descender" : "vas bien"}); }
+    }}; }}
+];
+
+/* ---- marco: abrir, cambiar de escena, deslizadores ---- */
+const VX = {i:0, raf:0, run:null, t:0, last:0};
+function vxEnsure(){
+  if ($("#vx")) return $("#vx");
+  const box = el("div",{id:"vx",hidden:true,role:"dialog","aria-label":"Explicaciones visuales"},[
+    el("div",{class:"vx-top"},[el("button",{class:"vx-back",type:"button","aria-label":"Cerrar",text:"‹",onclick:vxClose}), el("div",{class:"vx-ttl"},[el("small",{id:"vxSub",text:""}), el("b",{id:"vxTitle"})]), el("span",{class:"vx-n",id:"vxN"})]),
+    el("div",{class:"vx-chips",id:"vxChips",role:"tablist"}),
+    el("div",{class:"vx-body",id:"vxBody"})
+  ]);
+  document.body.append(box);
+  let part = 0; VX_SCENES.forEach((s,i)=>{ if (s.part !== part){ part = s.part; $("#vxChips").append(el("span",{class:"vx-pt",text:"Parte "+part})); } $("#vxChips").append(el("button",{type:"button",role:"tab",text:s.chip,onclick:()=>vxGo(i)})); });
+  addEventListener("keydown", e=>{ if (!$("#vx") || $("#vx").hidden) return; if (e.key==="Escape"){ e.preventDefault(); vxClose(); } else if (e.key==="ArrowRight" && !/INPUT/.test(e.target.tagName)) vxGo(VX.i+1); else if (e.key==="ArrowLeft" && !/INPUT/.test(e.target.tagName)) vxGo(VX.i-1); });
+  document.addEventListener("visibilitychange", ()=>{ if (document.hidden) vxStop(); else if (!$("#vx").hidden) vxLoop(); });
+  return box;
+}
+function vxOpen(i){ vxEnsure().hidden = false; document.body.classList.add("board-open"); vxGo(i||0); setTimeout(updateBack, 0); }
+function vxClose(){ vxStop(); VX.run = null; $("#vx").hidden = true; $("#vxBody").textContent = ""; document.body.classList.remove("board-open"); setTimeout(updateBack, 0); }
+function vxStop(){ if (VX.raf) cancelAnimationFrame(VX.raf); VX.raf = 0; }
+function vxLoop(){ vxStop(); VX.last = 0; const f = ts=>{ const dt = VX.last ? Math.min(.05, (ts - VX.last)/1000) : 0; VX.last = ts; VX.t += dt; if (VX.run) VX.run.tick.call(VX.run, dt, VX.t); VX.raf = requestAnimationFrame(f); }; VX.raf = requestAnimationFrame(f); }
+function vxGo(i){
+  i = Math.max(0, Math.min(VX_SCENES.length-1, i)); VX.i = i; const s = VX_SCENES[i], body = $("#vxBody");
+  $("#vxTitle").textContent = s.title; $("#vxN").textContent = (i+1)+" / "+VX_SCENES.length;
+  $("#vxSub").textContent = "Tema 9 · Parte "+s.part+" · "+(s.part===1 ? "principios, velocidades y fuerzas" : "el ala, mandos, despegue y aterrizaje");
+  [...$("#vxChips").querySelectorAll("button")].forEach((b,k)=>{ b.classList.toggle("on", k===i); b.setAttribute("aria-selected", k===i ? "true" : "false"); if (k===i) b.scrollIntoView({block:"nearest", inline:"nearest"}); });
+  body.textContent = ""; body.scrollTop = 0;
+  const svg = vxS("svg", {viewBox:"0 0 800 450", role:"img", "aria-label":s.title, "font-family":"Inter,system-ui,sans-serif"});
+  const ctl = el("div",{class:"vx-ctl"}), read = el("div",{class:"vx-read"}), tg = el("div",{class:"vx-tg"});
+  const ui = {
+    slider(label, min, max, step, val, fmt){ const out = el("output"), inp = el("input",{type:"range",min,max,step,value:val,"aria-label":label}); const o = {get value(){ return +inp.value; }, set(v){ inp.value = v; out.textContent = fmt(+inp.value); }};
+      inp.addEventListener("input", ()=>{ out.textContent = fmt(+inp.value); }); out.textContent = fmt(val); ctl.append(el("div",{class:"vx-sl"},[el("label",{},[label, out]), inp])); return o; },
+    toggle(label, on){ const o = {on}; const b = el("button",{type:"button","aria-pressed":on?"true":"false",text:label,onclick:()=>{ o.on = !o.on; b.setAttribute("aria-pressed", o.on?"true":"false"); }}); tg.append(b); return o; },
+    button(label, fn){ tg.append(el("button",{type:"button",text:label,onclick:fn})); },
+    read(obj){ read.textContent = ""; for (const k in obj) read.append(el("div",{},[el("small",{text:k}), el("b",{text:obj[k]})])); }
+  };
+  const li = html=>{ const l = el("li"); l.innerHTML = html; return l; };   // textos propios de la escena (no vienen del usuario)
+  const side = el("div",{class:"vx-side"},[
+    el("div",{class:"vx-card"},[el("h4",{text:"Toca y prueba"}), ctl, tg]),
+    el("div",{class:"vx-card"},[el("h4",{text:"Lo que ves"}), el("p",{text:s.see}), el("div",{style:"height:10px"}), read]),
+    el("div",{class:"vx-card"},[el("h4",{text:"Para el examen"}), el("ul",{}, s.exam.map(li))])
+  ]);
+  body.append(el("div",{class:"vx-grid"},[el("div",{class:"vx-stage"},[svg]), side]),
+    el("div",{class:"vx-nav"},[el("button",{class:"btn",type:"button",text:"‹ Anterior",disabled:i===0,onclick:()=>vxGo(i-1)}), el("button",{class:"btn primary",type:"button",text: i===VX_SCENES.length-1 ? "Terminar" : "Siguiente ›",onclick:()=> i===VX_SCENES.length-1 ? vxClose() : vxGo(i+1)})]));
+  VX.run = s.build(svg, ui); if (!ctl.children.length) ctl.remove(); if (!tg.children.length) tg.remove(); VX.t = 0; VX.run.tick.call(VX.run, 0, 0); vxLoop();
+}
+
+/* ===== Parte 2: el ala, ejes, mandos, despegue y aterrizaje ===== */
+/* avión visto desde arriba (morro hacia arriba); devuelve piezas para resaltarlas */
+function vxPlaneTop(p, s){ const g = vxS("g", {}, p), k = s||1, b = vxS("g", {transform:"scale("+k+")"}, g), P = {};
+  P.wingL = vxS("path", {d:"M-9 -6 L-92 26 L-92 34 L-9 16Z", fill:VXC.body}, b); P.wingR = vxS("path", {d:"M9 -6 L92 26 L92 34 L9 16Z", fill:VXC.body}, b);
+  P.ailL = vxS("path", {d:"M-88 32 L-64 23 L-64 28 L-88 37Z", fill:"#5B6B8F"}, b); P.ailR = vxS("path", {d:"M88 32 L64 23 L64 28 L88 37Z", fill:"#5B6B8F"}, b);
+  P.flapL = vxS("path", {d:"M-60 22 L-14 13 L-14 18 L-60 27Z", fill:"#5B6B8F"}, b); P.flapR = vxS("path", {d:"M60 22 L14 13 L14 18 L60 27Z", fill:"#5B6B8F"}, b);
+  P.slatL = vxS("path", {d:"M-14 -4 L-86 23 L-87 26 L-14 -1Z", fill:"#5B6B8F"}, b); P.slatR = vxS("path", {d:"M14 -4 L86 23 L87 26 L14 -1Z", fill:"#5B6B8F"}, b);
+  P.spL = vxS("path", {d:"M-52 12 L-22 5 L-22 9 L-52 16Z", fill:"#5B6B8F"}, b); P.spR = vxS("path", {d:"M52 12 L22 5 L22 9 L52 16Z", fill:"#5B6B8F"}, b);
+  P.stab = vxS("path", {d:"M-5 58 L-34 72 L-34 77 L-5 70 M5 58 L34 72 L34 77 L5 70Z", fill:VXC.body}, b);
+  P.elev = vxS("path", {d:"M-32 75 L-6 69 L-6 73 L-32 79Z M32 75 L6 69 L6 73 L32 79Z", fill:"#5B6B8F"}, b);
+  vxS("path", {d:"M0 -78 Q9 -70 9 -50 L9 62 Q5 82 0 84 Q-5 82 -9 62 L-9 -50 Q-9 -70 0 -78Z", fill:"#F4F7FC"}, b);
+  P.rud = vxS("path", {d:"M-2 70 L2 70 L2 86 L-2 86Z", fill:"#5B6B8F"}, b);
+  vxS("rect", {x:-38, y:6, width:9, height:18, rx:4, fill:"#C3CCDF"}, b); vxS("rect", {x:29, y:6, width:9, height:18, rx:4, fill:"#C3CCDF"}, b);
+  g.P = P; return g; }
+function vxLabel(p, x, y, tx, ty, txt, col, anchor){ vxS("line", {x1:x, y1:y, x2:tx, y2:ty, stroke:col||VXC.mut, "stroke-width":1.5}, p); vxS("circle", {cx:x, cy:y, r:3.5, fill:col||VXC.acc}, p); return vxText(p, tx + (anchor==="end" ? -6 : 6), ty + 5, txt, {fill:col||VXC.txt, "font-size":14, "font-weight":700, "text-anchor":anchor||"start"}); }
+
+VX_SCENES.push(
+/* P2·1 ── el perfil alar */
+{ part:2, id:"perfil", chip:"Perfil alar", title:"El perfil alar y sus partes",
+  see:"Es el corte del ala de delante a atrás. Cambia entre perfil asimétrico y simétrico y pon el ángulo de ataque a 0°: el asimétrico ya sustenta; el simétrico, no.",
+  exam:["<b>Extradós</b> arriba, <b>intradós</b> abajo; <b>borde de ataque</b> delante, <b>borde de salida</b> detrás.","<b>Cuerda</b>: une borde de ataque y de salida. <b>Línea de curvatura media</b>: equidistante entre extradós e intradós.","Simétrico: cuerda y línea media coinciden; a 0° <b>no sustenta</b>. Asimétrico: línea media por encima; a 0° <b>sí sustenta</b>.","<b>Ángulo de ataque</b>: entre la cuerda y el viento relativo."],
+  build(st, ui){
+    const sym = ui.toggle("Perfil simétrico", false), aoa = ui.slider("Ángulo de ataque", -4, 12, .5, 0, x=>vxNum(x,1)+"°");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const CX = 150, CY = 235, C = 500, g = vxS("g", {}, st);
+    const body = vxS("path", {fill:VXC.body}, g), chord = vxS("line", {x1:CX, x2:CX+C, y1:CY, y2:CY, stroke:VXC.drag, "stroke-width":2.5, "stroke-dasharray":"8 6"}, g), mean = vxS("path", {fill:"none", stroke:VXC.lift, "stroke-width":2.5}, g);
+    const labs = vxS("g", {}, g);
+    const wind = vxArrow(st, VXC.acc, "viento relativo"), lift = vxArrow(st, VXC.lift, "");
+    const arc = vxS("path", {fill:"none", stroke:VXC.acc, "stroke-width":2}, st), aT = vxText(st, 0, 0, "", {fill:VXC.acc, "font-size":13, "font-weight":700});
+    const lT = vxText(st, 400, 432, "", {"text-anchor":"middle", "font-size":16, "font-weight":800});
+    let last = "";
+    return { tick(){
+      const key = sym.on+"|"+aoa.value; if (key === last) return; last = key;
+      const cam = sym.on ? 0 : .07, f = x=>{ const t = .13, yt = 5*t*(.2969*Math.sqrt(x) - .126*x - .3516*x*x + .2843*x*x*x - .1015*x*x*x*x), yc = cam*4*x*(1-x); return [yc+yt, yc-yt, yc]; };
+      let u = "", l = "", m = ""; for (let i=0;i<=60;i++){ const x = i/60, [yu, yl, yc] = f(x); u += (i?" L":"M")+(CX+x*C)+" "+(CY-yu*C); l = " L"+(CX+x*C)+" "+(CY-yl*C)+l; m += (i?" L":"M")+(CX+x*C)+" "+(CY-yc*C); }
+      body.setAttribute("d", u+l+"Z"); mean.setAttribute("d", m);
+      g.setAttribute("transform", "rotate("+(-aoa.value)+" "+CX+" "+CY+")");
+      labs.textContent = "";
+      vxLabel(labs, CX+C*.4, CY-f(.4)[0]*C, CX+C*.42, CY-130, "Extradós", VXC.txt);
+      vxLabel(labs, CX+C*.55, CY-f(.55)[1]*C, CX+C*.6, CY+110, "Intradós", VXC.txt);
+      vxLabel(labs, CX, CY, CX-20, CY-80, "Borde de ataque", VXC.txt, "end");
+      vxLabel(labs, CX+C, CY, CX+C+10, CY+70, "Borde de salida", VXC.txt);
+      vxLabel(labs, CX+C*.78, CY, CX+C*.86, CY+40, "Cuerda", VXC.drag);
+      if (!sym.on) vxLabel(labs, CX+C*.25, CY-f(.25)[2]*C, CX+C*.12, CY+95, "Línea de curvatura media", VXC.lift);
+      else vxText(labs, CX+C*.5, CY+95, "Simétrico: cuerda = línea media", {"text-anchor":"middle", fill:VXC.lift, "font-size":14, "font-weight":700});
+      wind.set(CX-140, CY, CX-40, CY, CX-150, CY-12);
+      const r = 80, a = -aoa.value*Math.PI/180; arc.setAttribute("d", "M"+(CX+r)+" "+CY+" A"+r+" "+r+" 0 0 "+(aoa.value>0?0:1)+" "+(CX+Math.cos(a)*r).toFixed(1)+" "+(CY+Math.sin(a)*r).toFixed(1)); aT.setAttribute("x", CX+r+8); aT.setAttribute("y", CY-6); aT.textContent = "α = "+vxNum(aoa.value,1)+"°";
+      const cl = .11*aoa.value + (sym.on ? 0 : .45);
+      lift.set(CX+C*.3, CY-90, CX+C*.3, CY-90-Math.max(0, cl)*120);
+      lT.textContent = cl > .02 ? "Sustenta (CL ≈ "+vxNum(cl,2)+")" : cl < -.02 ? "Sustentación hacia abajo" : "Sin sustentación"; lT.setAttribute("fill", cl > .02 ? VXC.lift : VXC.drag);
+      ui.read({"Perfil": sym.on ? "simétrico" : "asimétrico", "Ángulo de ataque":vxNum(aoa.value,1)+"°", "CL aprox.":vxNum(cl,2)});
+    }}; }},
+/* P2·2 ── geometría del ala */
+{ part:2, id:"geometria", chip:"Geometría del ala", title:"Geometría del ala: envergadura, alargamiento, flecha y diedro",
+  see:"Visto desde arriba, cambia el alargamiento, el estrechamiento y la flecha. Abajo a la derecha, el avión de frente para ver el diedro.",
+  exam:["<b>Envergadura</b>: de punta a punta. <b>Cuerda media</b> × envergadura = superficie alar.","<b>Estrechamiento</b> = cuerda en el encastre / cuerda en la punta.","<b>Alargamiento</b> = envergadura / cuerda media: de <b>3–4</b> en aviones muy rápidos a <b>25–30</b> en planeadores.","<b>Flecha</b>: regresiva o positiva (puntas atrás, reactores), recta, o invertida o progresiva (puntas delante).","<b>Diedro</b>: la V vista de frente; positivo, neutro o negativo."],
+  build(st, ui){
+    const ar = ui.slider("Alargamiento", 3, 30, .5, 9, x=>vxNum(x,1)), tp = ui.slider("Estrechamiento", 1, 4, .1, 2.5, x=>vxNum(x,1)), sw = ui.slider("Flecha", -20, 40, 1, 25, x=>x+"°"), dh = ui.slider("Diedro", -10, 12, 1, 5, x=>x+"°");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const wing = vxS("path", {fill:VXC.body}, st), fus = vxS("path", {fill:"#F4F7FC"}, st);
+    const dims = vxS("g", {}, st), fr = vxS("g", {transform:"translate(690 260)"}, st);
+    vxS("rect", {x:-100, y:-80, width:200, height:120, rx:14, fill:"#16244A", stroke:VXC.grid}, fr); vxText(fr, -88, -60, "De frente: diedro", {fill:VXC.mut, "font-size":12, "font-weight":700});
+    const dW = vxS("path", {fill:"none", stroke:VXC.body, "stroke-width":6, "stroke-linecap":"round"}, fr); vxS("circle", {cx:0, cy:0, r:12, fill:VXC.body}, fr); const dT = vxText(fr, 0, 24, "", {"text-anchor":"middle", fill:VXC.drag, "font-size":13, "font-weight":700});
+    const swT = vxText(st, 300, 28, "", {"text-anchor":"middle", fill:VXC.drag, "font-size":16, "font-weight":800});
+    let last = "";
+    return { tick(){
+      const key = [ar.value, tp.value, sw.value, dh.value].join(); if (key === last) return; last = key;
+      const S = 26000, b = Math.sqrt(ar.value*S), cm = S/b, half = Math.min(270, b/2), k = half/(b/2), cr = Math.min(150, 2*cm/(1 + 1/tp.value)*k), ct = cr/tp.value, cx = 300, ry = 140;
+      const sweepOff = Math.tan(sw.value*Math.PI/180)*half;   // desplazamiento del borde de ataque en la punta
+      const leTip = ry + sweepOff + cr*.25 - ct*.25;
+      wing.setAttribute("d", "M"+(cx-half)+" "+leTip+" L"+cx+" "+ry+" L"+(cx+half)+" "+leTip+" L"+(cx+half)+" "+(leTip+ct)+" L"+cx+" "+(ry+cr)+" L"+(cx-half)+" "+(leTip+ct)+"Z");
+      fus.setAttribute("d", "M"+cx+" "+(ry-90)+" Q"+(cx+14)+" "+(ry-80)+" "+(cx+14)+" "+(ry-50)+" L"+(cx+14)+" "+(ry+cr+70)+" Q"+cx+" "+(ry+cr+95)+" "+(cx-14)+" "+(ry+cr+70)+" L"+(cx-14)+" "+(ry-50)+" Q"+(cx-14)+" "+(ry-80)+" "+cx+" "+(ry-90)+"Z");
+      dims.textContent = "";
+      const yb = Math.max(leTip+ct, ry+cr) + 30;
+      const A = vxArrow(dims, VXC.acc, ""), A2 = vxArrow(dims, VXC.acc, ""); A.set(cx, yb, cx+half, yb); A2.set(cx, yb, cx-half, yb); vxText(dims, cx, yb+20, "Envergadura", {"text-anchor":"middle", fill:VXC.acc, "font-size":14, "font-weight":700});
+      vxS("line", {x1:cx+22, x2:cx+22, y1:ry, y2:ry+cr, stroke:VXC.lift, "stroke-width":3}, dims); vxText(dims, cx+28, ry+cr/2+5, "cuerda en el encastre", {fill:VXC.lift, "font-size":12, "font-weight":700});
+      vxS("line", {x1:cx+half+12, x2:cx+half+12, y1:leTip, y2:leTip+ct, stroke:VXC.lift, "stroke-width":3}, dims); vxText(dims, cx+half-4, leTip-8, "cuerda en la punta", {fill:VXC.lift, "font-size":12, "font-weight":700, "text-anchor":"end"});
+      swT.textContent = sw.value > 3 ? "Flecha regresiva o positiva: puntas hacia atrás" : sw.value < -3 ? "Flecha invertida o progresiva: puntas hacia delante" : "Ala recta";
+      const d = dh.value*Math.PI/180, L = 80; dW.setAttribute("d", "M"+(-L*Math.cos(d))+" "+(-L*Math.sin(d))+" L0 0 L"+(L*Math.cos(d))+" "+(-L*Math.sin(d)));
+      dT.textContent = dh.value > 0 ? "Diedro positivo" : dh.value < 0 ? "Diedro negativo" : "Neutro";
+      ui.read({"Alargamiento":vxNum(ar.value,1), "Estrechamiento":vxNum(tp.value,1), "Tipo": ar.value >= 20 ? "planeador" : ar.value <= 5 ? "avión muy rápido" : "avión normal"});
+    }}; }},
+/* P2·3 ── los tres ejes */
+{ part:2, id:"ejes", chip:"Ejes y movimientos", title:"Los tres ejes y sus movimientos",
+  see:"Elige un eje: el avión gira alrededor de él, se ilumina el mando que lo controla y ves qué hace el piloto en cabina.",
+  exam:["Los tres ejes pasan por el <b>centro de gravedad</b> y son perpendiculares entre sí.","<b>Longitudinal</b> (cola a morro) → <b>alabeo (roll)</b> → <b>alerones</b>.","<b>Lateral o transversal</b> (ala a ala) → <b>cabeceo (pitch)</b> → <b>timón de profundidad</b>.","<b>Vertical</b> → <b>guiñada (yaw)</b> → <b>timón de dirección</b> (pedales).","Truco: alerones-alabeo, profundidad-cabeceo, dirección-guiñada."],
+  build(st, ui){
+    let ax = "roll"; const bs = {};
+    [["roll","Alabeo (roll)"],["pitch","Cabeceo (pitch)"],["yaw","Guiñada (yaw)"]].forEach(([k,n])=>{ bs[k] = ui.toggle(n, k==="roll"); });
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const box = vxS("g", {}, st), info = vxS("g", {}, st);
+    let last = "";
+    const T = {roll:["Eje longitudinal","Alerones","Girar la palanca a izquierda o derecha"], pitch:["Eje lateral o transversal","Timón de profundidad","Empujar o tirar de la palanca"], yaw:["Eje vertical","Timón de dirección","Pedales"]};
+    let view = null, axisL = null, ctl = null;
+    return { tick(dt, t){
+      // botones como selector único
+      for (const k in bs) if (bs[k].on && k !== ax){ ax = k; for (const j in bs) if (j !== k){ bs[j].on = false; } [...document.querySelectorAll("#vx .vx-tg button")].forEach((b,i)=>b.setAttribute("aria-pressed", ["roll","pitch","yaw"][i]===ax ? "true" : "false")); }
+      if (!bs[ax].on){ bs[ax].on = true; [...document.querySelectorAll("#vx .vx-tg button")].forEach((b,i)=>b.setAttribute("aria-pressed", ["roll","pitch","yaw"][i]===ax ? "true" : "false")); }
+      if (ax !== last){ last = ax; box.textContent = ""; info.textContent = "";
+        if (ax === "roll"){ view = vxPlaneFront(box, 120, 1.6); axisL = vxS("circle", {cx:0, cy:0, r:6, fill:VXC.drag}, box); }
+        else if (ax === "pitch"){ view = vxPlaneSide(box, 2.4); }
+        else { view = vxPlaneTop(box, 1.7); view.P.rud.setAttribute("fill", VXC.drag); }
+        if (ax === "pitch"){ vxS("circle", {cx:0, cy:0, r:6, fill:VXC.drag}, box); }
+        if (ax === "yaw"){ vxS("circle", {cx:0, cy:0, r:6, fill:VXC.drag}, box); }
+        vxText(info, 24, 40, T[ax][0], {fill:VXC.drag, "font-size":20, "font-weight":800});
+        vxText(info, 24, 66, "Movimiento: "+({roll:"alabeo (roll)", pitch:"cabeceo (pitch)", yaw:"guiñada (yaw)"})[ax], {fill:VXC.txt, "font-size":15, "font-weight":700});
+        vxText(info, 24, 90, "Mando: "+T[ax][1], {fill:VXC.lift, "font-size":15, "font-weight":700});
+        vxText(info, 24, 114, "En cabina: "+T[ax][2], {fill:VXC.mut, "font-size":14});
+        // eje dibujado
+        if (ax === "roll") vxText(info, 400, 430, "El eje longitudinal sale hacia ti (punto naranja)", {"text-anchor":"middle", fill:VXC.drag, "font-size":13});
+        if (ax === "pitch") vxText(info, 400, 430, "El eje lateral sale hacia ti, de ala a ala (punto naranja)", {"text-anchor":"middle", fill:VXC.drag, "font-size":13});
+        if (ax === "yaw") vxText(info, 400, 430, "El eje vertical sale hacia ti, de arriba abajo (punto naranja)", {"text-anchor":"middle", fill:VXC.drag, "font-size":13});
+        ctl = vxS("g", {transform:"translate(690 340)"}, info);
+        vxS("rect", {x:-80, y:-70, width:160, height:110, rx:14, fill:"#16244A", stroke:VXC.grid}, ctl); vxText(ctl, 0, -50, "Cabina", {"text-anchor":"middle", fill:VXC.mut, "font-size":12, "font-weight":700});
+        ctl.inner = vxS("g", {}, ctl);
+        ui.read({"Eje":T[ax][0], "Mando":T[ax][1], "Cómo":T[ax][2]}); }
+      const a = Math.sin(t*1.4)*22;
+      if (ax === "roll"){ box.setAttribute("transform", "translate(400 230) rotate("+a.toFixed(1)+")"); }
+      if (ax === "pitch"){ box.setAttribute("transform", "translate(400 230) rotate("+(-a*.6).toFixed(1)+")"); }
+      if (ax === "yaw"){ box.setAttribute("transform", "translate(400 240) rotate("+(a*.6).toFixed(1)+")"); }
+      ctl.inner.textContent = "";
+      if (ax === "roll"){ const g2 = vxS("g", {transform:"rotate("+(a*1.4).toFixed(1)+")"}, ctl.inner); vxS("path", {d:"M-34 -6 L-34 6 M34 -6 L34 6 M-34 0 L34 0 M0 0 L0 20", stroke:VXC.txt, "stroke-width":6, "stroke-linecap":"round", fill:"none"}, g2); }
+      if (ax === "pitch"){ const y = -a*.6; vxS("line", {x1:0, y1:28, x2:y, y2:-18, stroke:VXC.txt, "stroke-width":7, "stroke-linecap":"round"}, ctl.inner); vxS("circle", {cx:y, cy:-20, r:9, fill:VXC.txt}, ctl.inner); }
+      if (ax === "yaw"){ const d = a*.5; vxS("rect", {x:-40, y:-10 - d, width:28, height:40, rx:6, fill:VXC.txt}, ctl.inner); vxS("rect", {x:12, y:-10 + d, width:28, height:40, rx:6, fill:VXC.txt}, ctl.inner); }
+    }}; }},
+/* P2·4 ── mandos y dispositivos */
+{ part:2, id:"mandos", chip:"Mandos y flaps", title:"Mandos primarios, hipersustentadores, spoilers y compensadores",
+  see:"Avión visto desde arriba con todas las superficies. Pulsa cada dispositivo para verlo y saber qué hace; con flaps y slats fuera, abajo ves cómo cambia el perfil y baja la velocidad de pérdida.",
+  exam:["<b>Timón de profundidad</b>: borde de salida del estabilizador horizontal (palanca adelante/atrás). <b>Alerones</b>: borde de salida de las alas (palanca a los lados). <b>Timón de dirección</b>: estabilizador vertical (pedales).","<b>Slats</b> (borde de ataque) y <b>flaps</b> (borde de salida): más curvatura y más CL máximo → menos velocidad y menos pista.","<b>Spoilers</b> en el extradós: menos sustentación y más resistencia. Simétricos frenan; asimétricos ayudan a alabear a alta velocidad.","<b>Trim tabs</b>: en el borde de salida de timones y alerones; se mueven <b>al contrario</b> que el mando y anulan la fuerza del piloto."],
+  build(st, ui){
+    const opts = [["ail","Alerones"],["elev","Profundidad"],["rud","Dirección"],["flap","Flaps y slats"],["sp","Spoilers"],["trim","Trim tabs"]];
+    const tgs = {}; opts.forEach(([k,n])=>tgs[k] = ui.toggle(n, k==="flap"));
+    const asym = ui.toggle("Spoilers solo en un ala", false);
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const pg = vxS("g", {transform:"translate(230 200)"}, st), pl = vxPlaneTop(pg, 2.1), P = pl.P;
+    const lab = vxS("g", {}, st);
+    // perfil lateral con flaps/slats
+    const pf = vxS("g", {transform:"translate(470 250)"}, st); vxS("rect", {x:-10, y:-150, width:330, height:200, rx:14, fill:"#16244A", stroke:VXC.grid}, pf);
+    vxText(pf, 4, -130, "Corte del ala", {fill:VXC.mut, "font-size":12, "font-weight":700});
+    const prof = vxS("path", {fill:VXC.body}, pf), slat = vxS("path", {fill:VXC.acc}, pf), flap = vxS("path", {fill:VXC.acc}, pf), spo = vxS("path", {fill:VXC.wt}, pf), tab = vxS("path", {fill:VXC.drag}, pf);
+    const vsT = vxText(pf, 155, 32, "", {"text-anchor":"middle", fill:VXC.lift, "font-size":14, "font-weight":700});
+    const hl = (e, on)=>e.setAttribute("fill", on ? VXC.drag : "#5B6B8F");
+    let last = "";
+    return { tick(dt, t){
+      const key = opts.map(([k])=>tgs[k].on?1:0).join("")+asym.on; const w = Math.sin(t*2);
+      // animación suave de los mandos activos
+      [P.ailL, P.ailR].forEach((e,i)=>{ hl(e, tgs.ail.on); }); hl(P.elev, tgs.elev.on); hl(P.rud, tgs.rud.on);
+      [P.flapL, P.flapR, P.slatL, P.slatR].forEach(e=>hl(e, tgs.flap.on)); hl(P.spL, tgs.sp.on); hl(P.spR, tgs.sp.on && !asym.on);
+      if (key !== last){ last = key; lab.textContent = "";
+        const L = (x,y,tx,ty,s,an)=>vxLabel(lab, 230+x*2.1, 200+y*2.1, tx, ty, s, VXC.txt, an);
+        if (tgs.ail.on){ L(-76,30,40,330,"Alerón"); L(76,30,410,330,"Alerón","end"); }
+        if (tgs.elev.on) L(-20,74,60,420,"Timón de profundidad");
+        if (tgs.rud.on) L(0,80,300,430,"Timón de dirección");
+        if (tgs.flap.on){ L(-36,21,20,250,"Flap"); L(-50,8,20,90,"Slat"); }
+        if (tgs.sp.on) L(37,10,420,110,"Spoiler","end");
+        if (tgs.trim.on) L(-84,35,30,380,"Trim tab (en el alerón)");
+        const on = tgs.flap.on, C = 280, f = x=>vxFoil(x);
+        let u = "", l = ""; for (let i=0;i<=40;i++){ const x = .08 + i/40*.74, [yu, yl] = f(x); u += (i?" L":"M")+(x*C)+" "+(-50-yu*C); l = " L"+(x*C)+" "+(-50-yl*C)+l; } prof.setAttribute("d", u+l+"Z");
+        const sx = on ? -14 : 0, sy = on ? 14 : 0; slat.setAttribute("d", "M"+(.08*C+sx)+" "+(-50-f(.08)[0]*C+sy)+" Q"+(0+sx)+" "+(-48+sy)+" "+(.02*C+sx)+" "+(-40+sy)+" L"+(.07*C+sx)+" "+(-50-f(.08)[1]*C+sy)+"Z");
+        const fa = on ? 30 : 0; flap.setAttribute("d", "M0 -6 L"+(.2*C)+" 0 L0 6Z"); flap.setAttribute("transform", "translate("+(.82*C)+" "+(-50-((f(.82)[0]+f(.82)[1])/2)*C)+") rotate("+fa+")");
+        spo.setAttribute("d", tgs.sp.on ? "M0 0 L40 -22 L42 -18 L4 4Z" : ""); spo.setAttribute("transform", "translate("+(.5*C)+" "+(-50-f(.5)[0]*C)+")");
+        tab.setAttribute("d", tgs.trim.on ? "M0 0 L22 -9 L22 -5 L2 3Z" : "");
+        tab.setAttribute("transform", "translate("+(.82*C + .2*C*Math.cos(fa*Math.PI/180))+" "+(-50-((f(.82)[0]+f(.82)[1])/2)*C + .2*C*Math.sin(fa*Math.PI/180))+")");
+        vsT.textContent = on ? "CL máx ↑ · velocidad de pérdida ↓ · menos pista" : tgs.sp.on ? "Spoilers: menos sustentación, más resistencia" : "Ala limpia";
+        ui.read({"CL máx": on ? "≈ 2,4" : "≈ 1,5", "Vel. de pérdida": on ? "≈ 115 kt" : "≈ 145 kt", "Spoilers": tgs.sp.on ? (asym.on ? "en un ala: alabeo" : "en las dos: frenan") : "recogidos"}); }
+      if (tgs.ail.on){ const a = w*6; P.ailL.setAttribute("transform", "translate(0 "+a.toFixed(1)+")"); P.ailR.setAttribute("transform", "translate(0 "+(-a).toFixed(1)+")"); } else { P.ailL.removeAttribute("transform"); P.ailR.removeAttribute("transform"); }
+    }}; }},
+/* P2·5 ── velocidades de despegue */
+{ part:2, id:"despegue", chip:"V1, VR, V2", title:"Velocidades de despegue: V1, VR, VLOF y V2",
+  see:"Pulsa «Despegar» y mira cómo se van pasando las velocidades por orden. Activa el fallo de motor y elige si llega antes o después de V1: antes se aborta y se frena; después se sigue y se sube con V2.",
+  exam:["Orden: <b>VS · VMCG · VMCA · V1 · VR · VLOF · V2</b>.","<b>VMCG</b>: mínima de control en el suelo con un motor parado (solo con el timón de dirección). <b>VMCA</b>: en el aire, al menos <b>1,2 VS</b>.","<b>V1</b>: decisión, ≥ VMCG. Antes se aborta, después se sigue. <b>VR</b>: rotación, ≥ V1 y ≥ 1,05 VMCA.","<b>VLOF</b>: se va al aire. <b>V2</b>: seguridad, a <b>35 ft</b> al final de la pista; mejor ángulo de ascenso con un motor parado, hasta pasar obstáculos o al menos 400 ft."],
+  build(st, ui){
+    const fail = ui.toggle("Fallo de motor", false), when = ui.slider("El fallo llega a", 80, 160, 5, 120, x=>x+" kt");
+    ui.button("Despegar", ()=>{ s = 0; v = 0; h = 0; phase = "roll"; }); 
+    const V = {VS:110, VMCG:112, VMCA:118, V1:140, VR:146, VLOF:152, V2:158};
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#16294F"}, st); vxS("rect", {x:0, y:330, width:800, height:120, fill:"#1F3A2A"}, st);
+    vxS("rect", {x:20, y:330, width:700, height:24, fill:"#3A4256"}, st);
+    for (let x=40; x<720; x+=40) vxS("rect", {x, y:340, width:20, height:4, fill:"#C9D0DD"}, st);
+    const tape = vxS("g", {}, st), pl = vxPlaneSide(st, 1);
+    const big = vxText(st, 400, 60, "", {"text-anchor":"middle", "font-size":34, "font-weight":800}), sub = vxText(st, 400, 88, "", {"text-anchor":"middle", fill:VXC.mut, "font-size":15}), spd = vxText(st, 30, 40, "", {"font-size":22, "font-weight":800});
+    const xv = v=>40 + v*4.2;
+    Object.entries(V).filter(([k])=>k!=="VS"&&k!=="VMCA").forEach(([k,v],i)=>{ const yy = i%2 ? 278 : 298; vxS("line", {x1:xv(v), x2:xv(v), y1:yy+4, y2:330, stroke:VXC.drag, "stroke-width":2}, tape); vxText(tape, xv(v), yy, k, {"text-anchor":"middle", fill:VXC.drag, "font-size":12, "font-weight":800}); });
+    let s = 0, v = 0, h = 0, phase = "idle", flag = "";
+    return { tick(dt){
+      const fv = when.value;
+      if (phase === "roll"){ v += dt*14; if (fail.on && v >= fv && fv < V.V1){ phase = "abort"; } }
+      if (phase === "abort"){ v = Math.max(0, v - dt*28); if (!v) phase = "stopped"; }
+      if (phase === "roll" && v >= V.VR) phase = "rot";
+      if (phase === "rot"){ v += dt*(fail.on && fv >= V.V1 ? 6 : 12); if (v >= V.VLOF){ h += dt*(fail.on && fv >= V.V1 ? 14 : 30); } if (h >= 35 && phase === "rot") phase = "air"; }
+      if (phase === "air"){ v = Math.min(v + dt*4, V.V2 + 8); h += dt*(fail.on && fv >= V.V1 ? 18 : 40); if (h > 400) phase = "done"; }
+      const x = phase === "idle" ? 60 : Math.min(760, xv(Math.max(0, v)) + (phase === "abort" || phase === "stopped" ? 0 : 0)), y = 330 - 6 - Math.min(250, h*.7), pit = phase === "rot" || phase === "air" || phase === "done" ? -8 : 0;
+      pl.setAttribute("transform", "translate("+x.toFixed(1)+" "+y.toFixed(1)+") rotate("+pit+")");
+      spd.textContent = Math.round(v)+" kt"+(h > 0 ? " · "+Math.round(h)+" ft" : "");
+      let cur = ["Pulsa «Despegar»", ""];
+      if (phase === "abort" || phase === "stopped") cur = ["ABORTA", "Fallo antes de V1 ("+fv+" kt): se frena y se para en la pista"];
+      else if (phase !== "idle"){ const done = Object.entries(V).filter(([k,vv])=>v >= vv && !(k==="VLOF" && h<=0) && !(k==="V2" && h < 35)); const k = done.length ? done[done.length-1][0] : "";
+        const tx = {VS:"Velocidad de pérdida", VMCG:"Ya se controla en el suelo con un motor parado", VMCA:"Ya se controla en el aire con un motor parado (≥ 1,2 VS)", V1:"V1: decisión tomada, ahora se sigue sí o sí", VR:"VR: levanta el morro", VLOF:"VLOF: las ruedas dejan el suelo", V2:"V2 a 35 ft: velocidad de seguridad"};
+        cur = [k || "Acelerando", tx[k] || ""]; if (fail.on && fv >= V.V1 && v >= fv) cur[1] = (cur[1] ? cur[1]+" · " : "")+"motor parado: continúa"; }
+      big.textContent = cur[0]; big.setAttribute("fill", cur[0]==="ABORTA" ? VXC.wt : VXC.txt); sub.textContent = cur[1];
+      const key = fail.on+"|"+fv; if (key !== flag){ flag = key; ui.read({"V1":V.V1+" kt", "VR":V.VR+" kt", "V2":V.V2+" kt", "Fallo": fail.on ? (fv < V.V1 ? "antes de V1 → abortar" : "después de V1 → seguir") : "sin fallo"}); }
+    }}; }},
+/* P2·6 ── distancias de pista */
+{ part:2, id:"distancias", chip:"Pista: stopway y clearway", title:"Distancias de despegue, stopway y clearway",
+  see:"Las tres distancias que se calculan con el fallo de motor en V1. Sube el peso: crecen, y el peso de despegue se ajusta a la mayor de las tres para que quepa en lo disponible.",
+  exam:["La pista necesaria depende de <b>altitud de presión, temperatura, viento de cara, pendiente y peso</b>. Se calcula con el fallo de motor en <b>V1</b>.","<b>Aceleración-despegue</b>: hasta V1, fallo, y seguir hasta 35 ft con V2.","<b>Aceleración-parada</b>: hasta V1, fallo, abortar y frenar <b>solo con frenos</b> (sin reversas).","<b>Todos los motores</b> hasta 35 ft, × 1,15; normalmente no limita.","<b>Stopway</b>: tan ancha como la pista y resistente; solo para frenar. <b>Clearway</b>: libre de obstáculos, solo para el ascenso inicial (puede ser el mar). Truco: stop = parar, clear = despejado."],
+  build(st, ui){
+    const w = ui.slider("Peso de despegue", 70, 110, 1, 90, x=>x+" %"), hot = ui.slider("Temperatura", 0, 45, 1, 15, x=>x+" °C");
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#14244A"}, st);
+    const X0 = 40, RW = 520, SW = 60, CW = 130, Y = 120;
+    vxS("rect", {x:X0, y:Y, width:RW, height:40, fill:"#3A4256"}, st); vxText(st, X0+RW/2, Y+26, "PISTA", {"text-anchor":"middle", fill:"#C9D0DD", "font-size":14, "font-weight":800, "letter-spacing":"3"});
+    vxS("rect", {x:X0+RW, y:Y, width:SW, height:40, fill:"#5B4636"}, st); vxText(st, X0+RW+SW/2, Y-8, "Stopway", {"text-anchor":"middle", fill:VXC.drag, "font-size":13, "font-weight":700});
+    vxS("rect", {x:X0+RW, y:Y-26, width:CW+SW-SW, height:92, fill:"none", stroke:VXC.lift, "stroke-width":2, "stroke-dasharray":"6 5"}, st); vxText(st, X0+RW+CW-4, Y+82, "Clearway", {"text-anchor":"end", fill:VXC.lift, "font-size":13, "font-weight":700});
+    vxS("path", {d:"M"+(X0+RW+70)+" "+(Y+60)+" q10 -6 20 0 t20 0 t20 0", stroke:"#60A5FA", fill:"none", "stroke-width":2}, st);
+    const bars = [["Aceleración-despegue (fallo en V1, sigue hasta 35 ft)", VXC.thr, "go"], ["Aceleración-parada (fallo en V1, frena solo con frenos)", VXC.wt, "stop"], ["Todos los motores hasta 35 ft × 1,15", VXC.lift, "all"]].map(([n,c,k],i)=>{ const y = 220 + i*62; vxText(st, X0, y-8, n, {fill:c, "font-size":13, "font-weight":700}); const r = vxS("rect", {x:X0, y, height:20, rx:6, fill:c}, st); const lim = vxText(st, 0, y+15, "", {fill:VXC.txt, "font-size":12, "font-weight":800}); return {r, lim, k, y}; });
+    const avail = [["go", X0+RW+CW], ["stop", X0+RW+SW], ["all", X0+RW+CW]];
+    vxS("line", {x1:X0+RW, x2:X0+RW, y1:200, y2:420, stroke:VXC.mut, "stroke-dasharray":"4 5"}, st);
+    bars.forEach((b,i)=>{ const x = avail[i][1]; vxS("line", {x1:x, x2:x, y1:b.y-4, y2:b.y+24, stroke:VXC.txt, "stroke-width":3}, st); vxText(st, x+4, b.y+36, i===1 ? "pista + stopway" : "pista + clearway", {fill:VXC.mut, "font-size":11}); });
+    let last = "";
+    return { tick(){
+      const key = w.value+"|"+hot.value; if (key === last) return; last = key;
+      const f = Math.pow(w.value/90, 2)*(1 + (hot.value - 15)*.008), base = {go:470, stop:490, all:400*1.15}, worst = {n:"", k:0};
+      bars.forEach((b,i)=>{ const L = base[b.k]*f, A = avail[i][1] - X0; b.r.setAttribute("width", Math.max(10, Math.min(740, L))); const over = L > A; b.r.setAttribute("opacity", over ? 1 : .85); b.lim.setAttribute("x", X0 + Math.min(740, L) + 6); b.lim.textContent = over ? "¡no cabe!" : ""; b.lim.setAttribute("fill", VXC.wt); if (L/A > worst.k){ worst.k = L/A; worst.n = b.k; } });
+      ui.read({"Limita": ({go:"aceleración-despegue", stop:"aceleración-parada", all:"todos los motores"})[worst.n], "Uso de lo disponible":vxNum(Math.round(worst.k*100))+" %", "Resultado": worst.k > 1 ? "bajar el peso" : "peso válido"});
+    }}; }},
+/* P2·7 ── aterrizaje e hidroplaneo */
+{ part:2, id:"aterrizaje", chip:"Aterrizaje", title:"Aterrizaje: VREF, toma de contacto e hidroplaneo",
+  see:"El avión cruza el umbral a 50 ft con VREF y toca con VTD. Mueve la VSO y mira cómo cambian. Activa la pista mojada: las ruedas dejan de girar y patinan; la reversa es lo que más frena.",
+  exam:["<b>VSO</b>: pérdida en configuración de aterrizaje.","<b>VREF = 1,3 VSO</b>, a <b>50 ft</b> sobre el umbral. <b>VTD = 1,15 VSO</b>.","Peso máximo de aterrizaje: el <b>menor</b> entre el que permiten los requisitos de pista y los de ascenso en aproximación.","<b>Hidroplaneo</b>: con pista mojada o contaminada las ruedas dejan de girar y deslizan; los frenos no sirven. Lo más eficaz: <b>la reversa</b>."],
+  build(st, ui){
+    const vso = ui.slider("VSO", 90, 140, 1, 110, x=>x+" kt"), wet = ui.toggle("Pista mojada (hidroplaneo)", false), rev = ui.toggle("Reversa", false);
+    ui.button("Aterrizar", ()=>{ x = 20; ph = "app"; v = 0; });
+    vxS("rect", {x:0, y:0, width:800, height:450, fill:"#16294F"}, st); vxS("rect", {x:0, y:330, width:800, height:120, fill:"#1F3A2A"}, st);
+    const rw = vxS("rect", {x:220, y:330, width:560, height:24, fill:"#3A4256"}, st); for (let i=0;i<8;i++) vxS("rect", {x:226+i*7, y:333, width:4, height:18, fill:"#fff"}, st);
+    const water = vxS("g", {}, st); for (let i=0;i<14;i++) vxS("ellipse", {cx:300+i*34, cy:342, rx:12, ry:3, fill:"rgba(96,165,250,.55)"}, water);
+    vxS("line", {x1:224, x2:224, y1:330, y2:200, stroke:VXC.mut, "stroke-dasharray":"4 4"}, st); vxText(st, 230, 214, "umbral · 50 ft", {fill:VXC.mut, "font-size":12});
+    const pl = vxPlaneSide(st, 1), wh = vxS("g", {}, st); const wheel = vxS("circle", {r:6, fill:"#222", stroke:"#888", "stroke-width":2}, wh), spoke = vxS("line", {stroke:"#ccc", "stroke-width":2}, wh);
+    const big = vxText(st, 400, 60, "", {"text-anchor":"middle", "font-size":28, "font-weight":800}), sub = vxText(st, 400, 88, "", {"text-anchor":"middle", fill:VXC.mut, "font-size":15}), spd = vxText(st, 30, 40, "", {"font-size":20, "font-weight":800});
+    let x = 20, ph = "idle", v = 0, rot = 0, last = "";
+    return { tick(dt){
+      const VREF = 1.3*vso.value, VTD = 1.15*vso.value;
+      water.style.display = wet.on ? "" : "none";
+      if (ph === "app"){ x += dt*110; const k = Math.min(1, (x-20)/(224-20)); v = VREF + 20*(1-k); if (x >= 224){ ph = "flare"; } }
+      if (ph === "flare"){ x += dt*90; v = VREF - (VREF - VTD)*Math.min(1, (x-224)/90); if (x >= 314){ ph = "roll"; v = VTD; } }
+      if (ph === "roll"){ const dec = (wet.on ? 2 : 14) + (rev.on ? 12 : 0); v = Math.max(0, v - dt*dec); x += dt*v*1.2; if (!v || x > 760){ ph = x > 760 ? "over" : "stop"; } }
+      const hft = ph === "app" ? 50 + 150*(1 - Math.min(1, (x-20)/204)) : ph === "flare" ? 50*(1 - Math.min(1, (x-224)/90)) : 0;
+      const y = 330 - 14 - hft*.6; pl.setAttribute("transform", "translate("+Math.min(770, x).toFixed(1)+" "+y.toFixed(1)+") rotate("+(ph==="app" ? 3 : ph==="flare" ? -3 : 0)+")");
+      if (ph === "roll" && !wet.on) rot += dt*v*.4; wh.setAttribute("transform", "translate("+(Math.min(770, x)+4).toFixed(1)+" "+(y+16).toFixed(1)+")"); spoke.setAttribute("x1", Math.cos(rot)*5); spoke.setAttribute("y1", Math.sin(rot)*5); spoke.setAttribute("x2", -Math.cos(rot)*5); spoke.setAttribute("y2", -Math.sin(rot)*5);
+      spd.textContent = ph === "idle" ? "" : Math.round(v)+" kt"+(hft > 1 ? " · "+Math.round(hft)+" ft" : "");
+      const msg = {idle:["Pulsa «Aterrizar»",""], app:["Aproximación","cruza el umbral a 50 ft con VREF = "+Math.round(VREF)+" kt"], flare:["Recogida","toma de contacto a VTD = "+Math.round(VTD)+" kt"], roll:[wet.on ? "¡Hidroplaneo!" : "Frenando", wet.on ? (rev.on ? "las ruedas no giran: la reversa es lo que frena" : "las ruedas patinan y los frenos no sirven") : "frenos"+(rev.on ? " + reversa" : "")], stop:["Parado",""], over:["¡Se sale de la pista!", "con hidroplaneo hace falta la reversa"]}[ph];
+      big.textContent = msg[0]; big.setAttribute("fill", ph === "over" || (ph==="roll" && wet.on) ? VXC.wt : VXC.txt); sub.textContent = msg[1];
+      if (last !== vso.value){ last = vso.value; ui.read({"VSO":vso.value+" kt", "VREF (1,3 VSO)":Math.round(VREF)+" kt", "VTD (1,15 VSO)":Math.round(VTD)+" kt"}); }
+    }}; }}
+);
+VX_SCENES.forEach(s=>{ if (!s.part) s.part = 1; });
+
 function backTarget(){
+  if ($("#vx") && !$("#vx").hidden) return vxClose;
   if ($("#esqv") && !$("#esqv").hidden) return esqClose;
   if (document.querySelector(".sheet-ov.in")) return ()=>dispatchEvent(new KeyboardEvent("keydown",{key:"Escape"}));
   if (!$("#board").hidden) return bdClose;
@@ -3755,6 +4452,7 @@ function renderTemaDetail(){
     el("div",{class:"row"},[
       el("button",{class:"btn primary",text:"Hacer un test",onclick:()=>temaTestSheet(t)}),
       esqHas(t.n) ? readBtn(t.n, "Esquema para leer") : null,
+      t.n===9 ? el("button",{class:"btn",text:"✈︎ Explicaciones con avión",onclick:()=>vxOpen(0)}) : null,
       el("button",{class:"btn",text: t.esquema ? "Esquema y pizarra" : "Pizarra",onclick:()=>bdOpen(t)}),
       el("button",{class:"btn",text:"Estudiar sus "+t.tarjetas.length+" tarjetas",onclick:()=>{ refreshCards(); $("#repTema").value = "T"+t.n+" · "+t.titulo; show("repaso"); }})
     ].filter(Boolean))
