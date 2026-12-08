@@ -1,5 +1,5 @@
 // Service worker del Entrenador ATC: app y temas siempre disponibles; audios guardados al escucharlos o descargarlos.
-const V = "atc-f899a179c9";
+const V = "atc-48e8d39599";
 const AUDIO = "atc-audio-v2";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "audios.json", "icons/icon-180.png", "icons/icon-192.png", "ingles.json.enc", "crypt.json", "temas/tema1.json.enc", "temas/tema10.json.enc", "temas/tema2.json.enc", "temas/tema3.json.enc", "temas/tema4.json.enc", "temas/tema5.json.enc", "temas/tema6.json.enc", "temas/tema7.json.enc", "temas/tema8.json.enc", "temas/tema9.json.enc", "examenes.json.enc", "videos/tema1.json.enc", "videos/tema10.json.enc", "videos/tema2.json.enc", "videos/tema3.json.enc", "videos/tema4.json.enc", "videos/tema5.json.enc", "videos/tema6.json.enc", "videos/tema7.json.enc", "videos/tema8.json.enc", "videos/tema9.json.enc", "videos/temaen.json.enc"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
@@ -15,7 +15,8 @@ self.addEventListener("fetch", e => {
     e.respondWith(caches.open(AUDIO).then(c => c.match(url.href).then(hit => hit || fetch(url.href).then(r => { if (r.status === 200) c.put(url.href, r.clone()); return r; }))));
     return;
   }
-  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+  // fuentes y librerías (PDF): se guardan la primera vez y luego funcionan sin conexión
+  if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname) || url.hostname === "cdnjs.cloudflare.com") {
     e.respondWith(caches.open(V).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { c.put(req, r.clone()); return r; }).catch(() => hit))));
     return;
   }
