@@ -16,7 +16,7 @@
 (function(){
   var KEYK = "atc-movil-key", AUDIO = "atc-audio-v2", CR = null, KEY = null;
   var b64 = function(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); };
-  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema(\d+|en)\.json$|\/ingles\.json$|\/examenes\.json$|\.mp3$/).test(p.pathname); };
+  var enc = function(u){ var p = new URL(u, location.href); return p.origin === location.origin && (/\/temas\/tema\d+\.json$|\/videos\/tema(\d+|en)\.json$|\/ingles\.json$|\/examenes\.json$|\/psico\/sim\d+\/[qs]\d+\.webp$|\.mp3$/).test(p.pathname); };
   var meta = fetch("crypt.json").then(function(r){ return r.json(); }).then(function(j){ CR = j; return j; });
   async function getKey(){
     if (KEY) return KEY;
@@ -36,7 +36,7 @@
     var eu = new URL(abs); eu.pathname += ".enc";
     var r = await ofetch(eu.href, init); if (!r.ok) return r;
     var plain = await dec(key, new Uint8Array(await r.arrayBuffer()));
-    var out = new Response(plain, {status: 200, headers: {"Content-Type": isAudio ? "audio/mpeg" : "application/json"}});
+    var out = new Response(plain, {status: 200, headers: {"Content-Type": isAudio ? "audio/mpeg" : (/\.webp$/.test(eu.pathname.slice(0,-4)) ? "image/webp" : "application/json")}});
     if (isAudio && window.caches){ try{ await (await caches.open(AUDIO)).put(abs, out.clone()); }catch(e){} }
     return out;
   };
@@ -1030,6 +1030,31 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 #vx .vx-nav button{flex:1;max-width:280px}
 #vx .vx-pt{flex:none;align-self:center;font:700 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:0 2px 0 6px}
 #vx .vx-pt:first-child{padding-left:0}
+.sp-warn{background:var(--warn-bg);color:var(--warn)}
+.sp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;margin-top:12px}
+.sp-pages{display:flex;flex-direction:column;gap:12px;min-width:0;overflow-x:auto}
+.sp-ph{background:#fff;border-radius:var(--r-sm);border:1px solid var(--line);min-height:240px;overflow:hidden}
+.sp-ph.ok{min-height:0}
+.sp-img{display:block;width:100%;height:auto}
+.sp-pages.zoom .sp-ph{width:200%;max-width:none}
+.sp-pages.zoom{overflow-x:auto}
+.sp-sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:8px}
+.sp-grid{display:flex;flex-direction:column;gap:3px}
+.sp-r{display:flex;align-items:center;gap:4px;padding:2px;border-radius:8px}
+.sp-r.cur{background:var(--accent-soft)}
+.sp-n{min-width:38px;padding:5px 4px;border:0;background:none;color:var(--ink-2);font:600 .82rem var(--f-mono);cursor:pointer;text-align:right}
+.sp-b{width:34px;height:30px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--ink-2);font:600 .8rem var(--f-body);cursor:pointer;padding:0}
+.sp-b.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sp-bar{display:none}
+.sp-sol{display:flex;flex-direction:column;gap:8px}
+@media (max-width:900px){
+  .sp-wrap{grid-template-columns:1fr}
+  .sp-sheet{display:none}
+  .sp-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;gap:6px;align-items:center;justify-content:center;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+  .sp-bar .sp-b{width:40px;height:40px}
+  .sp-bar .sp-n{min-width:60px}
+  #supRun .sp-pages{padding-bottom:90px}
+}
 </style>
 
 <div class="shell">
@@ -1093,6 +1118,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
     <div class="tiles">
       <button class="tile featured" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1 completo</b><span>Temario, inglés y aptitudes seguidos, con los tiempos de 2026 y −0,33 por error.</span></button>
       <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, tal cual, con explicación.</span></button>
+      <button class="tile" data-go="supera" data-icon="layers"><b>Simulacros de Supera</b><span>5 de teoría, 3 de inglés y 3 de psicotécnicos de tu curso de ThePower, con clave y explicación.</span></button>
       <button class="tile" id="simApt75" data-icon="calc"><b>Simulacro de aptitudes</b><span>120 ítems en 75 minutos, como la prueba de 2026.</span></button>
     </div>
   </section>
@@ -1196,6 +1222,17 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
       <div class="panel" id="exrStats"></div>
     </div>
     <div id="exrRun"></div>
+  </section>
+
+  <section class="view" id="v-supera" hidden>
+    <div id="supMenu" style="display:flex;flex-direction:column;gap:16px">
+      <div class="panel">
+        <h2>Simulacros de Supera (ThePower)</h2>
+        <p class="muted">Los simulacros preparatorios de tu curso de Supera para la convocatoria 2026, con su tiempo y −0,33 por error. Sin corrección hasta el final; luego ves cada fallo con la justificación de Supera. Los fallos de teoría e inglés pasan a tus preguntas trampa.</p>
+        <div id="supList" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+    </div>
+    <div id="supRun"></div>
   </section>
 
   <!-- TEMAS -->
@@ -1715,6 +1752,8 @@ function show(v){
   if (v==="juegos") setTimeout(()=>{ if (!$("#mgRun").childElementCount) mgMenu(true); }, 0);
   if (v==="simulacro" && !$("#simRun").childElementCount) renderSim();
   if (v==="examenes" && !$("#exrRun").childElementCount) renderExr();
+  if (v==="supera" && !$("#supRun").childElementCount) renderSup();
+  if (v!=="supera" && typeof SUPPS!=="undefined" && SUPPS.live){ supPsStop(); $("#supRun").textContent = ""; $("#supMenu").hidden = false; }
   if (v!=="fase2" && F2.live){ f2Stop(); f2Menu(true); }
   if (v==="fase2" && !F2.live && !$("#f2Run").childElementCount) renderF2Prog();
   navUpdate(v);
@@ -1753,8 +1792,8 @@ const NAV = [
   ["", [["mas","Ajustes","gear"]]]
 ];
 const TITLES = {hoy:"Hoy", temas:"Temario", ingles:"Inglés", psico:"Psicotécnicos", fase2:"Fase 2", simulacros:"Simulacros", mas:"Ajustes",
-  debiles:"Puntos débiles", trayecto:"Trayecto", repaso:"Repaso de tarjetas", mazo:"Tu mazo", examinador:"Examinador", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", tecnicas:"Técnicas de estudio", juegos:"Juegos"};
-const PARENT = {debiles:"hoy", trayecto:"hoy", repaso:"temas", mazo:"temas", examinador:"temas", simulacro:"simulacros", examenes:"simulacros", tecnicas:"mas", juegos:"psico"};
+  debiles:"Puntos débiles", trayecto:"Trayecto", repaso:"Repaso de tarjetas", mazo:"Tu mazo", examinador:"Examinador", simulacro:"Simulacro Fase 1", examenes:"Exámenes reales", supera:"Simulacros de Supera", tecnicas:"Técnicas de estudio", juegos:"Juegos"};
+const PARENT = {debiles:"hoy", trayecto:"hoy", repaso:"temas", mazo:"temas", examinador:"temas", simulacro:"simulacros", examenes:"simulacros", supera:"simulacros", tecnicas:"mas", juegos:"psico"};
 const CRUMB = new Proxy({}, {get:(o,v)=>PARENT[v] ? TITLES[PARENT[v]] : "Entrenador ATC"});
 let NVOPEN = {}; try{ NVOPEN = JSON.parse(localStorage.getItem(LS+"-nvopen")||"{}") || {}; }catch(e){}
 function nvSave(){ try{ localStorage.setItem(LS+"-nvopen", JSON.stringify(NVOPEN)); }catch(e){} }
@@ -2416,7 +2455,7 @@ function bdImportClear(){
   window.addEventListener("pagehide", bdFlush);
 })();
 /* volver atrás: botón ‹ de arriba y deslizar desde el borde izquierdo (como en iOS) */
-const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], juegos:["#mgRun","#mgMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"]};
+const BACKRUNS = {temas:["#temaRun","#temaMenu"], psico:["#psicoRun","#psicoMenu"], juegos:["#mgRun","#mgMenu"], fase2:["#f2Run","#f2Menu"], ingles:["#enRun","#enMenu"], simulacro:["#simRun","#simMenu"], examenes:["#exrRun","#exrMenu"], supera:["#supRun","#supMenu"]};
 function inRun(){ const r = BACKRUNS[current]; if (!r) return false; const a = $(r[0]), m = $(r[1]); return !!(a && a.childElementCount && m && m.hidden); }
 /* ===== Explicaciones visuales con un avión (Tema 9, parte 1) =====
    Cada escena es un SVG de 800×450 que se anima con requestAnimationFrame y se maneja con deslizadores.
@@ -5098,6 +5137,7 @@ function indexQuestions(){
   const cnt = {}; ENQ.concat(ENX).forEach(q=>{ cnt[q.q] = (cnt[q.q]||0)+1; });
   ENX.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); if (!QINDEX[q.id]) QINDEX[q.id] = {label:"Examen real · Inglés", q, n:0}; });
   ENQ.forEach(q=>{ q.id = "e-"+hsh(cnt[q.q]>1 ? q.q+"|"+q.o[0] : q.q); QINDEX[q.id] = {label:"Inglés · "+(q.g ? "Huecos · "+q.g : q.t||"Gramática y vocabulario"), q, n:0}; });
+  supIndex();
 }
 async function loadIngles(){
   try{ const r = await fetch("ingles.json"); ENQ = r.ok ? ((await r.json()).preguntas||[]) : []; }catch(e){ ENQ = []; }
@@ -5733,6 +5773,143 @@ function startExr(ex){
       const neto = Math.max(0, s - x.wrong/3), pct = Math.round(100*neto/scored);
       return {ok:pct>=50, text:"Nota neta "+neto.toFixed(2).replace(".",",")+" sobre "+scored+" ("+pct+" %). "+(ex.nota||"")+" Fuente: "+ex.fuente+"."};
     }});
+}
+
+/* --- simulacros de Supera / ThePower (examenes.json, tipos sup_*) --- */
+const SUP_T = [["sup_teoria","Teoría (50 preguntas · 60 min)","book"],["sup_ingles","Inglés (20 preguntas · 20 min)","globe"],["sup_psico","Psicotécnicos (75 ejercicios · 75 min)","head"]];
+function supQid(ex, p){ return ex.tipo==="sup_teoria" ? "s"+p.n+"-"+hsh(p.q) : "se-"+hsh(p.q+"|"+p.o[p.r]); }
+function supNorm(p){ const o = [p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r)); return {q:p.q, o, e:p.e, src:"supera", fix: p.o.some(x=>COMBO_RE.test(x.trim())) ? p.o.slice() : undefined}; }
+function supIndex(){
+  EXR.filter(ex=>ex.tipo==="sup_teoria"||ex.tipo==="sup_ingles").forEach(ex=>{
+    KIND_NAMES["sup_"+ex.id] = "Supera · "+ex.titulo;
+    ex.preguntas.forEach(p=>{ const id = supQid(ex,p); if (QINDEX[id]) return;
+      const t = TEMAS.find(x=>x.n===p.n);
+      QINDEX[id] = {label: ex.tipo==="sup_teoria" ? "Simulacro Supera · Tema "+p.n+(t?" · "+t.titulo:"") : "Simulacro Supera · Inglés", q:supNorm(p), n: ex.tipo==="sup_teoria" ? p.n : 0}; });
+  });
+  EXR.filter(ex=>ex.tipo==="sup_psico").forEach(ex=>{ KIND_NAMES["sup_"+ex.id] = "Supera · "+ex.titulo; });
+}
+function supBest(ex){
+  const rs = RESULTS.filter(r=>r.kind==="sup_"+ex.id && r.total);
+  if (!rs.length) return null;
+  const nets = rs.map(r=>Math.round(100*Math.max(0, r.score - (r.wrong||0)/3)/r.total));
+  return {n:rs.length, best:Math.max(...nets), last:nets[nets.length-1]};
+}
+const supNarrow = () => matchMedia("(max-width: 900px)").matches;
+function renderSup(){
+  const box = $("#supList"); if (!box) return;
+  box.textContent = "";
+  if (!EXR.length){ box.append(el("p",{class:"note",text:"Cargando los simulacros…"})); return; }
+  SUP_T.forEach(([tipo, h, ic])=>{
+    const exs = EXR.filter(ex=>ex.tipo===tipo); if (!exs.length) return;
+    box.append(el("h3",{text:h, style:"margin-top:8px"}));
+    if (tipo==="sup_psico") box.append(el("p",{class:"note sp-warn",text:"🖥️ Mejor en el ordenador (o en el iPad en horizontal). Son las páginas del cuadernillo de Supera con sus figuras; en el móvil se ven pequeñas. Marcas en una hoja de respuestas y al final ves la clave y la explicación de cada ejercicio. Algunos ejercicios de figuras tienen opción E."}));
+    const list = el("div",{class:"list"});
+    exs.forEach(ex=>{
+      const b = supBest(ex);
+      list.append(el("button",{class:"item",onclick:()=>tipo==="sup_psico" ? startSupPsico(ex) : startSup(ex)},[el("span",{class:"ico"},[icon(ic)]),
+        el("span",{class:"tx"},[el("b",{text:ex.titulo.split(" · ").pop()}), el("span",{text:(b ? "mejor "+b.best+" % neto · "+b.n+(b.n===1?" intento":" intentos") : "sin hacer")})]),
+        b ? el("span",{class:"chip",text:b.last+" %"}) : null]));
+    });
+    box.append(list);
+  });
+}
+function startSup(ex){
+  const items = ex.preguntas.map(p=>({qid:supQid(ex,p), label:ex.tipo==="sup_teoria" ? "Supera · "+ex.titulo+" · Tema "+p.n : "Supera · "+ex.titulo, prompt:p.q, options:p.o.slice(), answer:p.r, explain:p.e}));
+  runBlock($("#supRun"), $("#supMenu"), {kind:"sup_"+ex.id, title:"Supera · "+ex.titulo, count:items.length, totalTime:ex.min*60, exam:true, allowSkip:true, showMisses:items.length, gen:i=>items[i], onBack:renderSup,
+    onDone:(s, n, aborted, x)=>{
+      if (aborted) return {ok:false, text:"Simulacro abandonado. El resultado se guarda, pero mejor hacerlo entero y con tiempo."};
+      const neto = Math.max(0, s - x.wrong/3), pct = Math.round(100*neto/n);
+      return {ok:pct>=50, text:"Nota neta "+neto.toFixed(2).replace(".",",")+" sobre "+n+" ("+pct+" %). "+ex.nota};
+    }});
+}
+/* psicotécnicos: páginas del cuadernillo como imágenes + hoja de respuestas */
+const SUPPS = {urls:[], tick:null, live:false};
+function supPsStop(){ clearInterval(SUPPS.tick); SUPPS.tick = null; SUPPS.live = false; SUPPS.urls.forEach(u=>URL.revokeObjectURL(u)); SUPPS.urls = []; }
+function supImg(src, alt){
+  const im = el("img",{alt, class:"sp-img", loading:"lazy"});
+  const ph = el("div",{class:"sp-ph"},[im]);
+  const load = ()=>fetch(src).then(r=>r.ok ? r.blob() : Promise.reject()).then(b=>{ const u = URL.createObjectURL(b); SUPPS.urls.push(u); im.src = u; ph.classList.add("ok"); }).catch(()=>{ ph.append(el("p",{class:"muted",text:"No se pudo cargar la página. Revisa la conexión."})); });
+  if ("IntersectionObserver" in window){ const io = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)){ io.disconnect(); load(); } }, {rootMargin:"1200px"}); io.observe(ph); } else load();
+  return ph;
+}
+function startSupPsico(ex){
+  const host = $("#supRun"), menu = $("#supMenu");
+  supPsStop(); menu.hidden = true; host.textContent = ""; setTimeout(updateBack, 0);
+  const intro = el("div",{class:"panel"},[
+    el("h2",{text:"Supera · "+ex.titulo}),
+    el("p",{class:"muted",text:ex.n+" ejercicios en "+ex.min+" minutos. Cada error resta 0,33 y en blanco no cuenta. Ves las páginas del cuadernillo y marcas tus respuestas en la hoja; puedes cambiar una respuesta hasta que entregues."}),
+    supNarrow() ? el("div",{class:"feedback bad",text:"🖥️ Estás en una pantalla pequeña. Para los psicotécnicos es mucho mejor el ordenador o el iPad en horizontal: las figuras se ven pequeñas. Puedes hacerlo igual y ampliar las páginas con el botón «Ampliar»."}) : null,
+    el("div",{class:"row"},[el("button",{class:"btn primary big",text:"Empezar ("+ex.min+" min)",onclick:()=>supPsRun(ex)}), el("button",{class:"btn",text:"Volver",onclick:()=>{ host.textContent=""; menu.hidden=false; renderSup(); updateBack(); }})])
+  ]);
+  host.append(intro);
+}
+function supPsRun(ex){
+  const host = $("#supRun"), menu = $("#supMenu");
+  host.textContent = ""; SUPPS.live = true;
+  const N = ex.n, ans = Array(N).fill(-1), t0 = now(), L = "ABCDE";
+  let cur = 0, zoom = false;
+  const timerEl = el("span",{class:"timer"});
+  const pages = el("div",{class:"sp-pages"});
+  const pEls = ex.pq.map((src,i)=>{ const d = supImg(src, "Página "+(i+1)); d.dataset.pg = i; pages.append(d); return d; });
+  const zoomB = el("button",{class:"btn",text:"Ampliar",onclick:()=>{ zoom = !zoom; pages.classList.toggle("zoom", zoom); zoomB.textContent = zoom ? "Reducir" : "Ampliar"; }});
+  const done = el("button",{class:"btn primary",text:"Entregar",onclick:()=>{ const nb = ans.filter(a=>a<0).length; if (!nb || confirmInline()) finish(false); }});
+  const quit = el("button",{class:"btn",text:"Salir",onclick:()=>finish(true)});
+  const warn = el("div",{class:"feedback bad",hidden:true});
+  function confirmInline(){ if (warn.dataset.armed){ return true; } warn.hidden = false; warn.dataset.armed = "1"; warn.textContent = "Te quedan "+ans.filter(a=>a<0).length+" en blanco. Pulsa «Entregar» otra vez para terminar."; setTimeout(()=>{ warn.hidden = true; delete warn.dataset.armed; }, 5000); return false; }
+  host.append(el("div",{class:"panel sp-head"},[el("div",{class:"row",style:"justify-content:space-between"},[el("h2",{text:"Supera · "+ex.titulo}), el("div",{class:"row"},[timerEl, zoomB, done, quit])]), warn]));
+  // hoja de respuestas (ordenador) + barra (móvil)
+  const grid = el("div",{class:"sp-grid"}), rows = [];
+  for (let k=0;k<N;k++){
+    const bs = [...L].map((l,j)=>el("button",{class:"sp-b",text:l,"aria-label":"Ejercicio "+(k+1)+", "+l,onclick:()=>mark(k,j)}));
+    const num = el("button",{class:"sp-n",text:k+1,title:"Ir a la página",onclick:()=>goto(k)});
+    const r = el("div",{class:"sp-r"},[num, ...bs]); rows.push({r, bs}); grid.append(r);
+  }
+  const cnt = el("p",{class:"muted",style:"margin:0"});
+  const sheet = el("aside",{class:"sp-sheet panel"},[el("h3",{text:"Hoja de respuestas",style:"margin:0"}), cnt, grid]);
+  const barN = el("b"), barBs = [...L].map((l,j)=>el("button",{class:"sp-b",text:l,onclick:()=>mark(cur,j)}));
+  const bar = el("div",{class:"sp-bar"},[el("button",{class:"btn",text:"‹",onclick:()=>sel(Math.max(0,cur-1))}), el("button",{class:"sp-n",onclick:()=>goto(cur)},[barN]), ...barBs, el("button",{class:"btn",text:"›",onclick:()=>sel(Math.min(N-1,cur+1))})]);
+  host.append(el("div",{class:"sp-wrap"},[pages, sheet]), bar);
+  function paint(){
+    rows.forEach((x,k)=>{ x.bs.forEach((b,j)=>b.classList.toggle("on", ans[k]===j)); x.r.classList.toggle("cur", k===cur); });
+    barN.textContent = "Ej. "+(cur+1); barBs.forEach((b,j)=>b.classList.toggle("on", ans[cur]===j));
+    cnt.textContent = ans.filter(a=>a>=0).length+" de "+N+" respondidas";
+  }
+  function sel(k){ cur = k; paint(); }
+  function mark(k,j){ ans[k] = ans[k]===j ? -1 : j; cur = k; paint(); }
+  function goto(k){ sel(k); const p = pEls[ex.ex[k]]; if (p) p.scrollIntoView({behavior:"smooth", block:"start"}); }
+  paint();
+  SUPPS.tick = setInterval(()=>{
+    if (!document.body.contains(host) || !SUPPS.live) return;
+    const left = Math.max(0, ex.min*60 - Math.round((now()-t0)/1000));
+    timerEl.textContent = Math.floor(left/60)+":"+String(left%60).padStart(2,"0"); timerEl.classList.toggle("low", left<=60);
+    if (!left) finish(false);
+  }, 250);
+  function finish(aborted){
+    if (!SUPPS.live) return;
+    clearInterval(SUPPS.tick); SUPPS.live = false;
+    const key = [...ex.clave].map(c=>L.indexOf(c));
+    let s = 0, w = 0, b = 0; ans.forEach((a,k)=>{ if (a<0) b++; else if (a===key[k]) s++; else w++; });
+    const answered = N - b;
+    if (!aborted || answered>=3) saveResult({kind:"sup_"+ex.id, score:s, total:N, wrong:w, blank:b, ms:now()-t0, at:now()});
+    supPsStop(); host.textContent = "";
+    const neto = Math.max(0, s - w/3), pct = Math.round(100*neto/N);
+    const p = el("div",{class:"panel"},[
+      el("h2",{text:"Supera · "+ex.titulo+": "+s+" / "+N}),
+      el("p",{class:"pen-line"},[el("b",{text:"Nota con penalización: "+neto.toFixed(2).replace(".",",")+" / "+N+" ("+pct+" %)"}), el("span",{class:"muted",text:"  ·  "+s+" aciertos, "+w+(w===1?" error":" errores")+" (−0,33 cada uno), "+b+" en blanco. Tiempo: "+Math.round((now()-t0)/60000)+" min."})]),
+      aborted ? el("div",{class:"feedback bad",text:"Simulacro abandonado: se corrige lo que marcaste."}) : null
+    ]);
+    const solBox = el("div",{class:"sp-sol"});
+    const showSol = k=>{ solBox.textContent = ""; solBox.append(el("h3",{text:"Explicación del ejercicio "+(k+1)}), supImg(ex.ps[ex.exs[k]], "Solución"), el("p",{class:"muted",text:"Si no ves el ejercicio en esta página, está en la siguiente: usa «Ver todas las soluciones»."})); solBox.scrollIntoView({behavior:"smooth"}); };
+    const tb = el("table",{class:"hist"});
+    tb.append(el("tr",{},[el("th",{text:"Ej."}),el("th",{text:"Tu respuesta"}),el("th",{text:"Correcta"}),el("th",{text:""})]));
+    ans.forEach((a,k)=>{ if (a===key[k]) return;
+      tb.append(el("tr",{},[el("td",{text:k+1}), el("td",{text:a<0?"en blanco":L[a], style:a<0?"color:var(--muted)":"color:var(--bad)"}), el("td",{text:L[key[k]],style:"font-weight:600"}), el("td",{},[el("button",{class:"btn",text:"Ver explicación",onclick:()=>showSol(k)})])])); });
+    p.append(el("h3",{text:(w+b) ? "Fallos y en blanco ("+(w+b)+")" : "¡Sin fallos!"}), (w+b) ? el("div",{class:"scroll"},[tb]) : null, solBox);
+    const all = el("div",{class:"sp-pages",hidden:true});
+    const allB = el("button",{class:"btn",text:"Ver todas las soluciones",onclick:()=>{ if (!all.childElementCount) ex.ps.forEach((src,i)=>all.append(supImg(src,"Solución "+(i+1)))); all.hidden = !all.hidden; allB.textContent = all.hidden ? "Ver todas las soluciones" : "Ocultar soluciones"; }});
+    p.append(el("div",{class:"row"},[el("button",{class:"btn primary",text:"Repetir",onclick:()=>startSupPsico(ex)}), allB, el("button",{class:"btn",text:"Volver",onclick:()=>{ supPsStop(); host.textContent=""; menu.hidden=false; renderSup(); updateBack(); }})]), all);
+    host.append(p); window.scrollTo(0,0); updateBack();
+  }
 }
 
 /* --- simulacro completo de la Fase 1 --- */
