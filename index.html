@@ -595,6 +595,7 @@ body.has-player .wrap{padding-bottom:170px}
 .parts{display:flex;flex-direction:column;gap:8px}
 .parts button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;justify-content:stretch}
 .parts .pt{min-width:0}
+.parts .chip.clase{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .parts .dlok{display:block;margin-top:2px;font:600 .72rem var(--f-body);color:var(--ok)}
 .dlbtn{padding:7px 14px;font-size:.85rem;min-height:38px;white-space:nowrap}
 .dlbtn.on{color:var(--ok);border-color:var(--ok)}
@@ -1117,7 +1118,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
     <div class="tiles">
       <button class="tile featured" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1 completo</b><span>Temario, inglés y aptitudes seguidos, con los tiempos de 2026 y −0,33 por error.</span></button>
       <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, tal cual, con explicación.</span></button>
-      <button class="tile" data-go="supera" data-icon="layers"><b>Simulacros de Supera</b><span>5 de teoría, 5 de inglés y 5 de psicotécnicos de tu curso de ThePower, con clave y explicación.</span></button>
+      <button class="tile" data-go="supera" data-icon="layers"><b>Simulacros de Supera</b><span>5 de teoría, 5 de inglés y 9 de psicotécnicos de tu curso de ThePower, con clave y explicación.</span></button>
       <button class="tile" id="simApt75" data-icon="calc"><b>Simulacro de aptitudes</b><span>120 ítems en 75 minutos, como la prueba de 2026.</span></button>
     </div>
   </section>
@@ -2044,10 +2045,10 @@ async function rdBoard(c, n){
   try{ all = await esqLoad(n); }catch(e){ c.innerHTML = '<div class="rd-msg">No se pudo cargar el esquema. Comprueba la conexión.</div>'; return; }
   if (BD.page!=="rd" || !BD.t || BD.t.n!==n || $("#bdContent")!==c) return;
   c.textContent = ""; const f = apEl("div","ap rdfix"); c.append(f);
-  const reg = parts.filter(x=>!x.repaso).length;
+  const reg = parts.filter(x=>!x.repaso&&!x.clase).length;
   parts.forEach((x,k)=>{ const spec = all[esqKey(x.src)]; if (!spec) return;
     f.append(rdPista(x, spec, k, reg));
-    bar.append(el("button",{type:"button","data-p":x.parte,text:x.repaso ? "Repaso" : "Parte "+x.parte,onclick:()=>rdGo(x.parte, true)})); });
+    bar.append(el("button",{type:"button","data-p":x.parte,text:pLbl(x),onclick:()=>rdGo(x.parte, true)})); });
   f.querySelectorAll('.ap-body > .ap-x:first-child').forEach(e=>e.remove());
   if (document.fonts && document.fonts.ready) await Promise.race([document.fonts.ready, new Promise(r=>setTimeout(r, 1500))]);
   f.querySelectorAll(".ap-page").forEach(apSplit);
@@ -3998,7 +3999,7 @@ function renderHoyTema(){
     if (!x || seen.has(x.src)) return; seen.add(x.src);
     const st = audState(x.src);
     list.append(el("button",{class:"item",onclick:()=>plPlay(n, x.parte)},[el("span",{class:"ico"},[icon("play")]),
-      el("span",{class:"tx"},[el("b",{text:x.titulo}), el("span",{text:audName(n)+" · parte "+x.parte+" · "+(st.done ? "escuchada" : st.t>5 ? "vas por "+mmss(st.t)+" de "+mmss(x.seg) : mmss(x.seg))})])]));
+      el("span",{class:"tx"},[el("b",{text:x.titulo}), el("span",{text:audName(n)+" · "+pLbl(x).toLowerCase()+" · "+(st.done ? "escuchada" : st.t>5 ? "vas por "+mmss(st.t)+" de "+mmss(x.seg) : mmss(x.seg))})])]));
   };
   if (last && AUD[last.n]) add(last.n, AUD[last.n].find(y=>y.parte===last.parte));
   add(t.n, parts.find(x=>!audState(x.src).done) || parts[0]);
@@ -4066,7 +4067,7 @@ function audioPanel(t){
     const st = audState(x.src), pct = st.done ? 100 : x.seg ? Math.min(100, Math.round(100*st.t/x.seg)) : 0;
     const isNow = PL.src===x.src;
     const row = el("button",{class:"btn"+(isNow?" now":""),onclick:()=>plPlay(t.n, x.parte)},[
-      el("span",{class:"chip",text:x.repaso ? "Repaso" : "Parte "+x.parte}),
+      el("span",{class:"chip"+(x.clase?" clase":""),text:pLbl(x)}),
       marks[x.src] = el("span",{class:"pt"},[x.titulo]),
       el("span",{class:"muted",style:"font-size:.8rem",text: st.done ? "✓ escuchada" : st.t>5 ? mmss(st.t)+" / "+mmss(x.seg) : mmss(x.seg)}),
       el("span",{class:"prog"},[el("i",{style:"width:"+pct+"%"})])
@@ -4115,7 +4116,7 @@ function plPlay(n, parte){
   const x = (AUD[n]||[]).find(y=>y.parte===parte); if (!x) return;
   const t = TEMAS.find(y=>y.n===n);
   $("#player").hidden = false; document.body.classList.add("has-player"); bnavH();
-  $("#plTitle").textContent = audName(n)+" · "+(x.repaso ? "" : "Parte "+parte+": ")+x.titulo;
+  $("#plTitle").textContent = audName(n)+" · "+pPre(x)+x.titulo;
   if (PL.src !== x.src){
     if (PL.src) plStore(false);
     PL.src = x.src; PL.n = n; PL.parte = parte;
@@ -4136,7 +4137,7 @@ function plPlay(n, parte){
   $("#plRate").textContent = String(PL.rate).replace(".",",")+"×";
   if ("mediaSession" in navigator){
     try{
-      navigator.mediaSession.metadata = new MediaMetadata({title:(x.repaso ? "" : "Parte "+parte+": ")+x.titulo, artist:audName(n)+(t?" · "+t.titulo:""), album:"Entrenador ATC"});
+      navigator.mediaSession.metadata = new MediaMetadata({title:pPre(x)+x.titulo, artist:audName(n)+(t?" · "+t.titulo:""), album:"Entrenador ATC"});
       navigator.mediaSession.setActionHandler("play", ()=>au.play());
       navigator.mediaSession.setActionHandler("pause", ()=>au.pause());
       navigator.mediaSession.setActionHandler("seekbackward", ()=>{ au.currentTime = Math.max(0, au.currentTime-15); });
@@ -4239,7 +4240,7 @@ function esqMsg(t){ const m = $("#evMsg"); m.hidden = !t; m.textContent = t||"";
 async function esqMount(){
   const n = PL.n, x = (AUD[n]||[]).find(y=>y.parte===PL.parte);
   ESQ.src = PL.src; ESQ.E = null; $("#evRoot").textContent = "";
-  $("#evTitle").textContent = audName(n)+" · "+(x ? (x.repaso ? "" : "Parte "+x.parte+": ")+x.titulo : "");
+  $("#evTitle").textContent = audName(n)+" · "+(x ? pPre(x)+x.titulo : "");
   if (!x || !x.esq){ esqMsg("Esta pista aún no tiene esquema animado. El audio sigue sonando."); return; }
   esqMsg("Cargando el esquema…");
   try{
@@ -4331,11 +4332,14 @@ function apScene(sec){
   if (body) [...body.children].forEach(k=>c.append(apNode(k)));
   w.append(tt, c); return w;
 }
+/* etiqueta de una pista: Parte N, Repaso o Clase explicada */
+function pLbl(x){ return x.repaso ? "Repaso" : x.clase ? "Clase" : "Parte "+x.parte; }
+function pPre(x){ return x.repaso ? "" : x.clase ? "Clase explicada: " : "Parte "+x.parte+": "; }
 function rdPista(x, spec, k, total){
   const page = apEl("section","ap-page"); page.id = "rd-"+x.parte;
   const ph = apEl("div","ap-ph"), h2 = apEl("h2"), sm = apEl("small");
   h2.textContent = x.titulo;
-  sm.textContent = (x.repaso ? "Repaso" : "Parte "+x.parte+(total > 1 ? " de "+total : ""))+" · "+mmss(x.seg)+" de audio";
+  sm.textContent = (x.repaso||x.clase ? pLbl(x) : "Parte "+x.parte+(total > 1 ? " de "+total : ""))+" · "+mmss(x.seg)+" de audio";
   ph.append(sm, h2); page.append(ph); const body = apEl("div","ap-body"); page.append(body);
   const tmp = document.createElement("div"), quiz = [];
   (spec.scenes||[]).forEach(s=>{
@@ -4393,11 +4397,11 @@ async function esqRead(n, parte){
   try{ all = await esqLoad(n); }catch(e){ root.innerHTML = '<div class="er-msg">No se pudo cargar el esquema. Comprueba la conexión.</div>'; return; }
   if ($("#esqr").hidden) return;
   root.textContent = "";
-  const reg = parts.filter(x=>!x.repaso).length;
+  const reg = parts.filter(x=>!x.repaso&&!x.clase).length;
   parts.forEach((x,k)=>{
     const spec = all[esqKey(x.src)]; if (!spec) return;
     root.append(rdPista(x, spec, k, reg));
-    nav.append(el("button",{"data-p":x.parte,text:x.repaso ? "Repaso" : "Parte "+x.parte,onclick:()=>{ const t = $("#rd-"+x.parte); if (t) sc.scrollTo({top:t.offsetTop - 6, behavior:"smooth"}); }}));
+    nav.append(el("button",{"data-p":x.parte,text:pLbl(x),onclick:()=>{ const t = $("#rd-"+x.parte); if (t) sc.scrollTo({top:t.offsetTop - 6, behavior:"smooth"}); }}));
   });
   nav.hidden = nav.children.length < 2;
   root.querySelectorAll('.ap-body > .ap-x:first-child').forEach(e=>e.remove());
@@ -5822,12 +5826,16 @@ function startSup(ex){
     }});
 }
 /* psicotécnicos: páginas del cuadernillo como imágenes + hoja de respuestas */
-const SUPPS = {urls:[], tick:null, live:false};
+const SUPPS = {urls:[], tick:null, live:false}, SUPPK = {};
+// cada imagen lleva 2 páginas, una encima de otra: se baja una vez y se muestra la mitad que toca
+function supPack(url){ if (!SUPPK[url]) SUPPK[url] = fetch(url).then(r=>r.ok ? r.blob() : Promise.reject()).catch(e=>{ delete SUPPK[url]; throw e; }); return SUPPK[url]; }
+const supPg = (ex, k, i) => { const sh = ex[k+"sheets"]; if (!sh) return ex["p"+k][i]; const n = ex["p"+k].length; return {sheet:sh[i>>1], half:i&1, n: (i>>1)*2+1<n ? 2 : 1}; };
 function supPsStop(){ clearInterval(SUPPS.tick); SUPPS.tick = null; SUPPS.live = false; SUPPS.urls.forEach(u=>URL.revokeObjectURL(u)); SUPPS.urls = []; }
 function supImg(src, alt){
   const im = el("img",{alt, class:"sp-img", loading:"lazy"});
   const ph = el("div",{class:"sp-ph"},[im]);
-  const load = ()=>fetch(src).then(r=>r.ok ? r.blob() : Promise.reject()).then(b=>{ const u = URL.createObjectURL(b); SUPPS.urls.push(u); im.src = u; ph.classList.add("ok"); }).catch(()=>{ ph.append(el("p",{class:"muted",text:"No se pudo cargar la página. Revisa la conexión."})); });
+  if (typeof src!=="string" && src.n>1){ im.style.height = "200%"; im.style.objectFit = "fill"; if (src.half) im.style.transform = "translateY(-50%)"; }
+  const load = ()=>(typeof src==="string" ? fetch(src).then(r=>r.ok ? r.blob() : Promise.reject()) : supPack(src.sheet)).then(b=>{ const u = URL.createObjectURL(b); SUPPS.urls.push(u); im.src = u; ph.classList.add("ok"); }).catch(()=>{ ph.append(el("p",{class:"muted",text:"No se pudo cargar la página. Revisa la conexión."})); });
   if ("IntersectionObserver" in window){ const io = new IntersectionObserver(es=>{ if (es.some(e=>e.isIntersecting)){ io.disconnect(); load(); } }, {rootMargin:"1200px"}); io.observe(ph); } else load();
   return ph;
 }
@@ -5849,7 +5857,7 @@ function supPsRun(ex){
   let cur = 0, zoom = false;
   const timerEl = el("span",{class:"timer"});
   const pages = el("div",{class:"sp-pages"});
-  const pEls = ex.pq.map((src,i)=>{ const d = supImg(src, "Página "+(i+1)); d.dataset.pg = i; pages.append(d); return d; });
+  const pEls = ex.pq.map((_,i)=>{ const d = supImg(supPg(ex,"q",i), "Página "+(i+1)); d.dataset.pg = i; pages.append(d); return d; });
   const zoomB = el("button",{class:"btn",text:"Ampliar",onclick:()=>{ zoom = !zoom; pages.classList.toggle("zoom", zoom); zoomB.textContent = zoom ? "Reducir" : "Ampliar"; }});
   const done = el("button",{class:"btn primary",text:"Entregar",onclick:()=>{ const nb = ans.filter(a=>a<0).length; if (!nb || confirmInline()) finish(false); }});
   const quit = el("button",{class:"btn",text:"Salir",onclick:()=>finish(true)});
@@ -5898,14 +5906,14 @@ function supPsRun(ex){
       aborted ? el("div",{class:"feedback bad",text:"Simulacro abandonado: se corrige lo que marcaste."}) : null
     ]);
     const solBox = el("div",{class:"sp-sol"});
-    const showSol = k=>{ solBox.textContent = ""; solBox.append(el("h3",{text:"Explicación del ejercicio "+(k+1)}), supImg(ex.ps[ex.exs[k]], "Solución"), el("p",{class:"muted",text:"Si no ves el ejercicio en esta página, está en la siguiente: usa «Ver todas las soluciones»."})); solBox.scrollIntoView({behavior:"smooth"}); };
+    const showSol = k=>{ solBox.textContent = ""; solBox.append(el("h3",{text:"Explicación del ejercicio "+(k+1)}), supImg(supPg(ex,"s",ex.exs[k]), "Solución"), el("p",{class:"muted",text:"Si no ves el ejercicio en esta página, está en la siguiente: usa «Ver todas las soluciones»."})); solBox.scrollIntoView({behavior:"smooth"}); };
     const tb = el("table",{class:"hist"});
     tb.append(el("tr",{},[el("th",{text:"Ej."}),el("th",{text:"Tu respuesta"}),el("th",{text:"Correcta"}),el("th",{text:""})]));
     ans.forEach((a,k)=>{ if (a===key[k]) return;
       tb.append(el("tr",{},[el("td",{text:k+1}), el("td",{text:a<0?"en blanco":L[a], style:a<0?"color:var(--muted)":"color:var(--bad)"}), el("td",{text:L[key[k]],style:"font-weight:600"}), el("td",{},[el("button",{class:"btn",text:"Ver explicación",onclick:()=>showSol(k)})])])); });
     p.append(el("h3",{text:(w+b) ? "Fallos y en blanco ("+(w+b)+")" : "¡Sin fallos!"}), (w+b) ? el("div",{class:"scroll"},[tb]) : null, solBox);
     const all = el("div",{class:"sp-pages",hidden:true});
-    const allB = el("button",{class:"btn",text:"Ver todas las soluciones",onclick:()=>{ if (!all.childElementCount) ex.ps.forEach((src,i)=>all.append(supImg(src,"Solución "+(i+1)))); all.hidden = !all.hidden; allB.textContent = all.hidden ? "Ver todas las soluciones" : "Ocultar soluciones"; }});
+    const allB = el("button",{class:"btn",text:"Ver todas las soluciones",onclick:()=>{ if (!all.childElementCount) ex.ps.forEach((_,i)=>all.append(supImg(supPg(ex,"s",i),"Solución "+(i+1)))); all.hidden = !all.hidden; allB.textContent = all.hidden ? "Ver todas las soluciones" : "Ocultar soluciones"; }});
     p.append(el("div",{class:"row"},[el("button",{class:"btn primary",text:"Repetir",onclick:()=>startSupPsico(ex)}), allB, el("button",{class:"btn",text:"Volver",onclick:()=>{ supPsStop(); host.textContent=""; menu.hidden=false; renderSup(); updateBack(); }})]), all);
     host.append(p); window.scrollTo(0,0); updateBack();
   }
