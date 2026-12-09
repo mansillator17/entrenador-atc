@@ -1033,8 +1033,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .sp-warn{background:var(--warn-bg);color:var(--warn)}
 .sp-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px;align-items:start;margin-top:12px}
 .sp-pages{display:flex;flex-direction:column;gap:12px;min-width:0;overflow-x:auto}
-.sp-ph{background:#fff;border-radius:var(--r-sm);border:1px solid var(--line);min-height:240px;overflow:hidden}
-.sp-ph.ok{min-height:0}
+.sp-ph{background:#fff;border-radius:var(--r-sm);border:1px solid var(--line);aspect-ratio:1300/1837;overflow:hidden}
 .sp-img{display:block;width:100%;height:auto}
 .sp-pages.zoom .sp-ph{width:200%;max-width:none}
 .sp-pages.zoom{overflow-x:auto}
@@ -1118,7 +1117,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
     <div class="tiles">
       <button class="tile featured" data-go="simulacro" data-icon="clock"><b>Simulacro Fase 1 completo</b><span>Temario, inglés y aptitudes seguidos, con los tiempos de 2026 y −0,33 por error.</span></button>
       <button class="tile" data-go="examenes" data-icon="check"><b>Exámenes reales</b><span>Fase 1 de 2024 a 2026 e inglés de 2018, tal cual, con explicación.</span></button>
-      <button class="tile" data-go="supera" data-icon="layers"><b>Simulacros de Supera</b><span>5 de teoría, 3 de inglés y 3 de psicotécnicos de tu curso de ThePower, con clave y explicación.</span></button>
+      <button class="tile" data-go="supera" data-icon="layers"><b>Simulacros de Supera</b><span>5 de teoría, 5 de inglés y 5 de psicotécnicos de tu curso de ThePower, con clave y explicación.</span></button>
       <button class="tile" id="simApt75" data-icon="calc"><b>Simulacro de aptitudes</b><span>120 ítems en 75 minutos, como la prueba de 2026.</span></button>
     </div>
   </section>
@@ -5776,7 +5775,7 @@ function startExr(ex){
 }
 
 /* --- simulacros de Supera / ThePower (examenes.json, tipos sup_*) --- */
-const SUP_T = [["sup_teoria","Teoría (50 preguntas · 60 min)","book"],["sup_ingles","Inglés (20 preguntas · 20 min)","globe"],["sup_psico","Psicotécnicos (75 ejercicios · 75 min)","head"]];
+const SUP_T = [["sup_teoria","Teoría (50 preguntas · 60 min)","book"],["sup_ingles","Inglés (20 preguntas · 20 min)","globe"],["sup_psico","Psicotécnicos (75-76 ejercicios · 75-76 min)","head"]];
 function supQid(ex, p){ return ex.tipo==="sup_teoria" ? "s"+p.n+"-"+hsh(p.q) : "se-"+hsh(p.q+"|"+p.o[p.r]); }
 function supNorm(p){ const o = [p.o[p.r]].concat(p.o.filter((o,j)=>j!==p.r)); return {q:p.q, o, e:p.e, src:"supera", fix: p.o.some(x=>COMBO_RE.test(x.trim())) ? p.o.slice() : undefined}; }
 function supIndex(){
