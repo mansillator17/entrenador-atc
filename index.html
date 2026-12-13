@@ -1150,6 +1150,8 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-why{border-radius:10px;padding:8px 12px;font-size:.9rem}
 .dc-why.ok{background:var(--ok-bg)}.dc-why.bad{background:var(--bad-bg)}
 .dc-score{font-weight:700;font-size:1.05rem;text-align:center;padding:10px;border-radius:12px;background:var(--accent-soft)}
+.dc-listen{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--panel)}
+.dc-listen>div:first-child{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.dc-listen small{color:var(--muted)}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -5584,7 +5586,7 @@ function renderEnDC(){
   box.append(el("details",{class:"dc-more"},[el("summary",{text:"La Prueba B y el plan del curso"}),
     el("div",{class:"dc-pb"},[el("b",{text:pb.formula}), el("small",{text:pb.detalle}),
       el("div",{class:"dc-pbx"}, pb.ej.map(e=>el("div",{class:e[2]==="PASA"?"ok":"bad"},[el("span",{text:e[0]}), el("b",{text:e[1]}), el("small",{text:e[2]})]))),
-      el("p",{class:"dc-tip",text:pb.leccion})]),
+      el("p",{class:"dc-tip",text:pb.leccion}), pb.reserva ? el("p",{class:"muted",text:pb.reserva}) : null]),
     el("ol",{class:"dc-road"}, DCI.intro.curso.map(s=>el("li",{class:s.fecha<new Date().toISOString().slice(0,10)?"past":""},[el("b",{text:"Sesión "+s.n+" · "+dcFecha(s.fecha)+" · "+s.dur}), el("span",{text:s.temas})]))),
     el("p",{class:"muted",text:DCI.intro.normas})]));
 }
@@ -5656,7 +5658,8 @@ function dcLesson(c, body, step){
   const steps = [
     ["La idea", ()=>[
       ...L.idea.map(t=>el("p",{class:"dc-lead",text:t})),
-      el("div",{class:"dc-exam"},[el("small",{text:"Qué te van a preguntar"}), el("span",{text:L.examen})])]],
+      el("div",{class:"dc-exam"},[el("small",{text:"Qué te van a preguntar"}), el("span",{text:L.examen})]),
+      dcListen(L)]],
     ["Las reglas", ()=>L.claves.map((k,i)=>el("div",{class:"dc-rule"},[
       el("div",{class:"dc-rh"},[el("span",{class:"dc-num",text:String(i+1)}), el("b",{text:k.t}), el("span",{class:"dc-src",text:k.src})]),
       el("p",{text:k.es}),
@@ -5692,6 +5695,13 @@ function dcLesson(c, body, step){
     step>0 ? el("button",{class:"btn",onclick:()=>{ dcLesson(c, body, step-1); window.scrollTo(0,0); }},["← Anterior"]) : el("span"),
     step<steps.length-1 ? el("button",{class:"btn primary",onclick:()=>{ dcLesson(c, body, step+1); window.scrollTo(0,0); }},["Siguiente →"])
       : el("button",{class:"btn primary",onclick:dcClose},["Lección hecha ✓"])]));
+}
+function dcListen(L){
+  const x = L.audio && (AUD.en||[]).find(y=>y.parte===L.audio); if (!x) return null;
+  return el("div",{class:"dc-listen"},[
+    el("div",{},[el("b",{text:"Escúchala con esquema animado"}), el("small",{text:Math.round((x.seg||0)/60)+" min · Nico explica en español, los ejemplos en inglés británico; repite en voz alta en las pausas y test al final"})]),
+    el("div",{class:"row"},[x.esq ? el("button",{class:"btn primary",onclick:()=>esqOpen("en", x.parte)},["▶ Ver la lección"]) : el("button",{class:"btn primary",onclick:()=>plPlay("en", x.parte)},["▶ Escuchar"]),
+      x.esq ? el("button",{class:"btn",onclick:()=>esqRead("en", x.parte)},["Leer el esquema"]) : null])]);
 }
 function dcCheck(items){
   const out = [el("p",{class:"muted",text:"Seis preguntas rápidas. Toca una opción y verás al momento si es correcta y por qué."})];
