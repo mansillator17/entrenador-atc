@@ -1152,6 +1152,13 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-score{font-weight:700;font-size:1.05rem;text-align:center;padding:10px;border-radius:12px;background:var(--accent-soft)}
 .dc-listen{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--c);border-radius:14px;padding:12px 14px;background:var(--panel)}
 .dc-listen>div:first-child{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.dc-listen small{color:var(--muted)}
+.dc-feast{border-top:5px solid #0FA3A3;--c:#0FA3A3;gap:10px;margin-bottom:14px}
+.dc-feast h2{margin:2px 0}
+.dc-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
+.dc-ft.hot{border-color:var(--c)}
+.dc-ft h3{font-size:1.05rem}
+.dc-ft details summary{cursor:pointer;font-weight:600;color:var(--ink-2);margin-bottom:6px}
+.dc-flinks{flex-wrap:wrap;align-items:center;gap:6px}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -7668,6 +7675,70 @@ function renderF2Sec(){
   F2_SEC.forEach(([title, sub, refs])=>{ const list = el("div",{class:"mg-list"}); refs.map(f2Card).filter(Boolean).forEach(c=>list.append(c));
     box.append(el("div",{class:"hg-h"},[el("h2",{text:title}), el("span",{text:sub})]), list); });
 }
+/* --- Destino Control · ajustes de SkyTest (FEAST) y consejos de la clase del 10 dic 2026 --- */
+const DC_FEAST = {
+  intro:"Son los «Custom Settings» que David (FEAST y PDEA) os pasó para practicar en SkyTest. En cada prueba: Run test → Continue → Custom, y copia estos valores. La nota que da SkyTest depende de lo que tengas activado: un 40 % puede estar bien.",
+  next:"Para la próxima clase de FEAST: Coordinate System, Heading Conflicts y Multi-Attention. Matching Figure y Spot the Side, solo si te sobra tiempo.",
+  tests:[
+    {n:"Coordinate System", tag:"Para la próxima clase", hot:true, why:"Rumbos y headings sobre una cuadrícula: rotación (lo que giras desde donde miras) frente a rumbo (hacia dónde apuntas), y distancias con Pitágoras (diagonal de 10 NM ≈ 14).",
+     set:[["Tasks","20"],["Feedback","quitado (ponlo solo las primeras veces)"],["Question types","Distance (beeline) + Heading + Rotation, todas"],["Simultaneously","varying"],["Grid","6 × 6, líneas cada 10 NM, half steps"],["Flight path","additional point"],["Angles","solo pasos de 45° (en clase lo quitó y se lió: déjalo puesto)"],["Aircraft","visible · Targets visible + multiple"]],
+     app:["mg:rutas","mg:viraje","mg:rumbos"]},
+    {n:"Heading Conflicts", tag:"Para la próxima clase", hot:true, why:"Detectar qué aviones se apuntan entre sí. Solo hay conflicto si se apuntan exactamente; si no hay, no toques nada. SkyTest cuenta como conflicto vertical que coincidan a la vez por el medio.",
+     set:[["Tasks","40 (en clase, 20)"],["Feedback","quitado"],["Type of conflict","both (first vertical, then diagonal)"],["Aircraft density","medium"],["Show duration","4 s (en clase, 5 s)"],["Conflict frequency","medium"]],
+     app:["mg:radar"]},
+    {n:"Multi-Attention", tag:"Para la próxima clase", hot:true, why:"La que más recomendó: tres tareas a la vez (comparar figuras, comprobar operaciones y reaccionar a un sonido con la barra espaciadora). En la prueba real no hay tiempo límite por ítem: primero precisión, luego velocidad.",
+     set:[["Duration","10 min"],["Feedback","quitado"],["Figure comparison","sí · distinctiveness medium · hide figures automatically · auto play medium"],["Equations","sí · level medium"],["Audio task","sí · frequency medium"]],
+     app:["f2:f2_multi"]},
+    {n:"Learning and Applying Rules", tag:"Ajustes enviados", why:"Clasificar símbolos o números con reglas que cambian. Hay dos configuraciones: con símbolos de colores y con números.",
+     set:[["Duration","10 min · feedback quitado"],["Símbolos","Use colors · custom rules · formas y colores de color en los botones · las 6 reglas especiales"],["Números","sin colores · categorías sin color en los botones · reglas por categoría, suma de cifras, cifras que contiene / no contiene, par o impar · botones ordenados por valor"],["Ambas","regla adicional «sort as specific category» · reglas a la vista 8 s · 1 regla especial a la vez, siempre visible · cambio de regla normal · símbolos de referencia always · 2,5 s por respuesta"]],
+     app:["f2:f2_gonogo","mg:simbolos"]},
+    {n:"Matching Figure", tag:"Opcional", why:"Solo de velocidad: memorizar figuras y emparejarlas. Puede venir bien, pero no es prioritaria.",
+     set:[["Duration","10 min · feedback quitado"],["Upper figures","3 · complejidad medium · se ven 4 s"],["Rules","1 y 2 (igual a la de referencia y dos iguales en los cuatro huecos)"]],
+     app:["mg:pieza"]},
+    {n:"Spot the Side", tag:"Opcional", why:"Memoria y orientación espacial: ¿en qué mano está la figura? La persona puede estar de espaldas, de lado o boca abajo.",
+     set:[["Tasks","30 · feedback quitado"],["Stage","show person from the side additionally: de frente o espaldas, boca abajo y de lado"],["Formas en las manos","triángulo y hexágono · forma extra en los pies (no cuenta)"],["Question","negaciones posibles"]],
+     app:["f2:f2_rot"]}],
+  tips:[
+    "Feedback activado solo al principio, para entender la prueba. Para practicar de verdad, quítalo (en todas).",
+    "Primero hazlo bien y luego rápido. Un controlador es cuidadoso: en Multipass, cada segundo con una ficha mal ordenada resta puntos.",
+    "No mecanices el SkyTest: no es idéntico al examen real, y quien lo memoriza durante meses se encuentra otra cosa el día de la prueba.",
+    "La nota de SkyTest depende de los ajustes. Os dará un rango estimado de referencia."],
+  f2:[
+    ["DART (radar antiguo)","Ya no cae, pero se practica para dar rumbos y resolver conflictos. Es la primera prueba de FEAST 2 en clase."],
+    ["Radar nuevo","Guiar uno o varios aviones entre puntos siguiendo una ruta y evitando conflictos."],
+    ["Multipass (multicontrol en SkyTest)","Controlar la aproximación a un aeropuerto con fichas y tiempos. Se verá en varias sesiones. En el real el tiempo va en segundos, cada 30 s, y el escenario es más grande."],
+    ["FEAST 1","Este año no cae; sirve como calentamiento y para coger soltura con las pruebas por ordenador."]]
+};
+function dcF2Link(ref){
+  const [t,k] = ref.split(":");
+  const name = t==="mg" ? (MG_INFO.find(x=>x.id===k)||{}).name : (F2_INFO.find(x=>x[0]===k)||[])[1];
+  if (!name) return null;
+  return el("button",{class:"btn sm",onclick:()=>{ const c = f2Card(ref); c && c.click(); }},["▶ "+name]);
+}
+function dcFeastPanel(){
+  const D = DC_FEAST;
+  const p = el("div",{class:"panel dc-feast"},[
+    el("span",{class:"dc-kick",text:"Destino Control · FEAST en SkyTest"}),
+    el("h2",{text:"Tus ajustes de SkyTest"}),
+    el("p",{class:"muted",text:D.intro}),
+    el("p",{class:"dc-tip",text:D.next})]);
+  const g = el("div",{class:"dc-fgrid"});
+  D.tests.forEach(t=>{
+    const links = t.app.map(dcF2Link).filter(Boolean);
+    g.append(el("div",{class:"dc-card dc-ft"+(t.hot?" hot":"")},[
+      el("div",{class:"row",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},[el("h3",{text:t.n}), el("span",{class:"chip"+(t.hot?" bad":""),text:t.tag})]),
+      el("p",{class:"muted",style:"margin:0",text:t.why}),
+      el("details",{},[el("summary",{text:"Ajustes (Custom Settings)"}),
+        el("div",{class:"dc-tbl"}, t.set.map(r=>el("div",{class:"dc-tr",style:"--n:2"},[el("span",{class:"k",text:r[0]}), el("span",{text:r[1]})])))]),
+      links.length ? el("div",{class:"row dc-flinks"},[el("small",{class:"muted",text:"Entrena lo mismo en la app:"}), ...links]) : null]));
+  });
+  p.append(g,
+    el("details",{class:"dc-more"},[el("summary",{text:"Consejos de David (clase del 10 dic)"}), el("ul",{class:"dc-notes"}, D.tips.map(x=>el("li",{text:x})))]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Lo que viene: las pruebas de FEAST 2"}), el("div",{class:"dc-tbl"}, D.f2.map(r=>el("div",{class:"dc-tr",style:"--n:2"},[el("span",{class:"k",text:r[0]}), el("span",{text:r[1]})])))]));
+  return p;
+}
+{ const _r = renderF2Sec; renderF2Sec = function(){ _r(); const box = $("#f2Games"); if (box) box.prepend(dcFeastPanel()); }; }
+
 { const _hub = hubGames; hubGames = function(v){ if (v === "fase2") return renderF2Sec(); return _hub(v); }; }
 { const _rp = renderF2Prog; renderF2Prog = function(){ _rp(); renderF2Sec(); }; }
 HUB_GAMES.psico[1] = ["abstracto","espacial","atencion","memoria"];
