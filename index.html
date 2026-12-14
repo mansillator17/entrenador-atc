@@ -1159,6 +1159,16 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-ft h3{font-size:1.05rem}
 .dc-ft details summary{cursor:pointer;font-weight:600;color:var(--ink-2);margin-bottom:6px}
 .dc-flinks{flex-wrap:wrap;align-items:center;gap:6px}
+@media (max-width:620px){
+  .parts button{grid-template-columns:auto minmax(0,1fr);row-gap:4px}
+  .parts button>.muted{grid-column:2}
+}
+.parts .pt{overflow-wrap:break-word}
+.dc-aud{display:flex;flex-direction:column;gap:8px}
+.dc-arow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--panel)}
+.dc-arow>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dc-arow small{color:var(--muted)}
+@media (max-width:620px){.dc-arow{grid-template-columns:1fr 1fr}.dc-arow>div{grid-column:1/-1}}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -1435,6 +1445,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
   <!-- INGLÉS -->
   <section class="view" id="v-ingles" hidden>
     <div class="panel" id="enDC" hidden></div>
+    <div class="panel" id="enAudio" hidden></div>
     <div class="panel" id="enGap"></div>
     <div class="panel" id="enC1"></div>
     <div class="panel" id="enLoop"></div>
@@ -1444,7 +1455,6 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
       <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="listenMode" style="margin-top:4px"> <span>Modo escucha en colaciones (te lo lee una voz y no ves el texto hasta responder)</span></label>
       <p class="note" id="ttsNote" hidden>La voz no está disponible en este navegador. El ejercicio se muestra en texto.</p>
     </div>
-    <div class="panel" id="enAudio" hidden></div>
     <div class="hubgames" id="enGames"></div>
     <div id="enRun"></div>
   </section>
@@ -4152,7 +4162,7 @@ function audMin(n){ return Math.round((AUD[n]||[]).reduce((a,x)=>a+(x.seg||0),0)
 function mmss(x){ x = Math.max(0, Math.floor(x||0)); const h = Math.floor(x/3600), m = Math.floor(x%3600/60), s2 = x%60; return (h? h+":"+String(m).padStart(2,"0") : m)+":"+String(s2).padStart(2,"0"); }
 async function loadAudios(){
   try{ const r = await fetch("audios.json"); AUD = r.ok ? await r.json() : {}; }catch(e){ AUD = {}; }
-  renderTemas(); renderHoyTema(); renderEnAudio(); try{ renderHoy(); }catch(e){}
+  renderTemas(); renderHoyTema(); renderEnAudio(); try{ renderEnDC(); }catch(e){} try{ renderHoy(); }catch(e){}
 }
 function audName(n){ return n==="en" ? "Inglés aeronáutico" : "Tema "+n; }
 function renderEnAudio(){
@@ -4161,8 +4171,8 @@ function renderEnAudio(){
   box.hidden = !parts.length; if (!parts.length) return;
   box.textContent = "";
   const p = audioPanel({n:"en"});
-  p.querySelector("h3").textContent = "Escuchar: inglés aeronáutico";
-  p.querySelector("p").textContent = parts.length+" partes, "+audMin("en")+" min. Controlador y piloto en inglés con pausas para que repitas en voz alta: ideal para el trayecto.";
+  p.querySelector("h3").textContent = "Escuchar con esquema: clases de Destino Control e inglés aeronáutico";
+  p.querySelector("p").textContent = parts.length+" pistas, "+audMin("en")+" min. Las partes 10 a 13 son las clases de Destino Control; la 1 a la 9, fraseología e inglés C1. Pulsa «Esquema» para verlas animadas y «Descargar» para tenerlas sin conexión.";
   box.append(...p.childNodes);
 }
 function audioPanel(t){
@@ -4291,7 +4301,7 @@ if (matchMedia("(min-width:900px)").matches) plOpen(true);
 /* el mini-reproductor va justo encima de la barra de abajo, mida lo que mida (zona segura del iPhone incluida) */
 function bnavH(){ const b = $("#bnav"); const h = b && b.offsetHeight; document.documentElement.style.setProperty("--bnavh", (h||0)+"px"); }
 window.addEventListener("resize", bnavH); bnavH(); setTimeout(bnavH, 300);
-au.addEventListener("ended", ()=>{ plStore(true); renderTemas(); renderHoyTema(); renderEnAudio(); try{ renderHoy(); }catch(e){} if ((AUD[PL.n]||[]).some(y=>y.parte===PL.parte+1)) setTimeout(plNext, 1500); });
+au.addEventListener("ended", ()=>{ plStore(true); renderTemas(); renderHoyTema(); renderEnAudio(); try{ renderEnDC(); }catch(e){} try{ renderHoy(); }catch(e){} if ((AUD[PL.n]||[]).some(y=>y.parte===PL.parte+1)) setTimeout(plNext, 1500); });
 au.addEventListener("error", ()=>{ if (PL.src && au.getAttribute("src")) $("#plTitle").textContent = "No se pudo cargar el audio. Comprueba la conexión."; });
 $("#plSeek").addEventListener("input", e=>{ e.target.dragging = true; if (au.duration) $("#plTime").textContent = mmss(au.duration*e.target.value/1000)+" / "+mmss(au.duration); });
 $("#plSeek").addEventListener("change", e=>{ e.target.dragging = false; if (au.duration) au.currentTime = au.duration*e.target.value/1000; });
@@ -5575,6 +5585,29 @@ function renderEnDC(){
       list,
       el("div",{class:"row"},[el("a",{class:"btn",href:dd.pdf,target:"_blank",rel:"noopener",text:"Abrir la ficha (PDF)"})])]));
   });
+  // clases en audio con esquema
+  const aud = DCI.clases.map(c=>[c, c.leccion && (AUD.en||[]).find(y=>y.parte===c.leccion.audio)]).filter(a=>a[1]);
+  if (aud.length){
+    const dl = el("button",{class:"btn sm",text:"⤓ Descargar las "+aud.length});
+    const card = el("div",{class:"dc-card"},[
+      el("div",{class:"row",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},[el("h3",{text:"Clases en audio con esquema"}), offCan() ? dl : null]),
+      el("p",{class:"muted",style:"margin:0",text:"Una por clase: Nico explica, repites los ejemplos en voz alta y test al final. «Ver» abre el esquema animado con el audio; «Leer», el esquema en papel."}),
+      el("div",{class:"dc-aud"}, aud.map(([c,x])=>el("div",{class:"dc-arow",style:"--c:"+c.color},[
+        el("div",{},[el("b",{text:c.titulo+" · "+c.es}), el("small",{text:"Lección "+(x.parte-9)+" de 4 · "+mmss(x.seg)+(audState(x.src).done?" · ✓ escuchada":"")})]),
+        el("button",{class:"btn primary sm",onclick:()=>esqOpen("en", x.parte)},["▶ Ver"]),
+        el("button",{class:"btn sm",onclick:()=>esqRead("en", x.parte)},["Leer"])])))]);
+    box.append(card);
+    if (offCan()) (async ()=>{
+      const cch = await caches.open("atc-audio-v2"), us = aud.map(a=>absU(a[1].src));
+      const paint = async ()=>{ let have = 0; for (const u of us) if (await cch.match(u)) have++;
+        dl.disabled = false; dl.textContent = have===us.length ? "✓ En el móvil" : "⤓ Descargar las "+us.length;
+        dl.onclick = have===us.length ? null : async ()=>{ dl.disabled = true;
+          for (let k=0; k<us.length; k++){ dl.textContent = "Bajando "+(k+1)+" de "+us.length+"…";
+            try{ if (!(await cch.match(us[k]))){ const r = await fetch(us[k], {cache:"no-store"}); if (r.ok) await cch.put(us[k], r); } }
+            catch(e){ dl.textContent = "Sin conexión. Reintentar"; dl.disabled = false; return; } }
+          paint(); }; };
+      paint(); })();
+  }
   // clases
   const g = el("div",{class:"dc-grid"});
   DCI.clases.forEach(c=>{
@@ -7766,16 +7799,19 @@ if ("serviceWorker" in navigator) {
   // versión nueva: se busca al abrir y al volver a la app; si llega en los primeros segundos se recarga sola,
   // si no, al volver a la app (para no cortar un test a medias)
   var t0 = Date.now(), had = !!navigator.serviceWorker.controller, pend = false;
+  // nunca más de 2 recargas automáticas por minuto: evita el bucle de «cargando y parpadeos»
+  function reloadOnce(){ try{ var k = "atc-reloads", a = JSON.parse(sessionStorage.getItem(k)||"[]").filter(function(t){ return Date.now()-t < 60000; });
+    if (a.length >= 2) return; a.push(Date.now()); sessionStorage.setItem(k, JSON.stringify(a)); }catch(e){ return; } location.reload(); }
   navigator.serviceWorker.addEventListener("controllerchange", function(){
     if (!had){ had = true; return; }
-    if (Date.now() - t0 < 20000) location.reload(); else pend = true;
+    if (Date.now() - t0 < 20000) reloadOnce(); else pend = true;
   });
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(function(reg){
-    navigator.serviceWorker.ready.then(function(){ if (!navigator.serviceWorker.controller) location.reload(); });
+    navigator.serviceWorker.ready.then(function(){ if (!navigator.serviceWorker.controller) reloadOnce(); });
     reg.update().catch(function(){});
     document.addEventListener("visibilitychange", function(){
       if (document.visibilityState !== "visible") return;
-      if (pend) location.reload(); else reg.update().catch(function(){});
+      if (pend){ pend = false; reloadOnce(); } else reg.update().catch(function(){});
     });
   }).catch(function(){});
 }
