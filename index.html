@@ -1169,6 +1169,14 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-arow>div{display:flex;flex-direction:column;gap:2px;min-width:0}
 .dc-arow small{color:var(--muted)}
 @media (max-width:620px){.dc-arow{grid-template-columns:1fr 1fr}.dc-arow>div{grid-column:1/-1}}
+.dc-esq .dc-tr span.f{font-weight:600}
+.dc-esq .dc-tr span.x{font-style:italic;color:var(--ink-2)}
+.dc-esq .dc-tr{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,1.2fr)}
+.dc-fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.dc-fix>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
+.dc-fix .x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.dc-fix .v{color:var(--ok);font-weight:600}
+@media (max-width:620px){.dc-esq .dc-tr{grid-template-columns:1fr}}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -4537,7 +4545,10 @@ $("#erScroll").addEventListener("scroll", ()=>{ if (!rdNav.r) rdNav.r = requestA
 function esqReadClose(){ $("#esqr").hidden = true; document.body.classList.remove("sheet-open"); $("#erRoot").textContent = ""; }
 $("#erClose").addEventListener("click", esqReadClose);
 addEventListener("keydown", e=>{ if (e.key==="Escape" && !$("#esqr").hidden){ e.preventDefault(); esqReadClose(); } });
-$("#evRead").addEventListener("click", e=>{ e.stopPropagation(); const n = PL.n, p = PL.parte; esqClose(); esqRead(n, p); });
+$("#evRead").addEventListener("click", e=>{ e.stopPropagation(); const n = PL.n, p = PL.parte; esqClose();
+  const dc = n==="en" && DCI && DCI.clases.find(c=>c.leccion && c.leccion.audio===p);
+  if (dc){ try{ show("ingles"); }catch(err){} dcOpen(dc.id, "esquema"); return; }
+  esqRead(n, p); });
 function esqPoke(){ const v = $("#esqv"); v.classList.remove("idle"); clearTimeout(ESQ.idle); ESQ.idle = setTimeout(()=>{ if (!au.paused) v.classList.add("idle"); }, 3000); }
 function esqOpen(n, parte){
   const x = (AUD[n]||[]).find(y=>y.parte===parte); if (!x) return;
@@ -5595,7 +5606,7 @@ function renderEnDC(){
       el("div",{class:"dc-aud"}, aud.map(([c,x])=>el("div",{class:"dc-arow",style:"--c:"+c.color},[
         el("div",{},[el("b",{text:c.titulo+" · "+c.es}), el("small",{text:"Lección "+(x.parte-9)+" de 4 · "+mmss(x.seg)+(audState(x.src).done?" · ✓ escuchada":"")})]),
         el("button",{class:"btn primary sm",onclick:()=>esqOpen("en", x.parte)},["▶ Ver"]),
-        el("button",{class:"btn sm",onclick:()=>esqRead("en", x.parte)},["Leer"])])))]);
+        el("button",{class:"btn sm",onclick:()=>dcOpen(c.id,"esquema")},["Leer"])])))]);
     box.append(card);
     if (offCan()) (async ()=>{
       const cch = await caches.open("atc-audio-v2"), us = aud.map(a=>absU(a[1].src));
@@ -5642,7 +5653,7 @@ function dcOpen(id, tab){
   const c = DCI.clases.find(x=>x.id===id); if (!c) return;
   DCVIEW = id; tab = tab || "leccion";
   const host = $("#enRun"); host.textContent = ""; $("#enMenu").hidden = true;
-  const tabs = [["leccion","Lección"],["teoria","Teoría"],["warm","Warm-up"],["practica","Transforma"],["trampas","Trampas"],["mini","Mini-test"]];
+  const tabs = [["leccion","Lección"],["esquema","Esquema"],["teoria","Teoría"],["warm","Warm-up"],["practica","Transforma"],["trampas","Trampas"],["mini","Mini-test"]];
   const seg = el("div",{class:"seg dc-seg"}, tabs.map(t=>el("button",{"aria-pressed":String(t[0]===tab),onclick:()=>dcOpen(id,t[0])},[t[1]])));
   const p = el("div",{class:"panel dc-view",style:"--c:"+c.color},[
     el("div",{class:"row",style:"justify-content:space-between;align-items:flex-start"},[
@@ -5652,6 +5663,7 @@ function dcOpen(id, tab){
   host.append(p);
   const body = el("div",{class:"dc-body"}); p.append(body);
   if (tab==="leccion"){ dcLesson(c, body, 0); }
+  else if (tab==="esquema"){ dcEsqRead(c, body); }
   else if (tab==="teoria"){
     c.teoria.forEach(t=>{
       const tb = el("div",{class:"dc-tbl"});
@@ -5741,7 +5753,20 @@ function dcListen(L){
   return el("div",{class:"dc-listen"},[
     el("div",{},[el("b",{text:"Escúchala con esquema animado"}), el("small",{text:Math.round((x.seg||0)/60)+" min · Nico explica en español, los ejemplos en inglés británico; repite en voz alta en las pausas y test al final"})]),
     el("div",{class:"row"},[x.esq ? el("button",{class:"btn primary",onclick:()=>esqOpen("en", x.parte)},["▶ Ver la lección"]) : el("button",{class:"btn primary",onclick:()=>plPlay("en", x.parte)},["▶ Escuchar"]),
-      x.esq ? el("button",{class:"btn",onclick:()=>esqRead("en", x.parte)},["Leer el esquema"]) : null])]);
+      el("button",{class:"btn",onclick:()=>dcOpen(DCVIEW,"esquema")},["Leer el esquema"])])]);
+}
+function dcEsqRead(c, body){
+  const L = c.leccion||{};
+  if (!L.esq){ body.append(el("p",{class:"muted",text:"Esquema no disponible."})); return; }
+  body.append(el("p",{class:"muted",text:"Todo de un vistazo: la regla, la fórmula y un ejemplo. Para repasar justo antes de la clase o del test."}));
+  const tb = el("div",{class:"dc-tbl dc-esq"},[el("div",{class:"dc-tr dc-th",style:"--n:3"},[el("span",{text:"Regla"}), el("span",{text:"Fórmula"}), el("span",{text:"Ejemplo"})])]);
+  L.esq.forEach(r=>tb.append(el("div",{class:"dc-tr",style:"--n:3"},[el("span",{class:"k",text:r[0]}), el("span",{class:"f",text:r[1]}), el("span",{class:"x",text:r[2]})])));
+  body.append(tb);
+  const fx = (L.profe||[]).flatMap(p=>(p.ej||[]).filter(e=>e.startsWith("✗")));
+  if (fx.length) body.append(el("section",{class:"dc-sec"},[el("h3",{text:"Lo que corrigió el profe"}),
+    el("div",{class:"dc-fix"}, fx.map(e=>{ const [a,b] = e.split("→"); return el("div",{},[el("span",{class:"x",text:a.replace("✗","").trim()}), b ? el("span",{class:"v",text:b.replace("✓","").trim()}) : null]); }))]));
+  const x = L.audio && (AUD.en||[]).find(y=>y.parte===L.audio);
+  if (x) body.append(el("div",{class:"row"},[el("button",{class:"btn primary",onclick:()=>esqOpen("en", x.parte)},["▶ Ver la lección con audio"])]));
 }
 function dcCheck(items){
   const out = [el("p",{class:"muted",text:"Seis preguntas rápidas. Toca una opción y verás al momento si es correcta y por qué."})];
