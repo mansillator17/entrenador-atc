@@ -309,7 +309,7 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .hubtiles .tile .ico{grid-row:1 / 3}
 .hubtiles .tile b{align-self:end}
 .hubtiles .tile span:not(.ico){align-self:start}
-#v-psico:has(#psicoRun > *) #psicoGames,#v-ingles:has(#enRun .panel) #enGames{display:none}
+#v-psico:has(#psicoRun > *) #psicoGames,#v-psico:has(#psicoRun > *) #psicoDC,#v-ingles:has(#enRun .panel) #enGames{display:none}
 .appbar .gear{border:0;background:var(--panel);box-shadow:var(--shadow);border-radius:99px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);cursor:pointer}
 .appbar .gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .appbar .gear.off{visibility:hidden}
@@ -1405,6 +1405,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 
   <!-- PSICOTÉCNICOS -->
   <section class="view" id="v-psico" hidden>
+    <div class="panel dc-feast" id="psicoDC"></div>
     <div class="panel" id="psicoMenu">
       <h2>Psicotécnicos</h2>
       <p class="muted">Ejercicios generados al azar, sin fin. Práctica en bloques de 10 con tiempo por ítem; simulacro corto de 24 ítems en 12 minutos y simulacro de aptitudes de 75 minutos como el examen.</p>
@@ -7797,6 +7798,55 @@ function dcFeastPanel(){
 }
 { const _r = renderF2Sec; renderF2Sec = function(){ _r(); const box = $("#f2Games"); if (box) box.prepend(dcFeastPanel()); }; }
 
+/* --- Destino Control · psicotécnicos (clase de Toño del 15 dic 2026: matrices de Raven y corrección de series) --- */
+const DC_PSICO = {
+  deb:{fecha:"2026-12-17", t:"Deberes para el jueves 17 dic (clase con Toño)", items:[
+    ["psi1217-tarea","Tarea: 100 matrices de Raven","Con una mini explicación en cada una: valen 3 palabras, tipo «gira 90»."],
+    ["psi1217-exam","Examen: 50 matrices","Solo si da tiempo; se corregirá más adelante."]],
+    nota:"Dudas de NIP Code: haz captura en el momento (la aplicación las borra) y llévalas a clase."},
+  matrices:[
+    ["Raven (progresivas)","Como una serie, pero la lógica se cumple por FILA y por COLUMNA.","Fila: gira 90° a la derecha · columna: 90° a la izquierda."],
+    ["Trampa del mosaico","No completes el dibujo porque «quede bonito»: comprueba la regla.","Si solo encaja como mosaico, es la trampa."],
+    ["Superposición","Suma o resta visual de dos casillas. Colorea lo que se repite y lo que no.","Resultado = lo que NO se repite."],
+    ["Variante","1.ª casilla = 2.ª + 3.ª.","Busca la suma en otro orden."]],
+  series:[
+    ["Contar","Líneas, puntos o segmentos primero: descarta rápido."],
+    ["Numerar posiciones","1-2-3-4; mismo número a figuras iguales aunque estén giradas."],
+    ["Separar elementos","Sigue cada uno por su cuenta (agujas, bolas, cuadrados)."],
+    ["Alternar","Primero el movimiento; alterna empezando desde la interrogación. Bien en series y órbitas; en trayectorias, cuidado."],
+    ["Lo simple manda","+1, +2, +3 solo si está muy marcado."],
+    ["Fuera hipótesis","Si tu respuesta no está en las opciones, descártala y mira otro elemento."],
+    ["Lo tapado","Lo que «desaparece» puede estar debajo de otra figura."],
+    ["Trayectorias","Lo que sale por un lado de la cuadrícula reaparece por el otro."],
+    ["Analogías","Piensa «mismo color / distinto color», no «pasa a gris». No inventes giros."],
+    ["Atascado","Busca otra forma de verlo."]],
+  corr:[["Examen 27","B","Simetría en todos los ejes"],["Examen 28","Impugnado","Ambiguo: valen B y D"],["Examen 33","C","Segmentos 4, 3, 2, 1 y vuelta a subir: toca 4"],
+    ["Examen 40","C","El triángulo se achata (dos lógicas sirven)"],["Examen 43","8 líneas sin bola","+2 líneas y alterna con / sin bola"],["Tarea 57","B","Numerar 1-2-3-4-3-2-1; gira 90°"],
+    ["Tarea 84","E","Órbita: alternar; hay triángulos tapados"],["87","C","Gira +1, +2, +3, +4, +5 y cruza cambiando de color"],["90","B","Separar las dos agujas"]],
+  enaire:"Para ENAIRE: no esperes ejercicios tan ambiguos como algunos de NIP Code, y no hace falta saber ajedrez (observa la trayectoria y repítela)."
+};
+function dcTbl(rows, cols){ const n = cols.length;
+  return el("div",{class:"dc-tbl dc-esq"},[el("div",{class:"dc-tr dc-th",style:"--n:"+n}, cols.map(c=>el("span",{text:c}))),
+    ...rows.map(r=>el("div",{class:"dc-tr",style:"--n:"+n}, r.map((x,j)=>el("span",{class:j===0?"k":j===1?"f":"x",text:x}))))]); }
+function dcPsiGame(id){ const g = MG_INFO.find(x=>x.id===id); if (!g) return; MG_FROM = "psico"; PARENT.juegos = "psico"; TITLES.juegos = g.name; show("juegos"); mgIntro(g); $("#appTitle").textContent = $("#pgTitle").textContent = g.name; }
+function renderPsicoDC(){
+  const box = $("#psicoDC"); if (!box) return; box.textContent = "";
+  const D = DC_PSICO, st = dcDeb(), done = D.deb.items.filter(x=>st[x[0]]).length;
+  const list = el("div",{class:"dc-deb"});
+  D.deb.items.forEach(x=>{ const cb = el("input",{type:"checkbox"}); cb.checked = !!st[x[0]];
+    cb.addEventListener("change", ()=>{ dcDebSet(x[0], cb.checked); renderPsicoDC(); });
+    list.append(el("label",{class:"dc-debi"+(st[x[0]]?" on":"")},[cb, el("span",{},[el("b",{text:x[1]}), el("small",{text:x[2]})])])); });
+  box.append(el("span",{class:"dc-kick",text:"Destino Control · psicotécnicos"}), el("h2",{text:"Matrices de Raven y series"}),
+    el("div",{class:"dc-card dc-hw"},[el("div",{class:"row",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},[el("h3",{text:D.deb.t}),
+      el("span",{class:"chip "+(done===D.deb.items.length?"ok":"bad"),text:done+" / "+D.deb.items.length})]), list, el("p",{class:"muted",style:"margin:0",text:D.deb.nota})]),
+    el("section",{class:"dc-sec"},[el("h3",{text:"Esquema · Matrices"}), dcTbl(D.matrices, ["Tipo","Regla","Ojo"])]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Lo que dijo el profe · series"}), dcTbl(D.series, ["Truco","Cómo"])]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Ejercicios corregidos en clase"}), dcTbl(D.corr, ["Ejercicio","Solución","Clave"]), el("p",{class:"muted",text:"No se dijo si el 87 y el 90 son de la tarea o del examen."})]),
+    el("p",{class:"dc-tip",text:D.enaire}),
+    el("div",{class:"row"},[el("button",{class:"btn primary sm",onclick:()=>dcPsiGame("giros")},["▶ Practicar abstracto: Giros"]),
+      el("button",{class:"btn sm",onclick:()=>dcPsiGame("casillas")},["▶ Casillas con puntos"])]));
+}
+{ const _hub2 = hubGames; hubGames = function(v){ if (v === "psico") try{ renderPsicoDC(); }catch(e){} return _hub2(v); }; }
 { const _hub = hubGames; hubGames = function(v){ if (v === "fase2") return renderF2Sec(); return _hub(v); }; }
 { const _rp = renderF2Prog; renderF2Prog = function(){ _rp(); renderF2Sec(); }; }
 HUB_GAMES.psico[1] = ["abstracto","espacial","atencion","memoria"];
