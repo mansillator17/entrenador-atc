@@ -309,7 +309,7 @@ table.hist td.n{font-variant-numeric:tabular-nums;text-align:right}
 .hubtiles .tile .ico{grid-row:1 / 3}
 .hubtiles .tile b{align-self:end}
 .hubtiles .tile span:not(.ico){align-self:start}
-#v-psico:has(#psicoRun > *) #psicoGames,#v-psico:has(#psicoRun > *) #psicoDC,#v-ingles:has(#enRun .panel) #enGames{display:none}
+#v-psico:has(#psicoRun > *) #psicoGames,#v-psico:has(#psicoRun > *) #psicoDC,#v-psico:has(#psicoRun > *) #psicoF3,#v-ingles:has(#enRun .panel) #enGames{display:none}
 .appbar .gear{border:0;background:var(--panel);box-shadow:var(--shadow);border-radius:99px;width:36px;height:36px;display:grid;place-items:center;color:var(--ink);cursor:pointer}
 .appbar .gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .appbar .gear.off{visibility:hidden}
@@ -1154,6 +1154,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-listen>div:first-child{display:flex;flex-direction:column;gap:2px;flex:1 1 260px}.dc-listen small{color:var(--muted)}
 .dc-feast{border-top:5px solid #0FA3A3;--c:#0FA3A3;gap:10px;margin-bottom:14px}
 .dc-feast h2{margin:2px 0}
+.dc-f3{border-top-color:#7C5CE0;--c:#7C5CE0}
 .dc-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;align-items:start}
 .dc-ft.hot{border-color:var(--c)}
 .dc-ft h3{font-size:1.05rem}
@@ -1176,7 +1177,8 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-fix>div{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;font-size:.9rem}
 .dc-fix .x{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
 .dc-fix .v{color:var(--ok);font-weight:600}
-@media (max-width:620px){.dc-esq .dc-tr{grid-template-columns:1fr}}
+.dc-esq.n2 .dc-tr{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+@media (max-width:620px){.dc-esq .dc-tr,.dc-esq.n2 .dc-tr{grid-template-columns:1fr}}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -1406,6 +1408,7 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
   <!-- PSICOTÉCNICOS -->
   <section class="view" id="v-psico" hidden>
     <div class="panel dc-feast" id="psicoDC"></div>
+    <div class="panel dc-feast dc-f3" id="psicoF3"></div>
     <div class="panel" id="psicoMenu">
       <h2>Psicotécnicos</h2>
       <p class="muted">Ejercicios generados al azar, sin fin. Práctica en bloques de 10 con tiempo por ítem; simulacro corto de 24 ítems en 12 minutos y simulacro de aptitudes de 75 minutos como el examen.</p>
@@ -7826,7 +7829,7 @@ const DC_PSICO = {
   enaire:"Para ENAIRE: no esperes ejercicios tan ambiguos como algunos de NIP Code, y no hace falta saber ajedrez (observa la trayectoria y repítela)."
 };
 function dcTbl(rows, cols){ const n = cols.length;
-  return el("div",{class:"dc-tbl dc-esq"},[el("div",{class:"dc-tr dc-th",style:"--n:"+n}, cols.map(c=>el("span",{text:c}))),
+  return el("div",{class:"dc-tbl dc-esq"+(n===2?" n2":"")},[el("div",{class:"dc-tr dc-th",style:"--n:"+n}, cols.map(c=>el("span",{text:c}))),
     ...rows.map(r=>el("div",{class:"dc-tr",style:"--n:"+n}, r.map((x,j)=>el("span",{class:j===0?"k":j===1?"f":"x",text:x}))))]); }
 function dcPsiGame(id){ const g = MG_INFO.find(x=>x.id===id); if (!g) return; MG_FROM = "psico"; PARENT.juegos = "psico"; TITLES.juegos = g.name; show("juegos"); mgIntro(g); $("#appTitle").textContent = $("#pgTitle").textContent = g.name; }
 function renderPsicoDC(){
@@ -7846,7 +7849,43 @@ function renderPsicoDC(){
     el("div",{class:"row"},[el("button",{class:"btn primary sm",onclick:()=>dcPsiGame("giros")},["▶ Practicar abstracto: Giros"]),
       el("button",{class:"btn sm",onclick:()=>dcPsiGame("casillas")},["▶ Casillas con puntos"])]));
 }
-{ const _hub2 = hubGames; hubGames = function(v){ if (v === "psico") try{ renderPsicoDC(); }catch(e){} return _hub2(v); }; }
+/* --- Destino Control · personalidad y Fase 3 (clase del 16 dic 2026). Sin percentiles hasta que Luis los confirme --- */
+const DC_F3 = {
+  avisos:[
+    ["Test de práctica","Enlace compartido en clase. Compara el resultado con los intervalos que pasó por WhatsApp; si te sales mucho, escríbele (?)."],
+    ["Currículum","Antes de la Fase 3, mándaselo para revisarlo."],
+    ["Por privado","Si hay medicación, tratamiento o antecedentes relevantes, o si te puede la presión al estudiar: avísala. Es para preparar la entrevista, no para descartarte."],
+    ["Resumen del perfil","Lo enviará ella."]],
+  perfil:[["Estable, gestiona estrés y presión","Inseguridad, poca resistencia al estrés"],["Frialdad con empatía suficiente","Muy emocional o hiperempático"],
+    ["Entre introvertido y extrovertido","Extremos, sobre todo muy extrovertido"],["Trabaja en equipo, sabe escuchar","Exceso de liderazgo o protagonismo"],
+    ["Asertivo y respetuoso siempre","Reivindicativo, protestón, prepotente"],["Procedimental y persistente","Se salta normas y procesos"],
+    ["Valiente y sensato: decide sin todos los datos","Impulsivo o bloqueado"],["Se adapta al momento","Presupone, malinterpreta mensajes"],
+    ["Nota su fatiga antes de cometer errores","Habla atropellada o poco clara"]],
+  comp:[["Trabajo en equipo","18"],["Orientación a resultados","18"],["Toma de decisiones","18"],["Flexibilidad y adaptación al cambio","18"],
+    ["Compromiso organizacional","18"],["Resiliencia","15"],["Gestión del estrés y tolerancia a la presión","15"]],
+  reglas:[["1 · Piensa en un número","«Del 1 al 5, ¿cuánto va conmigo?», no en las palabras."],["2 · Coherencia","Si en una pones 4, en la inversa toca 2."],
+    ["3 · Tu verdad","Si se aleja del perfil, acércate 1 punto como máximo; más no cuadra con la entrevista."],["4 · Valor central","Solo si no tienes ni idea."],
+    ["5 · Adverbios","«Siempre / nunca» → modera. Frase ya moderada («a veces») → puedes ir al extremo."],["6 · No te pintes perfecto","«Nunca he mentido», «jamás me he enfadado»: detectan a quien finge."],
+    ["7 · Elección forzada","No descartes algo esencial del perfil (aguantar la presión)."]],
+  bases:[["Test de personalidad","La profesora: «todos salen aptos». Bases: eliminatorio (Apto / No apto). No lo des por hecho."],
+    ["Corte a Fase 3","Bases: candidato n.º 636 (como dijo ella), aunque el mismo párrafo cita también el 596."],
+    ["Fase 3","3 pruebas eliminatorias el mismo día: inglés oral, evaluación conductual y evaluación clínica."],
+    ["Conductual","Máximo 120; hay que sacar al menos 60 y superar cada competencia."],
+    ["Fase 1","Aptitudes: 70-75 ejercicios en una hora (según ella), prueba de estrategia y presión. No llegues fatigado."]],
+  ejercicio:"Ejercicio de clase: di con asertividad tu rasgo más fuerte y el más débil."
+};
+function renderF3DC(){
+  const box = $("#psicoF3"); if (!box) return; box.textContent = "";
+  const D = DC_F3;
+  box.append(el("span",{class:"dc-kick",text:"Destino Control · clase del 16 dic"}), el("h2",{text:"Personalidad y Fase 3"}),
+    el("p",{class:"muted",style:"margin:0",text:"Tramo del minuto 25 al 60 con cortes de audio: lo marcado con (?) está por confirmar."}),
+    el("section",{class:"dc-sec"},[el("h3",{text:"Cómo responder al test de personalidad"}), dcTbl(D.reglas, ["Regla","Cómo"])]),
+    el("section",{class:"dc-sec"},[el("h3",{text:"El perfil que se busca"}), dcTbl(D.perfil, ["✓ Encaja","✗ Resta"]), el("p",{class:"dc-tip",text:D.ejercicio})]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Competencias de la Fase 3 (puntos del año pasado)"}), dcTbl(D.comp, ["Competencia","Puntos"]), el("p",{class:"muted",text:"Suman 120, el máximo de la evaluación conductual en las bases de 2026."})]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Lo que dijo frente a lo que dicen las bases"}), dcTbl(D.bases, ["Tema","Dato"])]),
+    el("details",{class:"dc-more"},[el("summary",{text:"Avisos de la profesora"}), dcTbl(D.avisos, ["Qué","Detalle"])]));
+}
+{ const _hub2 = hubGames; hubGames = function(v){ if (v === "psico") try{ renderPsicoDC(); renderF3DC(); }catch(e){} return _hub2(v); }; }
 { const _hub = hubGames; hubGames = function(v){ if (v === "fase2") return renderF2Sec(); return _hub(v); }; }
 { const _rp = renderF2Prog; renderF2Prog = function(){ _rp(); renderF2Sec(); }; }
 HUB_GAMES.psico[1] = ["abstracto","espacial","atencion","memoria"];
