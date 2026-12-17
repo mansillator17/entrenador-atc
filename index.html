@@ -68,7 +68,7 @@
 <title>Entrenador ATC</title>
 <meta name="claude:search" content="App de estudio para la oposición de controlador aéreo: temario por temas con tests, tarjetas de repaso, audios, inglés C1 con el curso de la academia, psicotécnicos, simulacros y ejercicios de Fase 2. Interfaz tipo campus con menú lateral, modo oscuro y versión para iPhone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kalam:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* v0.6 · Diseño de app: navegación lateral en el ordenador y barra inferior en el móvil,
    tarjetas redondeadas con sombra suave, un solo color de marca y estados claros. */
@@ -8099,6 +8099,9 @@ if ("serviceWorker" in navigator) {
   });
   navigator.serviceWorker.register("sw.js", {updateViaCache: "none"}).then(function(reg){
     navigator.serviceWorker.ready.then(function(){ if (!navigator.serviceWorker.controller) reloadOnce(); });
+    // con conexión, el service worker baja en segundo plano lo que falte para usar la app sin conexión
+    var rellenar = function(){ if (navigator.serviceWorker.controller && navigator.onLine !== false) navigator.serviceWorker.controller.postMessage("rellenar"); };
+    setTimeout(rellenar, 4000); window.addEventListener("online", rellenar);
     reg.update().catch(function(){});
     document.addEventListener("visibilitychange", function(){
       if (document.visibilityState !== "visible") return;
