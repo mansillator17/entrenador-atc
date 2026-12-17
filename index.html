@@ -1202,6 +1202,14 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-er{background:var(--panel-2);font-size:.8rem}
 .dc-sw.on,.dc-er.on{box-shadow:0 0 0 2px var(--ink)}
 body.dc-inking{overscroll-behavior:none}
+.dc-rep{border-color:#2F6BFF}
+.dc-repbar{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden}.dc-repbar i{display:block;height:100%;background:var(--ok)}
+.dc-repi{font-size:1.1rem;margin:4px 0 0}
+.dc-repq{font-size:1.15rem;line-height:1.5;padding:12px 14px;border-radius:12px;background:var(--panel-2)}
+.dc-repin{width:100%;box-sizing:border-box;font:500 1.05rem var(--f-body);padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);resize:vertical}
+.dc-repfb{display:flex;flex-direction:column;gap:8px}
+.dc-repres{font-weight:700;border-radius:10px;padding:8px 12px}.dc-repres.ok{background:var(--ok-bg);color:var(--ok)}.dc-repres.bad{background:var(--bad-bg);color:var(--bad)}
+.dc-repsol{font-size:1.05rem;font-weight:600;display:flex;flex-direction:column;gap:2px}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -5623,6 +5631,7 @@ function renderEnDC(){
       list,
       el("div",{class:"row"},[el("a",{class:"btn",href:dd.pdf,target:"_blank",rel:"noopener",text:"Abrir la ficha (PDF)"})])]));
   });
+  if ((DCI.repaso||[]).length) dcRepCard(box);
   // clases en audio con esquema
   const aud = DCI.clases.map(c=>[c, c.leccion && (AUD.en||[]).find(y=>y.parte===c.leccion.audio)]).filter(a=>a[1]);
   if (aud.length){
@@ -5806,12 +5815,13 @@ function dcFormulas(c, body){
   const S = (DCI.intro && DCI.intro.sujeto) || [];
   body.append(el("div",{class:"dc-legend"}, ["c","s","v","r"].map(t=>el("span",{class:"fx fx-"+t,text:DC_FT[t]}))));
   if (S.length) body.append(el("details",{class:"dc-suj",open:true},[el("summary",{text:"¿Cuándo va el sujeto?"}), dcTbl(S, ["Regla","Explicación"])]));
-  (c.formulas||[]).forEach(f=>{
-    body.append(el("div",{class:"dc-fm"},[
+  (c.formulas||[]).forEach(f=>body.append(dcFmEl(f)));
+}
+function dcFmEl(f){
+    return (el("div",{class:"dc-fm"},[
       el("b",{class:"dc-fmn",text:f[0]}),
       el("div",{class:"dc-fml"}, f[1].map(x=>x[0]==="p" ? el("span",{class:"fx-p",text:","}) : el("span",{class:"fx fx-"+x[0],text:x[1]}))),
       el("div",{class:"dc-fmx"}, f[1].flatMap((x,i)=>{ const nx = f[1][i+1], sp = nx && nx[0]!=="p" && !/^'/.test(nx[2]) ? " " : ""; return x[0]==="p" ? [", "] : [el("span",{class:"ux ux-"+x[0],text:x[2]}), sp]; }).filter(Boolean))]));
-  });
 }
 /* Pintar encima (dedo, ratón o Apple Pencil). Se guarda en este dispositivo, por clase y pestaña. */
 const DCINK = LS+"-dcink";
@@ -5857,6 +5867,87 @@ function dcInk(panel, body, key){
   setOn(false); requestAnimationFrame(fit); setTimeout(fit, 400);
   const ro = new ResizeObserver(()=>fit()); ro.observe(body);
   body.addEventListener("toggle", ()=>setTimeout(fit,50), true);
+}
+
+/* Repaso diario de inglés DC: producción (reescribir / completar), con repaso espaciado y la fórmula en colores al fallar */
+const DCREP = LS+"-dcrep", DCREP_D = [0,1,3,7,16,35];
+KIND_NAMES.dc_rep = "Repaso diario de inglés (DC)";
+function dcRepSt(){ try{ return JSON.parse(localStorage.getItem(DCREP)||"{}"); }catch(e){ return {}; } }
+function dcRepSave(st){ try{ localStorage.setItem(DCREP, JSON.stringify(st)); }catch(e){} }
+function dcNorm(t){
+  t = (" "+String(t||"").toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”"«»]/g,"")+" ");
+  const X = [["won't","will not"],["can't","cannot"],["n't"," not"],["'re"," are"],["'ve"," have"],["'ll"," will"],["i'm","i am"],["'d rather"," would rather"],["it's","it is"],["we'd","we would"],["he'd","he would"],["she'd","she would"],["they'd","they would"],["i'd","i would"]];
+  X.forEach(([a,b])=>{ t = t.split(a).join(b); });
+  return t.replace(/[.,;:!?¿¡()]/g," ").replace(/\s+/g," ").trim();
+}
+function dcRepDue(){ const st = dcRepSt(), now = Date.now(); return (DCI.repaso||[]).filter(r=>st[r.id] && st[r.id].due<=now); }
+function dcRepNew(){ const st = dcRepSt(); return (DCI.repaso||[]).filter(r=>!st[r.id]); }
+function dcRepPick(n){
+  const st = dcRepSt(), due = dcRepDue().sort((a,b)=>(st[a.id].box-st[b.id].box)||(st[a.id].due-st[b.id].due));
+  const fresh = []; const byC = {}; dcRepNew().forEach(r=>(byC[r.c] = byC[r.c]||[]).push(r));
+  const cs = Object.keys(byC); let k = 0; while (fresh.length < n && cs.some(c=>byC[c].length)){ const c = cs[k++ % cs.length]; if (byC[c].length) fresh.push(byC[c].shift()); }
+  return due.concat(fresh).slice(0, n);
+}
+function dcRepCard(box){
+  const st = dcRepSt(), all = DCI.repaso||[], seen = all.filter(r=>st[r.id]).length, due = dcRepDue().length, sure = all.filter(r=>st[r.id] && st[r.id].box>=3).length;
+  box.append(el("div",{class:"dc-card dc-rep"},[
+    el("div",{class:"row",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},[el("h3",{text:"Repaso diario · 10 min"}),
+      el("span",{class:"chip "+(due?"bad":"ok"),text:due ? due+" para repasar hoy" : "Al día"})]),
+    el("p",{class:"muted",style:"margin:0",text:"Escribes tú la frase (reescribir empezando por una palabra o completar). Lo que fallas vuelve antes; lo que aciertas, más tarde. Al fallar ves la fórmula en colores."}),
+    el("div",{class:"dc-repbar"},[el("i",{style:"width:"+Math.round(100*sure/all.length)+"%"})]),
+    el("small",{class:"muted",text:sure+" de "+all.length+" bien asentadas · "+seen+" vistas"}),
+    el("div",{class:"row"},[el("button",{class:"btn primary",onclick:()=>dcRepRun(10)},["Empezar repaso (10)"])])]));
+}
+function dcRepRun(n){
+  const items = dcRepPick(n); if (!items.length) return;
+  DCVIEW = "rep"; const host = $("#enRun"); host.textContent = ""; $("#enMenu").hidden = true;
+  const q = items.slice(), again = new Set(); let i = 0, ok = 0, first = {};
+  const p = el("div",{class:"panel dc-view",style:"--c:#2F6BFF"}); host.append(p);
+  const step = ()=>{
+    p.textContent = "";
+    if (i >= q.length){
+      const sc = Object.values(first).filter(Boolean).length;
+      saveResult({kind:"dc_rep", score:sc, total:items.length, at:now()});
+      p.append(el("span",{class:"dc-kick",text:"Repaso diario"}), el("h2",{text:sc+" / "+items.length+" a la primera"}),
+        el("p",{class:"muted",text:sc===items.length ? "Perfecto. Mañana te tocan otras." : "Las que fallaste vuelven mañana. Repasa sus fórmulas en la pestaña «Fórmulas» de cada clase."}),
+        el("div",{class:"row"},[el("button",{class:"btn primary",onclick:()=>dcRepRun(10)},["Otras 10"]), el("button",{class:"btn",onclick:dcClose},["← Inglés"])]));
+      updateBack(); return;
+    }
+    const r = q[i], c = DCI.clases.find(x=>x.id===r.c);
+    const inp = el("textarea",{class:"dc-repin",rows:"2",autocapitalize:"sentences",autocomplete:"off",spellcheck:"false",placeholder:"Escribe la frase…"});
+    const fb = el("div",{class:"dc-repfb"});
+    const next = el("button",{class:"btn primary",hidden:true,onclick:()=>{ i++; step(); }},["Siguiente →"]);
+    const grade = good=>{
+      const st = dcRepSt(), s0 = st[r.id] || {box:0}, box = good ? Math.min(s0.box+1, DCREP_D.length-1) : 0;
+      st[r.id] = {box, due: Date.now() + DCREP_D[box]*864e5 - (good?0:0), n:(s0.n||0)+1, last:Date.now()}; dcRepSave(st);
+      if (!(r.id in first)) first[r.id] = good;
+      if (!good && !again.has(r.id)){ again.add(r.id); q.push(r); }
+    };
+    const check = giveUp=>{
+      if (chk.hidden) return;
+      const good = !giveUp && r.a.some(a=>dcNorm(a)===dcNorm(inp.value));
+      chk.hidden = true; nok.hidden = true; inp.readOnly = true; next.hidden = false;
+      grade(good);
+      fb.append(el("div",{class:"dc-repres "+(good?"ok":"bad"),text:good ? "✓ Correcto" : giveUp ? "Solución" : "✗ No es así"}),
+        el("div",{class:"dc-repsol"}, r.a.slice(0,2).map(a=>el("div",{text:a}))));
+      if (!good){
+        const f = c && (c.formulas||[]).find(x=>x[0]===r.fm);
+        if (f) fb.append(el("small",{class:"muted",text:"La fórmula:"}), dcFmEl(f));
+        if (!giveUp && inp.value.trim()) fb.append(el("button",{class:"btn sm",onclick:ev=>{ const st = dcRepSt(); st[r.id] = {box:1, due:Date.now()+864e5, n:(st[r.id]||{}).n||1, last:Date.now()}; dcRepSave(st); first[r.id] = true; again.delete(r.id); const k = q.lastIndexOf(r); if (k>i) q.splice(k,1); ev.currentTarget.replaceWith(el("small",{class:"muted",text:"Anotada como bien."})); }},["La mía también vale"]));
+      }
+      next.focus();
+    };
+    const chk = el("button",{class:"btn primary",onclick:()=>check(false)},["Comprobar"]);
+    const nok = el("button",{class:"btn",onclick:()=>check(true)},["No lo sé"]);
+    inp.addEventListener("keydown", e=>{ if (e.key==="Enter" && !e.shiftKey){ e.preventDefault(); if (!chk.hidden) check(false); else next.click(); } });
+    p.append(
+      el("div",{class:"row",style:"justify-content:space-between;align-items:flex-start"},[
+        el("div",{},[el("span",{class:"dc-kick",text:"Repaso diario · "+(i+1)+" de "+q.length+" · "+(c?c.titulo:"")}), el("h2",{class:"dc-repi",text:r.i})]),
+        el("button",{class:"btn",onclick:dcClose},["← Inglés"])]),
+      el("div",{class:"dc-repq",text:r.q}), inp, el("div",{class:"row"},[chk, nok, next]), fb);
+    setTimeout(()=>inp.focus(), 50); updateBack(); window.scrollTo(0,0);
+  };
+  step();
 }
 function dcCheck(items){
   const out = [el("p",{class:"muted",text:"Seis preguntas rápidas. Toca una opción y verás al momento si es correcta y por qué."})];
