@@ -1194,14 +1194,16 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .ux-c{border-color:#2F6BFF;color:#2F6BFF;font-weight:700}.ux-s{border-color:#12A150}.ux-v{border-color:#E0861F;font-weight:600}.ux-r{border-color:transparent;color:var(--ink-2)}
 .dc-inkwrap{position:relative}
 .dc-ink{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3}
-.dc-ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.dc-ink.on{pointer-events:auto;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.dc-ink.on.finger{touch-action:none}
+.dc-fb.on{background:var(--acc-soft,#E8F0FF)}
+.dc-inkhint{flex-basis:100%}
 .dc-inktools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5}
 .dc-inkbar{display:none;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 8px;box-shadow:var(--shadow)}
 .dc-inkbar.on{display:flex}
 .dc-sw,.dc-er{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;background:var(--k);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
 .dc-er{background:var(--panel-2);font-size:.8rem}
 .dc-sw.on,.dc-er.on{box-shadow:0 0 0 2px var(--ink)}
-body.dc-inking{overscroll-behavior:none}
 .dc-rep{border-color:#2F6BFF}
 .dc-repbar{height:6px;background:var(--panel-2);border-radius:3px;overflow:hidden}.dc-repbar i{display:block;height:100%;background:var(--ok)}
 .dc-repi{font-size:1.1rem;margin:4px 0 0}
@@ -5830,44 +5832,78 @@ function dcInkSet(k, v){ const d = dcInkGet(); if (v && v.s.length) d[k] = v; el
 function alertInk(){ const m = $("#dcInkMsg"); if (m) m.textContent = "No queda espacio para guardar más dibujos en este dispositivo."; }
 let DCINK_ON = false;
 function dcInk(panel, body, key){
+  // misma lógica que la pizarra del temario: el Pencil (y el ratón) pintan, el dedo desplaza la página;
+  // «Dedo» activado = el dedo pinta y con dos dedos te mueves. La palma no cuenta mientras el Pencil toca.
   body.classList.add("dc-inkwrap");
   const cv = el("canvas",{class:"dc-ink"}); body.append(cv);
   const ctx = cv.getContext("2d");
-  let data = dcInkGet()[key] || {w:0, s:[]}, color = "#E5484D", size = 3, erase = false, cur = null;
-  const fit = ()=>{ const r = body.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
-    cv.width = Math.round(r.width*dpr); cv.height = Math.round(body.scrollHeight*dpr); cv.style.height = body.scrollHeight+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0); draw(); };
-  const draw = ()=>{ const W = body.getBoundingClientRect().width, k = data.w ? W/data.w : 1;
-    ctx.clearRect(0,0,cv.width,cv.height); ctx.lineCap = ctx.lineJoin = "round";
-    data.s.forEach(st=>{ ctx.strokeStyle = st.c; ctx.globalAlpha = st.c==="#FFD60A" ? .45 : 1; ctx.lineWidth = st.z*(st.c==="#FFD60A"?5:1)*k;
-      ctx.beginPath(); st.p.forEach((q,i)=>i ? ctx.lineTo(q[0]*k,q[1]*k) : ctx.moveTo(q[0]*k,q[1]*k)); if (st.p.length===1) ctx.lineTo(st.p[0][0]*k+.1, st.p[0][1]*k); ctx.stroke(); });
-    ctx.globalAlpha = 1; };
+  let data = dcInkGet()[key] || {w:0, s:[]}, color = "#E5484D", size = 3, erase = false, cur = null, pid = null, penOn = false, two = null;
+  let finger = (()=>{ const v = localStorage.getItem(DCINK+"-f"); return v===null ? innerWidth < 600 : v==="1"; })();
+  let scale = 1;
+  const fit = ()=>{ const W = body.getBoundingClientRect().width, H = body.scrollHeight, dpr = window.devicePixelRatio||1;
+    // Safari no pinta lienzos de más de ~16 Mpx: si la teoría es larga se baja la resolución en vez de romperse
+    scale = Math.max(.5, Math.min(dpr, Math.sqrt(15e6/Math.max(1, W*H)), 16000/Math.max(1, H)));
+    cv.width = Math.round(W*scale); cv.height = Math.round(H*scale); cv.style.height = H+"px";
+    ctx.setTransform(scale,0,0,scale,0,0); draw(); };
+  const kOf = ()=>{ const W = body.getBoundingClientRect().width; return data.w ? W/data.w : 1; };
+  const style = (st, k)=>{ ctx.strokeStyle = st.c; ctx.globalAlpha = st.c==="#FFD60A" ? .45 : 1; ctx.lineWidth = st.z*(st.c==="#FFD60A"?5:1)*k; ctx.lineCap = ctx.lineJoin = "round"; };
+  const drawSt = (st, k)=>{ style(st, k); ctx.beginPath(); st.p.forEach((q,i)=>i ? ctx.lineTo(q[0]*k,q[1]*k) : ctx.moveTo(q[0]*k,q[1]*k)); if (st.p.length===1) ctx.lineTo(st.p[0][0]*k+.1, st.p[0][1]*k); ctx.stroke(); };
+  const draw = ()=>{ ctx.save(); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); ctx.restore();
+    const k = kOf(); data.s.forEach(st=>drawSt(st, k)); ctx.globalAlpha = 1; };
   const pos = e=>{ const r = cv.getBoundingClientRect(), W = body.getBoundingClientRect().width, k = data.w ? data.w/W : 1; return [Math.round((e.clientX-r.left)*k*10)/10, Math.round((e.clientY-r.top)*k*10)/10]; };
-  cv.addEventListener("pointerdown", e=>{ if (!DCINK_ON) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+  const can = e=> e.pointerType==="pen" || e.pointerType==="mouse" || (e.pointerType==="touch" && finger && !two);
+  const rub = q=>{ const R = 14, n = data.s.length; data.s = data.s.filter(st=>!st.p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R)); if (n!==data.s.length) draw(); };
+  const hasPen = e=>{ for (const t of e.touches) if (t.touchType==="stylus") return true; return false; };
+  // iPad: mientras el Pencil toca, nada se desplaza aunque apoyes la palma
+  cv.addEventListener("touchstart", e=>{ if (!DCINK_ON) return;
+    if (e.touches.length>=2){ two = {y:(e.touches[0].clientY+e.touches[1].clientY)/2}; if (cur && cur!=="erase" && pid!==null && !penOn){ data.s.pop(); draw(); } if (!penOn){ cur = null; pid = null; } return; }
+    if (hasPen(e) || penOn || finger) e.preventDefault(); }, {passive:false});
+  cv.addEventListener("touchmove", e=>{ if (!DCINK_ON) return;
+    if (two && e.touches.length>=2 && !penOn){ e.preventDefault(); const y = (e.touches[0].clientY+e.touches[1].clientY)/2; window.scrollBy(0, two.y - y); two.y = y; return; }
+    if (hasPen(e) || penOn || (finger && cur)) e.preventDefault(); }, {passive:false});
+  cv.addEventListener("touchend", e=>{ if (e.touches.length<2) two = null; }, {passive:true});
+  cv.addEventListener("pointerdown", e=>{
+    if (!DCINK_ON || !can(e) || (e.pointerType==="mouse" && e.button!==0) || pid!==null) return;
+    e.preventDefault(); pid = e.pointerId; penOn = e.pointerType==="pen";
+    if (penOn && finger){ finger = false; try{ localStorage.setItem(DCINK+"-f","0"); }catch(_){} syncF(); }
+    try{ cv.setPointerCapture(e.pointerId); }catch(_){}
     if (!data.w) data.w = Math.round(body.getBoundingClientRect().width);
     const q = pos(e);
-    if (erase){ const R = 14; data.s = data.s.filter(st=>!st.p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R)); draw(); cur = "erase"; return; }
-    cur = {c:color, z:size, p:[q]}; data.s.push(cur); draw(); });
-  cv.addEventListener("pointermove", e=>{ if (!DCINK_ON || !cur) return; e.preventDefault(); const q = pos(e);
-    if (cur==="erase"){ const R = 14; const n = data.s.length; data.s = data.s.filter(st=>!st.p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R)); if (n!==data.s.length) draw(); return; }
-    const l = cur.p[cur.p.length-1]; if (Math.hypot(l[0]-q[0],l[1]-q[1])<1.5) return; cur.p.push(q); draw(); });
-  const end = ()=>{ if (cur){ cur = null; dcInkSet(key, data); } };
+    if (erase || e.button===5 || (e.buttons & 32)){ cur = "erase"; rub(q); return; }
+    cur = {c:color, z:size, p:[q]}; data.s.push(cur); drawSt(cur, kOf()); ctx.globalAlpha = 1; });
+  cv.addEventListener("pointermove", e=>{ if (e.pointerId!==pid || !cur) return; e.preventDefault();
+    const evs = (e.getCoalescedEvents && e.getCoalescedEvents().length) ? e.getCoalescedEvents() : [e];
+    if (cur==="erase"){ evs.forEach(ev=>rub(pos(ev))); return; }
+    const k = kOf(); style(cur, k);
+    // trazo nuevo sin repintar todo (antes se redibujaba la página entera a cada movimiento)
+    ctx.beginPath(); let l = cur.p[cur.p.length-1]; ctx.moveTo(l[0]*k, l[1]*k); let any = false;
+    for (const ev of evs){ const q = pos(ev); if (Math.hypot(l[0]-q[0],l[1]-q[1])<1) continue; cur.p.push(q); ctx.lineTo(q[0]*k, q[1]*k); l = q; any = true; }
+    if (any) ctx.stroke(); ctx.globalAlpha = 1; });
+  const end = e=>{ if (e.pointerId!==pid) return; pid = null; penOn = false; if (cur){ const hl = cur!=="erase" && cur.c==="#FFD60A"; cur = null; if (hl) draw(); dcInkSet(key, data); } };
   cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
-  const setOn = on=>{ DCINK_ON = on; cv.classList.toggle("on", on); bar.classList.toggle("on", on); tg.textContent = on ? "✓ Terminar" : "✏️ Pintar"; tg.classList.toggle("primary", on); document.body.classList.toggle("dc-inking", on); };
+  // con el modo Pintar puesto, tocar con el dedo (sin modo Dedo) sigue abriendo/cerrando los apartados de debajo
+  cv.addEventListener("click", e=>{ if (!DCINK_ON || finger) return; cv.style.pointerEvents = "none"; const t = document.elementFromPoint(e.clientX, e.clientY); cv.style.pointerEvents = "";
+    const c = t && t.closest && t.closest("summary,button,a,label,input"); if (c && body.contains(c)) c.click(); });
+  const setOn = on=>{ DCINK_ON = on; cv.classList.toggle("on", on); bar.classList.toggle("on", on); tg.textContent = on ? "✓ Terminar" : "✏️ Pintar"; tg.classList.toggle("primary", on); syncF(); };
+  const syncF = ()=>{ cv.classList.toggle("finger", finger && DCINK_ON); fb.classList.toggle("on", finger); fb.textContent = finger ? "☝️ Dedo: pinta" : "☝️ Dedo: mueve"; hint.textContent = finger ? "El dedo pinta · dos dedos para moverte" : "Pinta con el Pencil · el dedo mueve la página"; };
   const sw = (c, lbl)=>el("button",{class:"dc-sw"+(c===color?" on":""),style:"--k:"+c,title:lbl,"aria-label":lbl,onclick:ev=>{ color = c; erase = false; bar.querySelectorAll(".dc-sw,.dc-er").forEach(b=>b.classList.remove("on")); ev.currentTarget.classList.add("on"); }});
   const tg = el("button",{class:"btn sm",onclick:()=>setOn(!DCINK_ON)},["✏️ Pintar"]);
+  const fb = el("button",{class:"btn sm dc-fb",title:"¿El dedo pinta o mueve la página?",onclick:()=>{ finger = !finger; try{ localStorage.setItem(DCINK+"-f", finger?"1":"0"); }catch(_){} syncF(); }},["☝️"]);
+  const hint = el("small",{class:"muted dc-inkhint"});
   const bar = el("div",{class:"dc-inkbar"},[
     sw("#E5484D","Rojo"), sw("#2F6BFF","Azul"), sw("#12A150","Verde"), sw("#FFD60A","Subrayador"),
     el("button",{class:"dc-er",title:"Goma","aria-label":"Goma",onclick:ev=>{ erase = true; bar.querySelectorAll(".dc-sw,.dc-er").forEach(b=>b.classList.remove("on")); ev.currentTarget.classList.add("on"); }},["⌫"]),
     el("button",{class:"btn sm",onclick:()=>{ if (data.s.length){ data.s.pop(); draw(); dcInkSet(key, data); } }},["Deshacer"]),
-    el("button",{class:"btn sm",onclick:()=>{ data = {w:0, s:[]}; draw(); dcInkSet(key, data); }},["Borrar todo"]),
+    el("button",{class:"btn sm",onclick:()=>{ if (data.s.length && !confirmInk()) return; data = {w:0, s:[]}; draw(); dcInkSet(key, data); }},["Borrar todo"]),
+    fb, hint,
     el("small",{id:"dcInkMsg",class:"muted"})]);
   const tools = el("div",{class:"dc-inktools"},[tg, bar]);
   panel.querySelector(".dc-seg").after(tools);
   setOn(false); requestAnimationFrame(fit); setTimeout(fit, 400);
-  const ro = new ResizeObserver(()=>fit()); ro.observe(body);
+  let rT = null; const ro = new ResizeObserver(()=>{ clearTimeout(rT); rT = setTimeout(fit, 60); }); ro.observe(body);
   body.addEventListener("toggle", ()=>setTimeout(fit,50), true);
 }
+function confirmInk(){ const now_ = Date.now(); if (confirmInk.t && now_ - confirmInk.t < 3000){ confirmInk.t = 0; return true; } confirmInk.t = now_; const m = $("#dcInkMsg"); if (m){ m.textContent = "Pulsa otra vez para borrarlo todo"; setTimeout(()=>{ if (m.textContent.startsWith("Pulsa")) m.textContent = ""; }, 3000); } return false; }
 
 /* Repaso diario de inglés DC: producción (reescribir / completar), con repaso espaciado y la fórmula en colores al fallar */
 const DCREP = LS+"-dcrep", DCREP_D = [0,1,3,7,16,35];
