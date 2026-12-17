@@ -1179,6 +1179,29 @@ html.standalone #vx .vx-top{padding-top:calc(30px + max(env(safe-area-inset-top,
 .dc-fix .v{color:var(--ok);font-weight:600}
 .dc-esq.n2 .dc-tr{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
 @media (max-width:620px){.dc-esq .dc-tr,.dc-esq.n2 .dc-tr{grid-template-columns:1fr}}
+.dc-legend{display:flex;gap:6px;flex-wrap:wrap}
+.fx{display:inline-flex;align-items:center;border-radius:8px;padding:3px 9px;font:700 .8rem var(--f-body);color:#fff;white-space:nowrap}
+.fx-c{background:#2F6BFF}.fx-s{background:#12A150}.fx-v{background:#E0861F}.fx-r{background:#8A94A6}
+.fx-p{font-weight:800;color:var(--ink);padding:0 2px}
+.dc-suj{border:1px solid #12A150;border-radius:14px;padding:10px 12px;background:var(--panel)}
+.dc-suj summary{cursor:pointer;font-weight:700;color:#12A150;margin-bottom:6px}
+.dc-fm{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--panel);display:flex;flex-direction:column;gap:8px}
+.dc-fmn{font-size:.95rem}
+.dc-fml{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.dc-fml .fx:not(:last-child)::after{content:"";}
+.dc-fmx{font-size:1.02rem;line-height:1.9}
+.ux{border-bottom:3px solid;padding-bottom:1px}
+.ux-c{border-color:#2F6BFF;color:#2F6BFF;font-weight:700}.ux-s{border-color:#12A150}.ux-v{border-color:#E0861F;font-weight:600}.ux-r{border-color:transparent;color:var(--ink-2)}
+.dc-inkwrap{position:relative}
+.dc-ink{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:3}
+.dc-ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}
+.dc-inktools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;position:sticky;top:calc(env(safe-area-inset-top) + 56px);z-index:5}
+.dc-inkbar{display:none;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:5px 8px;box-shadow:var(--shadow)}
+.dc-inkbar.on{display:flex}
+.dc-sw,.dc-er{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;background:var(--k);border:2px solid var(--panel);box-shadow:0 0 0 1px var(--line);display:grid;place-items:center}
+.dc-er{background:var(--panel-2);font-size:.8rem}
+.dc-sw.on,.dc-er.on{box-shadow:0 0 0 2px var(--ink)}
+body.dc-inking{overscroll-behavior:none}
 .dc-nav{justify-content:space-between}
 .dc-foot{display:flex;gap:6px;flex-wrap:wrap}
 </style>
@@ -5652,12 +5675,13 @@ function dcMix(n){
     gen:i=>qItem(ids[i]), onBack:renderEnDC});
   window.scrollTo(0,0);
 }
-function dcClose(){ DCVIEW = null; const h = $("#enRun"); h.textContent = ""; $("#enMenu").hidden = false; renderEnDC(); updateBack(); window.scrollTo(0,0); }
+function dcClose(){ DCINK_ON = false; document.body.classList.remove("dc-inking"); DCVIEW = null; const h = $("#enRun"); h.textContent = ""; $("#enMenu").hidden = false; renderEnDC(); updateBack(); window.scrollTo(0,0); }
 function dcOpen(id, tab){
+  DCINK_ON = false; document.body.classList.remove("dc-inking");
   const c = DCI.clases.find(x=>x.id===id); if (!c) return;
   DCVIEW = id; tab = tab || "leccion";
   const host = $("#enRun"); host.textContent = ""; $("#enMenu").hidden = true;
-  const tabs = [["leccion","Lección"],["esquema","Esquema"],["teoria","Teoría"],["warm","Warm-up"],["practica","Transforma"],["trampas","Trampas"],["mini","Mini-test"]];
+  const tabs = [["leccion","Lección"],["formulas","Fórmulas"],["esquema","Esquema"],["teoria","Teoría"],["warm","Warm-up"],["practica","Transforma"],["trampas","Trampas"],["mini","Mini-test"]];
   const seg = el("div",{class:"seg dc-seg"}, tabs.map(t=>el("button",{"aria-pressed":String(t[0]===tab),onclick:()=>dcOpen(id,t[0])},[t[1]])));
   const p = el("div",{class:"panel dc-view",style:"--c:"+c.color},[
     el("div",{class:"row",style:"justify-content:space-between;align-items:flex-start"},[
@@ -5668,7 +5692,9 @@ function dcOpen(id, tab){
   const body = el("div",{class:"dc-body"}); p.append(body);
   if (tab==="leccion"){ dcLesson(c, body, 0); }
   else if (tab==="esquema"){ dcEsqRead(c, body); }
+  else if (tab==="formulas"){ dcFormulas(c, body); }
   else if (tab==="teoria"){
+    body.append(el("div",{class:"dc-tip row",style:"justify-content:space-between;align-items:center;flex-wrap:wrap"},[el("span",{text:"¿Lío con dónde va el sujeto en estas fórmulas? En «Fórmulas» está cada una completa y por colores."}), el("button",{class:"btn sm",onclick:()=>dcOpen(id,"formulas")},["Ver fórmulas"])]));
     c.teoria.forEach(t=>{
       const tb = el("div",{class:"dc-tbl"});
       const hdr = el("div",{class:"dc-tr dc-th",style:"--n:"+t.cols.length}, t.cols.map(x=>el("span",{text:x})));
@@ -5701,6 +5727,7 @@ function dcOpen(id, tab){
           gen:i=>qItem(ids[i]), onBack:()=>dcOpen(c.id,"mini")});
         window.scrollTo(0,0); }},["Empezar el mini-test"])]));
   }
+  if (["teoria","esquema","formulas"].includes(tab)) dcInk(p, body, id+"-"+tab);
   updateBack(); window.scrollTo(0,0);
 }
 
@@ -5771,6 +5798,65 @@ function dcEsqRead(c, body){
     el("div",{class:"dc-fix"}, fx.map(e=>{ const [a,b] = e.split("→"); return el("div",{},[el("span",{class:"x",text:a.replace("✗","").trim()}), b ? el("span",{class:"v",text:b.replace("✓","").trim()}) : null]); }))]));
   const x = L.audio && (AUD.en||[]).find(y=>y.parte===L.audio);
   if (x) body.append(el("div",{class:"row"},[el("button",{class:"btn primary",onclick:()=>esqOpen("en", x.parte)},["▶ Ver la lección con audio"])]));
+}
+
+/* Fórmulas por colores: cada pieza con su color, igual en la fórmula y en el ejemplo */
+const DC_FT = {c:"Palabra clave", s:"Sujeto", v:"Forma del verbo", r:"Resto", p:"Coma"};
+function dcFormulas(c, body){
+  const S = (DCI.intro && DCI.intro.sujeto) || [];
+  body.append(el("div",{class:"dc-legend"}, ["c","s","v","r"].map(t=>el("span",{class:"fx fx-"+t,text:DC_FT[t]}))));
+  if (S.length) body.append(el("details",{class:"dc-suj",open:true},[el("summary",{text:"¿Cuándo va el sujeto?"}), dcTbl(S, ["Regla","Explicación"])]));
+  (c.formulas||[]).forEach(f=>{
+    body.append(el("div",{class:"dc-fm"},[
+      el("b",{class:"dc-fmn",text:f[0]}),
+      el("div",{class:"dc-fml"}, f[1].map(x=>x[0]==="p" ? el("span",{class:"fx-p",text:","}) : el("span",{class:"fx fx-"+x[0],text:x[1]}))),
+      el("div",{class:"dc-fmx"}, f[1].flatMap((x,i)=>{ const nx = f[1][i+1], sp = nx && nx[0]!=="p" && !/^'/.test(nx[2]) ? " " : ""; return x[0]==="p" ? [", "] : [el("span",{class:"ux ux-"+x[0],text:x[2]}), sp]; }).filter(Boolean))]));
+  });
+}
+/* Pintar encima (dedo, ratón o Apple Pencil). Se guarda en este dispositivo, por clase y pestaña. */
+const DCINK = LS+"-dcink";
+function dcInkGet(){ try{ return JSON.parse(localStorage.getItem(DCINK)||"{}"); }catch(e){ return {}; } }
+function dcInkSet(k, v){ const d = dcInkGet(); if (v && v.s.length) d[k] = v; else delete d[k]; try{ localStorage.setItem(DCINK, JSON.stringify(d)); }catch(e){ alertInk(); } }
+function alertInk(){ const m = $("#dcInkMsg"); if (m) m.textContent = "No queda espacio para guardar más dibujos en este dispositivo."; }
+let DCINK_ON = false;
+function dcInk(panel, body, key){
+  body.classList.add("dc-inkwrap");
+  const cv = el("canvas",{class:"dc-ink"}); body.append(cv);
+  const ctx = cv.getContext("2d");
+  let data = dcInkGet()[key] || {w:0, s:[]}, color = "#E5484D", size = 3, erase = false, cur = null;
+  const fit = ()=>{ const r = body.getBoundingClientRect(), dpr = window.devicePixelRatio||1;
+    cv.width = Math.round(r.width*dpr); cv.height = Math.round(body.scrollHeight*dpr); cv.style.height = body.scrollHeight+"px";
+    ctx.setTransform(dpr,0,0,dpr,0,0); draw(); };
+  const draw = ()=>{ const W = body.getBoundingClientRect().width, k = data.w ? W/data.w : 1;
+    ctx.clearRect(0,0,cv.width,cv.height); ctx.lineCap = ctx.lineJoin = "round";
+    data.s.forEach(st=>{ ctx.strokeStyle = st.c; ctx.globalAlpha = st.c==="#FFD60A" ? .45 : 1; ctx.lineWidth = st.z*(st.c==="#FFD60A"?5:1)*k;
+      ctx.beginPath(); st.p.forEach((q,i)=>i ? ctx.lineTo(q[0]*k,q[1]*k) : ctx.moveTo(q[0]*k,q[1]*k)); if (st.p.length===1) ctx.lineTo(st.p[0][0]*k+.1, st.p[0][1]*k); ctx.stroke(); });
+    ctx.globalAlpha = 1; };
+  const pos = e=>{ const r = cv.getBoundingClientRect(), W = body.getBoundingClientRect().width, k = data.w ? data.w/W : 1; return [Math.round((e.clientX-r.left)*k*10)/10, Math.round((e.clientY-r.top)*k*10)/10]; };
+  cv.addEventListener("pointerdown", e=>{ if (!DCINK_ON) return; e.preventDefault(); cv.setPointerCapture(e.pointerId);
+    if (!data.w) data.w = Math.round(body.getBoundingClientRect().width);
+    const q = pos(e);
+    if (erase){ const R = 14; data.s = data.s.filter(st=>!st.p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R)); draw(); cur = "erase"; return; }
+    cur = {c:color, z:size, p:[q]}; data.s.push(cur); draw(); });
+  cv.addEventListener("pointermove", e=>{ if (!DCINK_ON || !cur) return; e.preventDefault(); const q = pos(e);
+    if (cur==="erase"){ const R = 14; const n = data.s.length; data.s = data.s.filter(st=>!st.p.some(p=>Math.hypot(p[0]-q[0],p[1]-q[1])<R)); if (n!==data.s.length) draw(); return; }
+    const l = cur.p[cur.p.length-1]; if (Math.hypot(l[0]-q[0],l[1]-q[1])<1.5) return; cur.p.push(q); draw(); });
+  const end = ()=>{ if (cur){ cur = null; dcInkSet(key, data); } };
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  const setOn = on=>{ DCINK_ON = on; cv.classList.toggle("on", on); bar.classList.toggle("on", on); tg.textContent = on ? "✓ Terminar" : "✏️ Pintar"; tg.classList.toggle("primary", on); document.body.classList.toggle("dc-inking", on); };
+  const sw = (c, lbl)=>el("button",{class:"dc-sw"+(c===color?" on":""),style:"--k:"+c,title:lbl,"aria-label":lbl,onclick:ev=>{ color = c; erase = false; bar.querySelectorAll(".dc-sw,.dc-er").forEach(b=>b.classList.remove("on")); ev.currentTarget.classList.add("on"); }});
+  const tg = el("button",{class:"btn sm",onclick:()=>setOn(!DCINK_ON)},["✏️ Pintar"]);
+  const bar = el("div",{class:"dc-inkbar"},[
+    sw("#E5484D","Rojo"), sw("#2F6BFF","Azul"), sw("#12A150","Verde"), sw("#FFD60A","Subrayador"),
+    el("button",{class:"dc-er",title:"Goma","aria-label":"Goma",onclick:ev=>{ erase = true; bar.querySelectorAll(".dc-sw,.dc-er").forEach(b=>b.classList.remove("on")); ev.currentTarget.classList.add("on"); }},["⌫"]),
+    el("button",{class:"btn sm",onclick:()=>{ if (data.s.length){ data.s.pop(); draw(); dcInkSet(key, data); } }},["Deshacer"]),
+    el("button",{class:"btn sm",onclick:()=>{ data = {w:0, s:[]}; draw(); dcInkSet(key, data); }},["Borrar todo"]),
+    el("small",{id:"dcInkMsg",class:"muted"})]);
+  const tools = el("div",{class:"dc-inktools"},[tg, bar]);
+  panel.querySelector(".dc-seg").after(tools);
+  setOn(false); requestAnimationFrame(fit); setTimeout(fit, 400);
+  const ro = new ResizeObserver(()=>fit()); ro.observe(body);
+  body.addEventListener("toggle", ()=>setTimeout(fit,50), true);
 }
 function dcCheck(items){
   const out = [el("p",{class:"muted",text:"Seis preguntas rápidas. Toca una opción y verás al momento si es correcta y por qué."})];
