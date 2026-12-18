@@ -3,7 +3,7 @@
 // - Psicotécnicos (páginas del cuadernillo), fuentes y librerías: caché aparte que no se borra al actualizar;
 //   se rellena sola en segundo plano cuando hay conexión.
 // - Audios: se guardan al escucharlos o al tocar «Descargar».
-const V = "atc-fb1a39c7d0";
+const V = "atc-a0f8fe793b";
 const AUDIO = "atc-audio-v2";
 const EXT = "atc-ext-v1";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "audios.json", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png", "ingles.json.enc", "crypt.json", "app.html.enc", "temas/tema1.json.enc", "temas/tema10.json.enc", "temas/tema2.json.enc", "temas/tema3.json.enc", "temas/tema4.json.enc", "temas/tema5.json.enc", "temas/tema6.json.enc", "temas/tema7.json.enc", "temas/tema8.json.enc", "temas/tema9.json.enc", "examenes.json.enc", "videos/tema1.json.enc", "videos/tema10.json.enc", "videos/tema2.json.enc", "videos/tema3.json.enc", "videos/tema4.json.enc", "videos/tema5.json.enc", "videos/tema6.json.enc", "videos/tema7.json.enc", "videos/tema8.json.enc", "videos/tema9.json.enc", "videos/temaen.json.enc"];
